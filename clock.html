@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Can one clock align nine strips?</title>
+<style>
+:root{--ink:#102f3b;--muted:#405d65;--green:#006557;--orange:#a53f18;--line:#cdded9;--wash:#edf5f1}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f4;color:var(--ink);font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1090px;padding:30px 24px 46px;margin:auto}
+header{border-top:5px solid var(--green);padding:17px 0 5px}
+.eyebrow{font-size:12px;font-weight:740;letter-spacing:.15em;color:var(--green);text-transform:uppercase}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;letter-spacing:-.024em;margin:6px 0 12px}
+h1{font-size:clamp(35px,5.5vw,62px)}h2{font-size:clamp(24px,3vw,31px)}
+p{max-width:805px;color:var(--muted);margin:5px 0 13px}
+strong,b{color:var(--ink)}
+.panel{background:white;border:1px solid var(--line);border-radius:13px}
+fieldset{border:0;margin:0;padding:0}legend,label{font-size:15px;font-weight:650}
+.choice{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 18px}
+button{background:white;font:inherit;font-size:15px;font-weight:600;color:var(--ink);border:1px solid #90aba6;border-radius:7px;padding:8px 13px;cursor:pointer;min-height:42px}
+button:hover{border-color:var(--green);background:var(--wash)}
+button[aria-pressed=true],#solve{background:var(--green);border-color:var(--green);color:white}
+#solve:hover{background:#004f44}
+:focus-visible{outline:3px solid #33729c;outline-offset:3px}
+.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:start}
+section,aside{padding:21px 23px}
+.direction,.key,footer{font-size:14px;color:var(--muted)}
+.direction{display:flex;justify-content:space-between;margin-left:48px;margin-right:65px;font-weight:550}
+.plot{margin:9px 0 8px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:48px 1fr 67px;align-items:center;height:45px;border-bottom:1px solid #e6ede8;font-size:14px}
+.row b{font-weight:650}.row .value{text-align:right;font-weight:620;font-variant-numeric:tabular-nums}
+.strip{height:26px;position:relative;background:linear-gradient(transparent 12px,#d7e4dd 12px 14px,transparent 14px)}
+.window{position:absolute;height:24px;top:1px;background:repeating-linear-gradient(90deg,#c3dcd3 0 1px,#e4f2ec 1px var(--cell));border-right:1px solid #c3dcd3}
+.zero{position:absolute;left:50%;height:26px;border-left:2px solid #174257}
+.dot{position:absolute;top:6px;width:14px;height:14px;transform:translateX(-50%);border-radius:50%;background:var(--green);border:2px solid white;box-shadow:0 0 0 1px var(--green)}
+.out .dot{border-radius:2px;background:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.out .value{color:var(--orange)}.row:not(.out) .value{color:var(--green)}
+.key{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center;margin-top:10px}
+.key span::before{display:inline-block;content:"";width:10px;height:10px;margin-right:6px}
+.key .inside::before{background:var(--green);border-radius:50%}.key .outside::before{background:var(--orange);border-radius:2px}
+.key .bg::before{background:#e4f2ec;border:1px solid #a7cbc1;width:16px}
+.note{font-size:14px;margin:9px 0 0}
+label{display:block;margin-top:15px}output,dd{font-variant-numeric:tabular-nums}
+output{float:right;color:var(--green)}input{width:100%;display:block;margin:12px 0 9px;accent-color:var(--green)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+aside p{font-size:16px}dl{font-size:15px;margin:20px 0 5px}
+dl div{border-top:1px solid var(--line);display:flex;justify-content:space-between;padding:7px 0;gap:8px}dt{color:var(--muted)}dd{margin:0;font-weight:650;white-space:nowrap}
+#verdict{background:var(--wash);border-radius:8px;margin:12px 0 0;padding:12px 13px;color:var(--ink);font-size:15px}
+.reason{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.reason p{font-size:16px}.reason p:last-child{margin-bottom:0}
+footer{margin:17px 2px 0}code{font-size:.95em}
+@media(max-width:830px){.layout,.reason{grid-template-columns:1fr}.reason{gap:12px}.row{height:38px}main{max-width:650px}}
+@media(max-width:460px){main{padding:16px 12px 28px}body{font-size:16px}section,aside{padding:15px 13px}.row{grid-template-columns:38px 1fr 55px;font-size:13px}.direction{font-size:12px;margin:0 54px 0 38px}.key{font-size:13px;gap:4px 10px}button{font-size:14px;padding:7px 10px}.choice{gap:6px}dl{font-size:14px}.eyebrow{font-size:11px}.row{height:35px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">A model of a Gaia observation &nbsp; / &nbsp; Synthetic data</div>
+<h1>Can one clock align nine strips?</h1>
+<p>Imagine one star crossing a row of nine detectors. We placed its light at the centre of every strip. The markers show where a second coordinate system places it. Adjust the clock to bring each marker to the dark centre line.</p>
+</header>
+<fieldset>
+<legend>Choose what went wrong</legend>
+<div class="choice">
+<button type="button" id="grid" aria-pressed="true">Uniform detector spacing</button>
+<button type="button" id="drift" aria-pressed="false">Clock drift</button>
+<button type="button" id="slip" aria-pressed="false">One misplaced strip</button>
+</div>
+</fieldset>
+<div class="layout">
+<section class="panel" aria-label="Offsets from the centres of the image strips">
+<div class="direction"><span id="left">Earlier</span><span id="right">Later</span></div>
+<div class="plot" id="plot"></div>
+<div class="key"><span class="bg">Image strip</span><span class="inside">Inside</span><span class="outside">Outside</span></div>
+<p class="note">The numbers are signed offsets in sample widths. AF1 has six samples. The other strips have twelve. All rows share one scale, which zooms to include every marker.</p>
+</section>
+<aside class="panel">
+<h2>Adjust the clock</h2>
+<p id="intro"></p>
+<label>Offset <output id="aText" for="offset"></output><input type="range" min="-6" max="6" step="any" value="0" id="offset"></label>
+<label>Rate change <output id="bText" for="rate"></output><input type="range" min="-1350" max="1350" step="any" value="0" id="rate"></label>
+<div class="controls"><button id="solve">Best possible fit</button><button id="reset">Reset clock</button></div>
+<dl>
+<div><dt>Outside the strip</dt><dd id="outside"></dd></div>
+<div><dt>Largest miss</dt><dd id="worst"></dd></div>
+<div><dt>Smallest possible</dt><dd id="bound"></dd></div>
+</dl>
+<p id="verdict" aria-live="polite"></p>
+</aside>
+</div>
+<section class="panel reason">
+<div>
+<h2>What the clock can do</h2>
+<p>An offset moves every marker by the same amount. A rate change adds a tilt proportional to elapsed time. The rate is in parts per million (ppm). A change of 1,000 ppm shifts a point by one sample per thousand elapsed.</p>
+</div>
+<div>
+<h2>Why the ends matter</h2>
+<p>Draw a line between any two markers on a graph of offset against time. The vertical distance of a third marker from that line cannot change under a clock adjustment. A bend forces some error to remain, even when every marker is inside its strip.</p>
+</div>
+</section>
+<footer>This example uses invented readout intervals inspired by the Gaia detector comparison. One sample spans about 59 milliarcseconds. The calculation is an exercise in coordinate consistency. It does not measure a star’s motion. See EARLY.md for the observations and ESA/Gaia/DPAC credits.</footer>
+<noscript>Open this file with JavaScript enabled to try the clock fits.</noscript>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const times = [-19776,-14835,-9890,-4945,0,4945,9890,14835,19777];
+const messages = {
+  grid:"The model assigns equal spacing to all nine detectors. The crossing intervals are shorter at each end. Try to remove the resulting bend.",
+  drift:"The only error is a steady drift. A single change of rate and offset can bring all nine markers to the centre.",
+  slip:"The origin of AF4 is off by two samples. The endpoints still agree. How much of the error can you shift to the other detectors?"
+};
+const rows=times.map((t,i)=>{
+  const row=document.createElement("div");
+  row.className="row";
+  row.innerHTML='<b>AF'+(i+1)+'</b><div aria-hidden="true" class="strip"><div class="window"></div><div class="zero"></div><div class="dot"></div></div><span class="value"></span>';
+  el("plot").append(row);
+  return row;
+});
+function scenario(mode) {
+  return times.map((t,i)=>mode==="grid"?(i-4)*4940.304-t:mode==="drift"?1.5-.0009*t:(i===3?2:0));
+}
+function best(y) {
+  // The three-point residual gives twice the best possible maximum miss.
+  let r=0;
+  for(let i=0;i<7;i++)for(let k=i+2;k<9;k++)for(let j=i+1;j<k;j++) {
+    const f=(times[j]-times[i])/(times[k]-times[i]);
+    r=Math.max(r,Math.abs(y[j]-((1-f)*y[i]+f*y[k]))/2);
+  }
+  let left=-Infinity,right=Infinity;
+  for(let i=0;i<8;i++)for(let j=i+1;j<9;j++) {
+    const dt=times[j]-times[i],dy=y[j]-y[i];
+    left=Math.max(left,(-dy-2*r)/dt);
+    right=Math.min(right,(-dy+2*r)/dt);
+  }
+  const b=(left+right)/2, v=y.map((u,j)=>u+b*times[j]);
+  return {a:-(Math.max(...v)+Math.min(...v))/2,ppm:b*1e6,r};
+}
+const signed=(v,d=2)=>Math.abs(v)<.5*10**(-d)?(0).toFixed(d):(v>0?"+":"−")+Math.abs(v).toFixed(d);
+let mode="grid";
+function draw(){
+  const y=scenario(mode), a=+el("offset").value, b=+el("rate").value, opt=best(y);
+  const d=y.map((v,j)=>v+a+times[j]*b/1e6);
+  const m=Math.max(...d.map(Math.abs)), extent=Math.max(7,Math.ceil(1.15*m));
+  let far=0;
+  el("intro").textContent=messages[mode];
+  el("aText").textContent=signed(a,2)+" samples";
+  el("bText").textContent=signed(b,1)+" ppm";
+  el("left").textContent="−"+extent;
+  el("right").textContent="+"+extent;
+  d.forEach((v,j)=>{
+    const r=rows[j],w=(j===0?6:12),outside=Math.abs(v)>w/2;
+    far+=outside?1:0;
+    r.classList.toggle("out",outside);
+    r.querySelector(".value").textContent=signed(v);
+    const band=r.querySelector(".window");
+    band.style.width=50*w/extent+"%";
+    band.style.left=(50-25*w/extent)+"%";
+    band.style.setProperty("--cell",100/w+"%");
+    r.querySelector(".dot").style.left=50*(1+v/extent)+"%";
+  });
+  el("worst").textContent=m.toFixed(3)+" samples";
+  el("bound").textContent=opt.r.toFixed(3)+" samples";
+  el("outside").textContent=far+" of 9";
+  el("verdict").textContent=m-opt.r<1e-6?(m<1e-6?"All nine agree. A clock error alone explains this example.":
+    "This is the best fit. At least one detector must still miss the centre by "+opt.r.toFixed(3)+" samples."):
+    "The largest miss can still be reduced by "+(m-opt.r).toFixed(3)+" samples. Try the best fit to see what remains.";
+  return {m,d,opt};
+}
+function reset(){el("offset").value=0;el("rate").value=0;draw()}
+for (const id of Object.keys(messages))el(id).onclick=()=>{
+  mode=id;
+  for (const k of Object.keys(messages))el(k).setAttribute("aria-pressed",String(id===k));
+  reset();
+};
+el("solve").onclick=()=>{
+  const opt=best(scenario(mode));
+  el("offset").value=opt.a;
+  el("rate").value=opt.ppm;
+  draw();
+};
+el("reset").onclick=reset;
+for(const id of ["offset","rate"])el(id).oninput=draw;
+draw();
+</script>
+</body>
+</html>

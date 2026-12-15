@@ -1,12 +1,26 @@
-# When Gaia sees two stars as one
+# When a Gaia position falls outside its image
 
-**A scan-angle and image-coordinate study of two published microlensing candidates**
+**A detector test on 13 comparison stars, and the two published microlensing candidates that led to it**
 
-15 December 2026 • Second edition • [Methods](METHODS.md) · [Reproduce](checks/README.md) · [Data and credits](REFERENCES.md) · [Revision history](PROVENANCE.md)
+15 December 2026 • Third edition • [Detector study](EARLY.md) · [Pair study](METHODS.md) · [Reproduce](checks/README.md) · [Data and credits](REFERENCES.md) · [Revision history](PROVENANCE.md)
 
-[Explore the measurements](explore.html) · [Compare a lens with two variable stars](twins.html) · Download either HTML file and open it locally. Both work offline.
+Gaia DR4 reports the position of a star along the scan and the sky coordinates of the samples in its image. In the early observations we studied, putting those numbers together often placed the star beyond one end of a strip on detector AF2 and beyond the **opposite end** on AF8.
 
-**New in this edition.** On every early visit to these two stars, at least one fitted detector position falls outside the nominal image strip when we combine two Gaia data products. We found no such position in the 145 later visits we could check. Four more lacked a usable comparison. We also tested whether the later images could recover a small movement of just one star. [The detector check](WINDOWS.md) · [The movement test](COMPONENT.md)
+We first noticed this on two known difficult stars. We then predicted the detector order, direction and approximate size on other stars selected without inspecting their images, fitted positions or blending warnings.
+
+**The prediction held in all six main fields.** In the position-based draw, all 146 usable visits in the original interval showed the large discrepancy. All 453 usable later visits were stable. A separate isolated-star comparison had enough observations in only three of the four fields required for the broader claim.
+
+![All usable comparisons before decontamination show opposite-end discrepancies. The later measurements are stable. The bars show unavailable pairs as a separate share.](periods.png)
+
+The chart includes every admitted comparison star across both parts of the study. **All 1,095 comparable early visits** showed the signed discrepancy, including 131 after the special pole scanning ended. All 1,123 comparable later visits met the stability rule. In another 198 visits we could not make the comparison. These are repeated measurements of 13 stars in eight patches. We do not know how widespread the effect is.
+
+The disagreement is visible in the effective spacing of the detectors in the image data. It survives a test that allows the clock offset and rate to change on every visit. Gaia [already omitted this early period](https://arxiv.org/html/2612.03167v1#S2) from its main astrometric solution. We cannot identify the processing step responsible.
+
+**For precision work**, check the nominal strip indices before combining the two early products. The [measurement guide](EARLY.md) gives an image-only warning test and explains why a successful prediction is still too imprecise for a correction.
+
+[Try to align the strips with one clock](clock.html) · [Explore the original measurements](explore.html) · [Compare a lens with two variable stars](twins.html). Download any HTML file and open it locally. All three work offline.
+
+## How a search for gravitational lensing led here
 
 GaiaDR4-ULENS-0834 and GaiaDR4-ULENS-0996 both appeared to brighten early in the mission. The catalogue team already warned that the astrometry was unreliable and that light from Gaia’s other telescope could be involved. [Catalogue §4.5](https://arxiv.org/html/2612.04044v1#S4.SS5) · [ESA validation](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu7var/sec_cu7var_ml/ssec_cu7var_ml_qa.html)
 
@@ -14,7 +28,7 @@ Each target also has a nearly equally bright neighbour in **the same patch of sk
 
 We used the catalogue positions, motions and brightnesses to predict that shift. We then looked long after the reported peaks, when the scan direction brought the two stars close together again.
 
-## What repeated
+### What repeated
 
 **The predicted direction agreed in all 11 later close visits**, spanning nine scan groups. Offsets are measured along the scan in milliarcseconds (mas), relative to a stellar motion fit using well-separated visits. The simple prediction uses the flux-weighted position of the two stars, with no scale fitted to the close visits.
 
@@ -31,7 +45,7 @@ The **image samples** help interpret the shifts. The central charge in the narro
 
 **The simple model overpredicts the light.** Full overlap predicts 1.832 times the separated brightness for #0834. All four measured ratios were lower, from 1.438 to 1.782 with a median of 1.657. The prediction of 1.895 for #0996 cannot be tested on the later close visits.
 
-## What the check changes
+### What the check changes
 
 The geometry explains the direction and approximate size of repeated shifts in these two examples. All 11 later close visits carry Gaia’s same-peak blend flag. None of their along-scan detector measurements was used in Gaia’s global astrometric solution. A check for disagreement between detectors missed all 11 because a whole visit can move coherently.
 
@@ -41,7 +55,7 @@ We also searched the [onboard detection records](data/near.csv) for nearby detec
 
 **The simple model has a limited range.** At intermediate separations some visits depart dramatically from a single-star trajectory, including one by 122 mas. The pair formula does not describe all of them. The two stars in a pair need not be gravitationally bound. This check cannot exclude an additional lensing event, establish a new lens, measure a lens mass or give a contamination rate for the catalogue.
 
-## Do the image coordinates agree?
+### What happened on the original images?
 
 **252 of 393 early detector comparisons fall outside the strip, versus zero of 1,123 later comparisons.** A detector here is one part of a visit. The 50 early visits belong to just two scan groups. The early dates fall in a period already excluded from Gaia’s main astrometric solution. We have not established a cause or a catalogue-wide rate.
 
@@ -49,7 +63,7 @@ We also searched the [onboard detection records](data/near.csv) for nearby detec
 
 The [coordinate check](WINDOWS.md) explains the three numbers needed to test a strip. An internal timing comparison shows the same change between periods. We left the early scans out of the next position experiment.
 
-## Can we recover one star’s motion?
+### Can we recover one star’s motion?
 
 On the later close visits we replaced the estimated light of one star with two gravitationally deflected images. We also inserted the same brightening at the original position. **The fit responded to the change, yet a brightening alone left substantial apparent motion.** The median absolute estimates in that control were 1.230 and 0.253 mas. Only one of the eleven estimates was within 0.2 mas of zero. This experiment keeps the original noise and window selection. It cannot tell us the true motion in the recorded visits. [Method and all fits](COMPONENT.md)
 
@@ -63,6 +77,6 @@ Run the offline audit with Python 3.10 or newer.
 python3 -BS checks/replay.py
 ```
 
-The [full reproduction](checks/README.md) starts with ESA’s public files and recomputes the tables. A useful independent test would compare the same detector indices on stars chosen without a prior warning, in both early and later periods, including isolated stars. A second test would use an independently measured profile to check the response to the small displacement.
+The [full reproduction](checks/README.md) starts with ESA’s public files and recomputes the measurements. A useful next check would test other window classes or an independent calibration of the image origins, with the same time periods and all incomplete visits reported. The [two-star test](COMPONENT.md) also needs an independently measured profile before a small displacement can be trusted.
 
 Chris Hadad directed the project. OpenAI Codex developed the analysis, software and text and performed internal checks. No external review or priority claim. [AI assistance](AI-ASSISTANCE.md) · [Evidence and limitations](PROVENANCE.md) · [ESA/Gaia/DPAC credits](REFERENCES.md)

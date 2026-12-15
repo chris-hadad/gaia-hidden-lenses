@@ -1,0 +1,14 @@
+star,source_id,sample,draw,isolated,g_bin_start
+NA1,1449651243080445184,additional,position,0,18.5
+NA2,1449639388970699136,additional,isolated,1,19.0
+NC1,1591216148295660416,primary,position,1,18.5
+NM1,1602105677097648640,primary,position,0,19.0
+NP1,2257811810125774464,primary,position,0,18.0
+NP2,2257811500890219392,primary,isolated,1,18.5
+SA1,4982625370072548224,additional,position,0,18.5
+SA2,4982623823884300416,additional,isolated,1,18.5
+SC1,4950665315832024832,primary,position,0,18.0
+SM1,5273551164620458624,primary,position,1,19.0
+SM2,5273645963138711168,primary,isolated,1,19.0
+SP1,5284207115921675648,primary,position,0,18.5
+SP2,5284207871835943040,primary,isolated,1,18.5

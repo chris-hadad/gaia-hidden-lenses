@@ -1,7 +1,7 @@
-"""Bounded, anonymous input reader for the two published DR4 controls.
+"""Bounded, anonymous input reader for the DR4 examples.
 
 Only fetch() needs the network. It is called solely by the command-line
-option --fetch in replay.py. Nothing here sends a local file.
+option --fetch in replay.py or strips.py. Nothing here sends a local file.
 """
 
 import base64
@@ -143,12 +143,19 @@ def companion(directory, key):
 
 
 def epochs(path, key, product):
+    return read_product(path, PAIRS[key][0], product)
+
+
+def read_product(path, source, product, *, version=None, keys_only=False):
     """Small BINARY2 parser for the scalar and array types in these products."""
     root, t = read(path)
-    for k, v in (("release", "Gaia DR4"), ("source_id", PAIRS[key][0])):
+    identifiers = {"release": "Gaia DR4", "source_id": source}
+    if version is not None:
+        identifiers["solution_id"] = version
+    for k, v in identifiers.items():
         require(
-            {p.get("value") for p in root.iterfind(".//{*}PARAM") if p.get("name") == k} == {v},
-            "Source or release mismatch",
+            [p.get("value") for p in root.iterfind(".//{*}PARAM") if p.get("name") == k] == [v],
+            "Source, solution or release mismatch",
         )
     fields = t.findall("{*}FIELD")
     meta = {f.get("name"): f for f in fields}
@@ -197,6 +204,10 @@ def epochs(path, key, product):
             array, kind = field.get("arraysize"), field.get("datatype")
             n = take("i")[0] if array == "*" else int(array or 1)
             require(0 <= n <= 256, "Unexpected field length")
+            if keys_only and name not in ("transit_id", "source_id", "solution_id"):
+                offset += struct.calcsize(">" + str(n) + FORMATS[kind])
+                require(offset <= len(blob), "Truncated field")
+                continue
             values = take(str(n) + FORMATS[kind])
             if mask[i // 8] & (128 >> (i % 8)):
                 row[name] = None
@@ -222,7 +233,8 @@ def epochs(path, key, product):
             isinstance(tid, int)
             and tid > 0
             and tid not in result
-            and str(row.get("source_id", PAIRS[key][0])) == PAIRS[key][0],
+            and str(row.get("source_id", source)) == source
+            and (version is None or str(row.get("solution_id", version)) == version),
             "Unexpected or repeated transit",
         )
         result[tid] = row

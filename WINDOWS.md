@@ -2,6 +2,8 @@
 
 [Overview](README.md) · [First analysis](METHODS.md) · [Reproduce](checks/README.md) · [All 200 visits](data/windows.csv)
 
+**Follow-up.** [The new detector test](EARLY.md) checks the pattern on a separate set of catalogue stars. It also asks how close the two original examples can come to agreement after giving every visit its own clock correction. The measurements below are preserved from the second edition.
+
 We tried to recover small movements of one star in two pairs that Gaia sometimes sees as one peak. The first image fit failed on **every early close visit**. The failure led to a check that needs no fitted stellar trajectory, neighbour model or lensing calculation.
 
 Gaia reports where an image strip starts, how far apart its samples are and where the fitted position of the star falls along the scan. On the early visits to these two objects, putting those numbers together often places the fitted position outside the entire strip. The discrepancy changes systematically from detector to detector.

@@ -2,6 +2,35 @@
 
 [Research note](README.md) · [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Third edition, 15 December 2026 UTC
+
+The [second edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/1b9dca86382953f0ebb1895acacadc536b9422dc) proposed a comparison on other stars. We kept the earlier tables unchanged. The added [detector study](EARLY.md) is an internally recorded prediction followed by one comparison. It had no external preregistration or independent observations from a second instrument.
+
+### Before looking at the comparison stars
+
+We knew the large discrepancy and the clock pattern on the original examples. On those same two stars we found a nearly regular spacing in the early image coordinates and inferred the working number 4,940.30366. We used their **later** images for the telescope and row differences in the numerical forecast. Both clocks and images can contain information from the same detection. We never used a comparison star’s fitted times, charge peaks, phases, sample positions or detector residuals to set these predictions.
+
+We chose six patches along the early scanning paths, three per hemisphere. The commanded pointings suggested few observations under ordinary scanning before decontamination. We therefore added four patches before selecting stars. Two aimed for prolonged coverage and two for larger motion across the detectors. The additional patches could not substitute for a missing main field.
+
+We used 180-arcsecond catalogue cones and an inner 140-arcsecond radius, with checks against earlier fields, aliases and possible overlapping detections. The four views contained 3,356 underlying-source, 1,779 consolidated, 192 environment and zero crowded-field rows. They overlap. We required a unique identity, matching catalogue winners, no linked duplicate or shared-transit ID, a common reference epoch of 2017.5, a four-year motion and uncertainty allowance of at most two arcseconds, and a mean G bin from 17.5 inclusive to 19.5 exclusive. This is a conditioned instrument sample. Catalogue properties can themselves depend on the same observations.
+
+There were 226 eligible positions. In each patch we took one by a fixed hash order, without requiring isolation. For a second star we required more than 45 arcseconds of separation from the first and no other catalogue position within five arcseconds after motion allowances. We preferred the same half-magnitude bin, then the nearest bin, then a second fixed hash order. Even an apparently isolated star can have unresolved companions.
+
+### From 20 intended slots to 13 measured stars
+
+Three patches lacked a separate qualifying isolated star. One of 17 draws was excluded by a joint-pair catalogue entry. We kept the remaining 16 identities fixed before requesting epoch data. We recorded the thresholds, losses and period definitions and reviewed the experiment internally. Transit IDs from all three products were checked for possible shared windows, including the other field of view. No collisions were found.
+
+Two reader checks stopped acquisition. We resolved them before examining the measurements.
+
+* Three image files declared a fixed array of 90 samples. That length can be appropriate in detector row 4, which lacks AF9. In the first stopped file, the nominal slot dimensions of some records required more. We could verify transit membership but could not establish the complete image layout. We excluded all three stars with that format, including both stars in one faster-scan patch. We did not impute the last detector or try a different download to rescue them.
+* We had assumed the photometry processing version would match the two initial stars. The catalogue release and source matched, but the processing version differed. We checked the exact transit keys in four versions already encountered in earlier Gaia work. The version on the new files was among them. The reader now accepts those four versions **for photometry keys only**. The astrometric and image versions and all measurement rules stayed fixed.
+
+We analyzed the remaining 13 stars together. The [source list](data/controls.csv) is the public reproduction boundary. It identifies released Gaia catalogue stars used only as instrument examples. The reader reproduces the measurement on that list, not every catalogue draw and private overlap check. There were no replacements. Both faster-placement fields were lost. The two-draw comparison also fell short of the four-field requirement.
+
+### Checks and interpretation
+
+Before obtaining the new epoch files, we specified how to handle unavailable comparisons, how to test whether all six adjacent steps agree on the **same** visit, and how to check the exposure gates in both products. The [clock and fixed-offset bounds](EARLY.md) on the original examples were explored separately, after the early pattern was known. They give an in-sample limit on fitting the measured coordinates. They did not select any comparison star or change any prediction. A repeat with another reader checked the frozen answers. No new measurement was used to tune a correction.
+
 ## Second edition, 15 December 2026 UTC
 
 The [first edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/62485a763d7ac3613e472e331ee5eb39fb25761e) is preserved. The two original tables, figure, explorer, predicted signs, failed light test and selected sources are unchanged. We added three follow-up checks after seeing those results.

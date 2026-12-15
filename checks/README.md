@@ -6,18 +6,48 @@ Run from the repository root with Python 3.10 or newer. The first command is off
 python3 -BS checks/replay.py
 ```
 
-It verifies four derived files, recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. This checks the recorded tables. To repeat the measurement, start with the mission files.
+It verifies the four original tables and the six files from the follow-up study. It recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. This checks the recorded tables. To repeat the measurements, start with the mission files.
 
 Run the mathematical example and targeted tests without NumPy or network access.
 
 ```sh
 python3 -BS checks/window_alias.py
 python3 -BS checks/test_examples.py
+python3 -BS checks/test_strips.py
 ```
 
 The [finite-strip example](../AMBIGUITY.md) tests the stated moment and derivative bounds and compares the two intensities at 10,401 locations for each sign. The [offline diagram](../twins.html) is a separate example using the full light. Download it and open the file locally.
 
-## From the ESA archive
+## Repeat the detector study
+
+[Methods, definitions and limits](../EARLY.md) · [Catalogue stars](../data/controls.csv) · [Original stars’ clock fits](../data/affine.csv)
+
+The following commands use only the Python standard library. The first is offline. The second makes serial requests to the public ESA archive. Check the [quota](https://www.cosmos.esa.int/web/gaia-users/archive/collaborate) and [terms](../REFERENCES.md). The third repeats the reduction from an existing cache without network access.
+
+```sh
+python3 -BS checks/strips.py
+python3 -BS checks/strips.py --raw raw --fetch
+python3 -BS checks/strips.py --raw raw
+```
+
+Use an empty directory or the same cache as the two-star reduction. In addition to the original eight files, the optional download requests epoch astrometry, epoch images and epoch photometry once per listed comparison star. Only the transit IDs of the additional photometry products are read. Files can take minutes. The reader keeps existing files and refuses a wrong identity, unverified data version or unsupported layout. Do not change the sample to make a rerun pass.
+
+The program uses the [published source list](../data/controls.csv) as its starting point. It does not redo catalogue selection or the exclusions from other investigations. It regenerates five derived tables and compares their bytes, including rounded numerical columns. Use the following commands to repeat the two fits on just the two original stars, with their eight files already available.
+
+```sh
+python3 -BS checks/affine.py raw
+python3 -BS checks/static_fit.py raw
+```
+
+* In [controls.csv](../data/controls.csv) read Gaia DR4 source identifiers as text or exact integers. A star label ends in 1 for the position draw, 2 for the additional isolated draw. The first two letters denote a sky patch. `g_bin_start` is the lower edge of a half-magnitude bin.
+* [forecast.csv](../data/forecast.csv) gives the 14 detector predictions. `late` counts the late AF2–AF8 pairs on the two original stars used in each median. Predictions are rounded to seven decimals for display. The raw reduction uses full precision.
+* [strips.csv](../data/strips.csv) has one row per star per disjoint interval. `offered` counts the union of delivered keys, `compared` the eligible pairs. `large`, `stable`, `regular`, `wide`, `clock_free` and `predicted` count the signed, stable, early spacing, later spacing, interpolated peak and combined forecast checks. A zero denominator means no comparison. `single` requires both blend and multi-peak flags to be explicitly false. `agis` counts visits with at least one AF measurement used in the astrometric solution. `fast` means recorded absolute across-scan rate at least 0.15 pixel/s. `ungated` requires matching ungated exposures in both products.
+* `start` and `end` count common ungated AF1,2,8 and AF2,8,9 triples. The high and low tests use +2 and −1.5 sample thresholds, the small test absolute value below .05, and the peak test absolute value below one. `scaled` counts usable transverse comparisons. `near_4940` counts differences below .10 from 4,940.
+* `within_02` compares the absolute difference between the early forecast and the measured contrast, multiplied by 58.93 mas per sample, with 0.2 mas. The `images` columns describe the image-only AF2–AF8 calculation, retaining records for which no fitted-position comparison is possible.
+* [steps.csv](../data/steps.csv) counts every measurable adjacent step from AF2 to AF8, regardless of astrometric coverage. In the visit table, `six` counts complete sets of six steps on the same visit. `joint` additionally needs the two positions and ungated AF2–8 in both products. The joint early count requires all six early spacings, the large signed rule and combined forecast. The joint late count requires all six later spacings and stability.
+* [affine.csv](../data/affine.csv) gives the distribution of minimum possible largest misses in mas. [static_fit.csv](../data/static_fit.csv) gives compatible-pair and simultaneous-visit counts in each telescope and row. Both use only the original stars. [The exact test](static_fit.py) uses rational arithmetic on the numeric data received, without claiming exact measurements of nature.
+
+## Repeat the original two-star study from the ESA archive
 
 This optional step needs NumPy, a network connection and access to the [public ESA archive](https://gea.esac.esa.int/archive/). Check the [current quotas](https://www.cosmos.esa.int/web/gaia-users/archive/collaborate) and [source terms](../REFERENCES.md). No account is required for the requests used here.
 
@@ -45,12 +75,13 @@ python3 -B checks/replay.py --raw raw --onboard --pairs --profiles
 * [windows.csv](../data/windows.csv) follows the same 200 rows as the visit table. `obmt_rev` is on-board mission time in six-hour revolutions. `scan_deg` is the reference scan position angle. `joint_mas` is the projected separation, before light weighting. `af2` through `af9` give dimensionless sample indices. `timing_range` is the largest pairwise disagreement in sample units. Blank entries mean the corresponding comparison was unavailable. [Definitions](../WINDOWS.md)
 * [component.csv](../data/component.csv) uses the eleven late close visits. The first position fit uses the recorded image. The next three estimates use the same brightening with zero, negative and positive motion. `transmission` is the difference of the signed estimates divided by 8/3 mas. The `other_` columns change only the profile used for the insertion and subtraction. [Assumptions and limits](../COMPONENT.md)
 
-To rebuild the original explorer with the standard library and redraw both figures with Matplotlib installed, run the following commands.
+To rebuild the original explorer with the standard library and redraw the three figures with Matplotlib installed, run the following commands.
 
 ```sh
 python3 -BS checks/explore.py reproduced.html
 python3 -B checks/figure.py reproduced.png
 python3 -B checks/window_figure.py reproduced-windows.png
+python3 -B checks/period_figure.py reproduced-periods.png
 ```
 
 See the [measurement details](../METHODS.md) and [test order](../PROVENANCE.md) before interpreting a successful replay.
