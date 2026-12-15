@@ -20,7 +20,8 @@ The catalogue team had already identified the two cases studied here as unreliab
 
 * Removing each reference group in turn preserved all 11 signs. Visit-level median absolute errors ranged from 0.62 to 0.92 mas for #0834 and from 0.49 to 1.28 mas for #0996.
 * A robust within-visit reduction also preserved the signs. The catalogue’s shared-peak flag already identifies all 11 later close measurements. The numerical comparison tests the predicted shift beyond that warning.
-* A two-peak profile can fit better than a fixed single profile. A single profile allowed to broaden also fits well. We do not identify the source of extra light from profile shape alone.
+* The position and narrow-window charge reductions use overlapping detector samples. On each of the eleven later close visits, a pair of fixed-width profiles fit better than a single fixed-width profile. A single profile with one extra adjustable width parameter beat the pair on **all eleven** by the median detector-level squared residual after normalizing each strip. No complexity penalty was applied. Shape alone cannot identify the extra light.
+* All four later close G measurements for #0834 fell below the predicted full-overlap flux. That discrepancy remains even though all four measurements cleared the brightness threshold.
 * The reported second-field concern is real. Our limited window search cannot exclude all parasitic light. The position and brightness of a nearby same-field source give a concrete additional account of the observations.
 * The published code reconstructs the primary table, charge ratios, warning counts and direction test. Ancillary sensitivity checks above are separately labelled. A second reduction of the same mission data is an internal consistency test. There is no external validation, independently confirmed lens or new mass measurement.
 

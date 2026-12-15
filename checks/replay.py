@@ -65,6 +65,16 @@ def audit(rows):
         err = [abs(y - h) for y, h in zip(actual, model)]
         signs = sum(y * h > 0 for y, h in zip(actual, model))
         bright = [x for x in near if x["g_ratio"] is not None and x["g_ratio"] > 1.25]
+        ratios = [x["g_ratio"] for x in near if x["g_ratio"] is not None]
+        print(f"#{key} full-overlap G ratio {1 + q:.3f}")
+        if ratios:
+            print(
+                f"Later close G range {min(ratios):.3f} to {max(ratios):.3f}, median "
+                f"{median(ratios):.3f}, below forecast {sum(v < 1 + q for v in ratios)}/{len(ratios)}"
+            )
+        else:
+            print("Later close G prediction untested")
+        print("Later close Sky Mapper ratios below 0.75:", sum(x["sm_ratio"] < 0.75 for x in near))
         results = (
             len(sample),
             len(near),

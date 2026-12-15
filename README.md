@@ -21,11 +21,13 @@ We used the catalogue positions, motions and brightnesses to predict that shift.
 | [#0834](data/visits.csv) | 612 mas | 5 in 4 groups | 0.83 mas | 28.94 mas |
 | [#0996](data/visits.csv) | 397 mas | 6 in 5 groups | 0.55 mas | 27.47 mas |
 
-![Eleven late scans. Predicted and measured positions agree in sign in each row. The narrow astrometric windows show more charge while the wider Sky Mapper measurements stay near baseline.](alignment.png)
+![Eleven late scans. Predicted and measured positions agree in sign in each row. All 11 narrow-window charge ratios exceed 1.25. None of the wider Sky Mapper ratios does.](alignment.png)
 
-A second check uses **the images**. The central charge in the narrow astrometric windows rose by more than 25% in all 11 visits. The wider Sky Mapper aperture crossed that threshold in none. The wider aperture can include both stars even when the narrow measurement separates them. These are simple charge ratios, with different apertures and calibrations. [See every row](data/visits.csv).
+The **image samples** help interpret the shifts. The central charge in the narrow astrometric windows rose by more than 25% in all 11 visits. None of the wider Sky Mapper sums rose that much, and two fell by more than 25%. The wider aperture can include both stars even when the narrow measurement separates them. The narrow sums and positions use overlapping detector samples. These ratios are uncalibrated, and profile shape alone does not distinguish a pair from a broader single image. [See every row](data/visits.csv).
 
 **The original two-event light test failed.** The four available later close G-band measurements for #0834 all brightened, against zero of 67 separated visits. One other close visit for #0834 and all six for #0996 had no matching G measurement for the target. We recorded this failure, then checked the seven position predictions without requiring G. Images cannot fill in a missing calibrated light curve. [Order of the tests](PROVENANCE.md)
+
+**The simple model overpredicts the light.** Full overlap predicts 1.832 times the separated brightness for #0834. All four measured ratios were lower, from 1.438 to 1.782 with a median of 1.657. The prediction of 1.895 for #0996 cannot be tested on the later close visits.
 
 ## What the check changes
 

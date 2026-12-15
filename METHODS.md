@@ -51,7 +51,9 @@ Fit the five columns $X$ by generalized least squares on **separated late visits
 
 The alarm uses the unreduced detector samples relative to their weighted visit mean. Flag a chi-square divided by its degrees of freedom above five. The separate `blended` field means the same detected peak was matched to another catalogue source. The agreement of detectors within a visit therefore does not imply that all light came from a single star.
 
-## Independent measurement checks within Gaia
+## Related measurements within Gaia
+
+The narrow-window charges and the measured offsets use some of the same detector samples. G, the image products and the catalogue positions share mission data. Treat them as checks on a proposed mechanism. They cannot establish external confirmation.
 
 * **G.** Join by exact target and transit. Retain positive calibrated flux and uncertainty, finite time and magnitude, one to nine contributing detectors and the stated processing flags. Divide by the median of separated late light measurements. All four available later near G values exceed 1.25. No formal flux errors enter that threshold.
 * **Astrometric field.** In these faint class-3 images, subtract the median of the two samples at each end of each 12-sample AF2–9 strip. Sum the six central samples. Normalize each detector by its separated late median and take a median over at least four available detectors. Exclude missing or gated strips and geometrically invalid samples. These sums are affected by centring, window size, background and image shape. They are not measurements of total stellar luminosity.
@@ -60,6 +62,8 @@ The alarm uses the unreduced detector samples relative to their weighted visit m
 
 ## What failed
 
-At #0834, 4 of 4 later near G visits pass the brightness threshold, but there are no usable later near G records for #0996. At #0834 only one later close measurement has negative projected separation. The original requirements of two photometric repeats for each star and at least two visits of each sign per star therefore fail. We report measured errors without claiming those stronger tests passed.
+With full overlap the expected flux is $1+q$ times that of the target. For #0834, all four later near G measurements pass the 1.25 threshold but all fall below 1.832, with a range of 1.438–1.782 and median 1.657. The target flux here is estimated by the separated median. Partial recovery of the neighbour’s light, calibration, selection and variability can change these ratios. No usable later near G records test the 1.895 forecast for #0996. At #0834 only one later close measurement has negative projected separation. The original requirements of two bright scan groups for each star and at least two visits of each sign per star therefore fail.
+
+In a supplemental profile check, we fitted symmetric Moffat profiles to separated images. We then compared the normalized squared residuals on each later close visit with the pair separation and brightness ratio fixed. A single profile with one additional fitted width parameter outperformed the fixed-width pair on all eleven by the median detector loss. This comparison is descriptive and does not correct for model complexity.
 
 The ideal linear formula can miss by several formal errors even near alignment. At intermediate separations, objects can be partially resolved, windows can change and individual detectors can disagree. On day 3402.45 for #0834 one usable detector reported approximately +224 mas while the other seven were between −1.1 and +4.9 mas. The resulting visit residual was about +122 mas. We retain this failure. [The full table](data/visits.csv) includes all geometry regions. A threshold picked after seeing these results would need new controls.
