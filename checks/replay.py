@@ -162,6 +162,10 @@ if __name__ == "__main__":
     component = profiles.read_component(data)
     import strips
     strips.audit(strips.load_tables())
+    import colours
+    import exchange
+    colours.audit()
+    exchange.audit()
     near = check_near(data)
     if (args.onboard or args.pairs or args.profiles) and not args.raw:
         parser.error("--onboard, --pairs and --profiles need --raw FOLDER")

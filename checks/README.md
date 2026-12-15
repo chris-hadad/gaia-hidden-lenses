@@ -6,7 +6,7 @@ Run from the repository root with Python 3.10 or newer. The first command is off
 python3 -BS checks/replay.py
 ```
 
-It verifies the four original tables and the six files from the follow-up study. It recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. This checks the recorded tables. To repeat the measurements, start with the mission files.
+It verifies the four original tables, the six files from the detector study and the new three-rate table. It recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. It also verifies the two moving-star constructions and checks the table of smallest passing error multipliers. To repeat the measurements, start with the mission files.
 
 Run the mathematical example and targeted tests without NumPy or network access.
 
@@ -14,9 +14,28 @@ Run the mathematical example and targeted tests without NumPy or network access.
 python3 -BS checks/window_alias.py
 python3 -BS checks/test_examples.py
 python3 -BS checks/test_strips.py
+python3 -BS checks/exchange.py
+python3 -BS checks/colours.py
+python3 -BS checks/test_exchange.py
 ```
 
 The [finite-strip example](../AMBIGUITY.md) tests the stated moment and derivative bounds and compares the two intensities at 10,401 locations for each sign. The [offline diagram](../twins.html) is a separate example using the full light. Download it and open the file locally.
+
+## Repeat the three-rate test
+
+[Mathematical derivation](../TRACK.md) · [Rate intervals and selections](../COLOUR.md) · [Results](../data/colour.csv)
+
+The [motion checks](exchange.py) compare polynomial coefficients in rational arithmetic, reconstruct total light and both coordinates through the event and verify the parallax ranks. The [tests](test_exchange.py) check independent angle projections, extrema and boundary cases, including a plane that just touches a data box. Download [the diagram](../exchange.html) and open it locally to move the two stars.
+
+For the observations, use the two astrometric and two photometric files from the [original two-star download](#repeat-the-original-two-star-study-from-the-esa-archive). You do not need the image files, joint solution, onboard detections or the 13 additional stars for this calculation. Download the [DR4 CU5 coefficients](https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/gaia-dr4-coefficients-for-photometric-error-renormalization.zip) once as `raw/coefficients.zip`, without unzipping. Check the [instructions and attribution](../REFERENCES.md). With that cache, run offline using the standard library.
+
+```sh
+python3 -BS checks/colours.py --raw raw --calibration raw/coefficients.zip
+```
+
+The reader checks the release, source identities, versions, units, keys and the original coefficient digest. It selects visits, computes the corrected uncertainties and tests a common plane using exact polygon intersections after the floating-point error calculation. It regenerates all eight rows and checks the individual deletion, rate ratios and flags described in the [note](../COLOUR.md). A changed input or comparison should be investigated before reusing any threshold. No file is downloaded by this command.
+
+In [colour.csv](../data/colour.csv), `millisteps` counts thousandths of a corrected-error multiplier. For example, 43352 means 43.352. `deletions` counts individual visits that would restore a fit at six, computed only if the original set fails. `bp_s` and `rp_s` are median differences in seconds relative to G. Blank fields on an empty set indicate that there was no comparison. The primary, mean-flag and strict rows are nested subsets of the complete row.
 
 ## Repeat the detector study
 
@@ -75,13 +94,14 @@ python3 -B checks/replay.py --raw raw --onboard --pairs --profiles
 * [windows.csv](../data/windows.csv) follows the same 200 rows as the visit table. `obmt_rev` is on-board mission time in six-hour revolutions. `scan_deg` is the reference scan position angle. `joint_mas` is the projected separation, before light weighting. `af2` through `af9` give dimensionless sample indices. `timing_range` is the largest pairwise disagreement in sample units. Blank entries mean the corresponding comparison was unavailable. [Definitions](../WINDOWS.md)
 * [component.csv](../data/component.csv) uses the eleven late close visits. The first position fit uses the recorded image. The next three estimates use the same brightening with zero, negative and positive motion. `transmission` is the difference of the signed estimates divided by 8/3 mas. The `other_` columns change only the profile used for the insertion and subtraction. [Assumptions and limits](../COMPONENT.md)
 
-To rebuild the original explorer with the standard library and redraw the three figures with Matplotlib installed, run the following commands.
+To rebuild the original explorer with the standard library and redraw the four figures with Matplotlib installed, run the following commands.
 
 ```sh
 python3 -BS checks/explore.py reproduced.html
 python3 -B checks/figure.py reproduced.png
 python3 -B checks/window_figure.py reproduced-windows.png
 python3 -B checks/period_figure.py reproduced-periods.png
+python3 -B checks/exchange_figure.py reproduced-exchange.png
 ```
 
 See the [measurement details](../METHODS.md) and [test order](../PROVENANCE.md) before interpreting a successful replay.

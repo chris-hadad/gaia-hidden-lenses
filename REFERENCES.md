@@ -10,6 +10,10 @@ Data accessed 15 December 2026 UTC. Gaia DR4 identifiers are release-specific. T
 
 The third edition adds a comparison sample identified by published Gaia DR4 source IDs. The new tables report grouped counts, predictions from the two original examples and best achievable agreement under specified fitting rules. The additional photometry files supply transit identifiers only. This is a study of the released products, with no new observations or claim of endorsement.
 
+The fourth edition uses all three photometric bands of the two original examples. Its additional transformations are transit and band selection, error correction, time differences, uncertainty intervals, geometric feasibility checks and rounding. The plotted variable stars and lens are mathematical examples. The rate table reports aggregate comparisons only.
+
+The [Gaia DR4 coefficients for photometric error renormalisation](https://www.cosmos.esa.int/web/gaia/dr4-coefficients-for-photometric-error-renormalization) are the work of ESA/Gaia/DPAC/CU5. This product uses public data provided by ESA/Gaia/DPAC/CU5 and prepared by Saad Ahmed and Dafydd Wyn Evans. Cite D. W. Evans et al., *Gaia Data Release 4: Photometric calibrations and catalogue*. See [the known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-issues) and [validation of epoch photometry](https://gea.esac.esa.int/archive/documentation/GDR4/Catalogue_consolidation/chap_cu9val/sec_cu9val_phot/ssec_cu9val_epp.html).
+
 ## What to read
 
 * [Gaia Collaboration et al. 2016, The Gaia mission](https://doi.org/10.1051/0004-6361/201629272) and [Gaia Collaboration et al. 2026, DR4](https://arxiv.org/abs/2612.06191) describe the observatory and release.

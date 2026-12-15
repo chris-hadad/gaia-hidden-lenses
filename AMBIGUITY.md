@@ -2,6 +2,8 @@
 
 [Interactive example](twins.html) · [Measurement experiment](COMPONENT.md) · [Reproduce](checks/README.md)
 
+**Follow-up.** [The smallest possible change of light](TRACK.md) classifies the full family of straight-line pairs. [The three-rate test](COLOUR.md) checks one of their assumptions on the original observations.
+
 A star brightens. Its measured position moves along a curve, turns and returns toward its original track. Even if we could measure both the light and the position perfectly, would that prove gravitational lensing?
 
 Here are two ways a measurement could be ambiguous. The first requires **two stars with coordinated light curves**. The second requires **uncertainty about the instrument response** on a single visit. These are mathematical examples. Neither is a proposed classification of the two Gaia sources.

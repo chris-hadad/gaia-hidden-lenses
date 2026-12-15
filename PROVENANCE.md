@@ -2,6 +2,14 @@
 
 [Research note](README.md) · [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Fourth edition, 15 December 2026 UTC
+
+The [third edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/e5e9d11230eb155d61da60f3e2547a35748adf38) left open whether colour could distinguish the [two-star construction](AMBIGUITY.md) from lensing. The new [classification](TRACK.md) and [interactive comparison](exchange.html) are synthetic. The bound was derived before the three-rate comparison. It assumes an entire two-coordinate trajectory. The coordinated brightnesses are mathematical alternatives with no measured frequency.
+
+The [three-rate check](COLOUR.md) uses the same two original published examples. No additional sky objects or new observations were needed for this edition. The three selections called complete, primary and strict were fixed before this comparison. After seeing large differences between measurements in the colour bands, we asked whether **any** pair of spectra could fit all the rates within an error box. The plane test, multiplier, single-visit deletions and the separate cut on the two colour channels’ source-mean flags are exploratory. Passing a subset cannot restore the original full-set fit.
+
+The original calculation eliminated one coefficient of the plane. The [public program](checks/colours.py) independently intersects closed polygons, checks the threshold to 0.001 and tests every single deletion on failing sets. Each uses the same public calibration tables and observations. No private event times or fitted lens parameters enter this diagnostic. Keep all earlier results, tables and figures, including the failed light prediction. The 13 comparison stars in the detector study furnished no colour measurements for this edition.
+
 ## Third edition, 15 December 2026 UTC
 
 The [second edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/1b9dca86382953f0ebb1895acacadc536b9422dc) proposed a comparison on other stars. We kept the earlier tables unchanged. The added [detector study](EARLY.md) is an internally recorded prediction followed by one comparison. It had no external preregistration or independent observations from a second instrument.

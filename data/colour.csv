@@ -1,0 +1,9 @@
+event,mask,visits,millisteps,deletions,bp_s,rp_s
+0834,complete,80,49236,1,27.188,34.804
+0834,primary,55,43352,1,27.189,34.811
+0834,mean_flags,10,665,,27.188,34.714
+0834,strict,9,665,,27.188,34.730
+0996,complete,46,22327,1,27.186,34.826
+0996,primary,0,,,,
+0996,mean_flags,0,,,,
+0996,strict,0,,,,

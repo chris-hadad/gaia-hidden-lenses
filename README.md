@@ -1,8 +1,28 @@
-# When a Gaia position falls outside its image
+# How little light can imitate a gravitational lens?
+
+15 December 2026 • Fourth edition • [Track and proof](TRACK.md) · [Gaia colour test](COLOUR.md) · [Detector study](EARLY.md) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
+
+Imagine a star getting brighter while its position traces the curve predicted by gravitational lensing. Now replace it with two unresolved stars moving in straight lines. **If the stars change brightness together in just the right way, their total light and its centre can match the lens at every instant.**
+
+We found the smallest change in their shares of the light that can do this. In the example below, one star supplies **41.1%** of the light before the peak, exactly half at the peak and **58.9%** at the corresponding time afterward. No pair with the same separation limit can copy this entire two-dimensional track with a smaller swing.
+
+![Two stars move in straight lines while their centre of light traces the lens curve. The smaller of two required half-ranges is 8.89 percentage points.](exchange.png)
+
+[Try both pairs](exchange.html) by downloading the file and opening it locally. Move time through the event or change the separation limit. The example assumes a point lens, a straight encounter and both sky coordinates. Gaia’s individual scans give only one coordinate. The copies still work when projected onto those scans, which may admit other explanations too. [Construction, proof and the effect of annual parallax](TRACK.md)
+
+### Can colour break the tie?
+
+If one star is bluer, the colour should change as it supplies more of the light. We derived [how much change is necessary](TRACK.md#how-colour-could-tell-the-difference) if two stars have fixed colours and the instruments collect similar mixtures. We also found a four-star example in which every star has a different colour and the total colour stays exactly constant.
+
+**What happens on real observations?** We returned to GaiaDR4-ULENS-0834 and GaiaDR4-ULENS-0996, two published cases with known difficulties. For each star the assumption of two fixed spectra, observed simultaneously through a common aperture, fails a generous test on the complete visits.
+
+In each case **one particular visit** was enough to change that answer. On #0834 the blue and red rates in that visit were each more than five times their medians. The broad-band rate was within 10% of its median. Gaia had flagged both colour measurements and sampled them later than the broad-band light. [See the test, losses and limits](COLOUR.md).
+
+The mathematical example does not tell us how often two stars vary in this way. The observations leave the cause of the discrepancies open. We report no new lens detection.
+
+## When a Gaia position falls outside its image
 
 **A detector test on 13 comparison stars, and the two published microlensing candidates that led to it**
-
-15 December 2026 • Third edition • [Detector study](EARLY.md) · [Pair study](METHODS.md) · [Reproduce](checks/README.md) · [Data and credits](REFERENCES.md) · [Revision history](PROVENANCE.md)
 
 Gaia DR4 reports the position of a star along the scan and the sky coordinates of the samples in its image. In the early observations we studied, putting those numbers together often placed the star beyond one end of a strip on detector AF2 and beyond the **opposite end** on AF8.
 
@@ -77,6 +97,6 @@ Run the offline audit with Python 3.10 or newer.
 python3 -BS checks/replay.py
 ```
 
-The [full reproduction](checks/README.md) starts with ESA’s public files and recomputes the measurements. A useful next check would test other window classes or an independent calibration of the image origins, with the same time periods and all incomplete visits reported. The [two-star test](COMPONENT.md) also needs an independently measured profile before a small displacement can be trusted.
+The [full reproduction](checks/README.md) starts with ESA’s public files and recomputes the measurements. A useful challenge would measure the two sources’ brightnesses separately at the times of the predicted exchange. For the detector study, test other window classes or an independent calibration of the image origins, with the same time periods and all incomplete visits reported. The [component test](COMPONENT.md) also needs an independently measured profile before a small displacement can be trusted.
 
 Chris Hadad directed the project. OpenAI Codex developed the analysis, software and text and performed internal checks. No external review or priority claim. [AI assistance](AI-ASSISTANCE.md) · [Evidence and limitations](PROVENANCE.md) · [ESA/Gaia/DPAC credits](REFERENCES.md)
