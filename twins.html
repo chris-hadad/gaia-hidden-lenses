@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Two skies, one measured track</title>
+<style>
+:root{--ink:#132f3c;--muted:#415d64;--paper:#f6f8f4;--line:#d3dfdb;--teal:#00695b;--rust:#a13d18}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1090px;margin:auto;padding:32px 22px 48px}
+header{border-top:5px solid var(--teal);padding-top:20px}
+h1,h2{font:normal 2.1rem/1.14 Georgia,serif;letter-spacing:-.025em;margin:0 0 12px}h1{font-size:clamp(36px,5.2vw,62px)}
+h2{font-size:clamp(25px,3.5vw,34px)}p{margin:4px 0 14px;color:var(--muted);max-width:810px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+section,.controls{background:white;border:1px solid var(--line);border-radius:12px;padding:21px 24px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 30px;margin:22px 0 17px}
+label{display:block;font-size:15px;font-weight:600}output{float:right;font-variant-numeric:tabular-nums;color:var(--teal)}
+input[type=range]{display:block;width:100%;margin:11px 0 5px;accent-color:var(--teal)}button,select{border:1px solid #9eb4ae;padding:6px 12px;background:white;font:inherit;color:var(--ink);border-radius:6px;cursor:pointer}button:hover{background:#edf6f2}
+:focus-visible{outline:3px solid #26708d;outline-offset:3px}
+.actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px 13px;align-items:center;font-size:15px}
+.actions label{display:flex;align-items:center;gap:7px}#reset{margin-left:auto}
+.case{font-size:12px;font-weight:750;letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+#b .case{color:var(--rust)}.intro{min-height:50px;font-size:16px}
+svg{display:block;width:100%;height:auto}svg text{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted)}
+dl{margin:4px 0 0}dl div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0;gap:12px}dt{color:var(--muted)}
+dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}small,footer{color:var(--muted);font-size:14px}
+.summary{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;margin:17px 0;align-items:center}
+.summary b{color:var(--ink)}strong{color:var(--ink)}.readout{font-size:19px}
+@media(max-width:760px){main{padding:17px 13px 28px}body{font-size:16px}.grid,.summary,.controls{grid-template-columns:1fr}.controls,section{padding:16px}.intro{min-height:0}.summary{gap:5px}.actions{gap:10px}.actions label{width:100%}#reset{margin-left:0}}
+@media(max-width:380px){dl div{font-size:14px}.actions{font-size:14px}.actions label{font-size:14px}}
+</style>
+<main>
+<header>
+<p class="eyebrow">An idealized experiment &nbsp; / &nbsp; astrometric microlensing</p>
+<h1>Two skies, one measured track</h1>
+<p>A lens splits the light of one star into two images. Two unlensed stars can produce the same total light and centre of light if they vary together in just the right way. Move through the event or turn the scan direction to see which measurement can tell them apart.</p>
+</header>
+<div class="controls">
+<label>Time from peak <output id="tVal" for="t"></output><input id="t" type="range" min="-3" max="3" step=".01" value=".75"></label>
+<label>Closest approach <output id="uVal" for="u"></output><input id="u" type="range" min=".1" max="1" step=".01" value=".5"></label>
+<label>Scan angle <output id="pVal" for="p"></output><input id="p" type="range" min="-180" max="180" step="1" value="90"></label>
+<div class="actions">
+<label>Relative speed <select id="k"><option value=".5">Half</option><option value="1">Equal</option></select></label>
+<button id="peak">At peak</button><button id="wing">Other wing</button><button id="reset">Reset</button>
+</div>
+</div>
+<div class="grid">
+<section id="a"><p class="case">A &nbsp; / &nbsp; gravitational lens</p>
+<h2>One star, two images</h2><p class="intro">Gravity changes both the positions and the brightnesses of the images.</p>
+<svg viewBox="0 0 440 184" role="img" aria-label="Projected gravitational image positions and centroid"><g id="lens"></g></svg>
+<dl id="lensData"></dl></section>
+<section id="b"><p class="case">B &nbsp; / &nbsp; constructed alternative</p>
+<h2>Two variable stars</h2><p class="intro">One star stays at the origin. The second moves in a straight line. Both change brightness.</p>
+<svg viewBox="0 0 440 184" role="img" aria-label="Projected unlensed component positions and centroid"><g id="blend"></g></svg>
+<dl id="blendData"></dl></section>
+</div>
+<section class="summary">
+<div><h2>The centre follows the same curve</h2>
+<p class="readout" id="verdict" aria-live="polite"></p>
+<p id="width"></p>
+<small>The two component lanes show the same scan axis. Disc area represents light. The black diamond marks the centre. Spread is the light-weighted standard deviation before any instrument blur.</small>
+</div>
+<svg viewBox="0 0 440 266" role="img" aria-label="Coincident centre-of-light tracks projected along scan"><g id="track"></g></svg>
+</section>
+<footer>
+Time is in Einstein crossing times. Closest approach is in Einstein radii. The radius is fixed at 4 milliarcseconds (mas).
+The lens-to-source vector points east with increasing time and has a constant north component. Scan angle runs from north through east. Relative speed compares the two stars’ separation rate with the lens-to-source motion. This example uses the full light, without cropping or noise. The tuned brightness laws show a possible ambiguity. Their frequency in the sky is unknown.
+</footer>
+</main>
+<script>
+"use strict";
+const el = key => document.getElementById(key);
+const fixed = (x,n=3) => (Math.abs(x)<.5*10**(-n)?0:x).toFixed(n).replace("-","−");
+function scene(t,b,psi,k){
+  const u = Math.hypot(t,b), h = Math.hypot(u,2), s = u*u;
+  const a = (s+2)/(u*h), ang = psi*Math.PI/180;
+  const proj = t*Math.sin(ang)+b*Math.cos(ang), part = a/(k*(s+2));
+  const lens = [[(a+1)/2,2*(h-u)*proj/u],[(a-1)/2,-2*(h+u)*proj/u]];
+  const pair = [[a-part,0],[part,4*k*proj]];
+  function measure(points) {
+    const f = points[0][0]+points[1][0];
+    const x = points.reduce((sum,[light,position])=>sum+light*position,0)/f;
+    const variance = points.reduce((sum,[light,position])=>sum+light*(position-x)**2,0)/f;
+    return {points,f,x,spread:Math.sqrt(variance)};
+  }
+  return [measure(lens),measure(pair)];
+}
+function line(x,y,x2,y2,colour,attrs=""){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+colour+'" '+attrs+'/>';
+}
+function text(x,y,msg,anchor="middle"){
+  return '<text text-anchor="'+anchor+'" x="'+x+'" y="'+y+'">'+msg+'</text>';
+}
+function components(name,m,colour,labels){
+  const X = w=>220+11.1*w;
+  let pic=line(42,130,398,130,"#85999e")+line(220,8,220,130,"#ccd6d3");
+  for(const mark of [-15,-10,-5,0,5,10,15]) pic+=line(X(mark),130,X(mark),135,"#85999e")+text(X(mark),151,fixed(mark,0));
+  pic+=text(220,176,"Along the scan (mas)");
+  for(let i=0;i<2;i++) {
+    const [f,x]=m.points[i], y=26+i*48;
+    pic+=line(42,y,398,y,"#dae4e2")+line(X(x),y,X(x),126,colour,'stroke-dasharray="3 4" opacity=".42"');
+    pic+=text(16,y+5,labels[i])+'<circle cx="'+X(x)+'" cy="'+y+'" r="'+(9.6*Math.sqrt(f))+'" fill="'+colour+'"><title>Light '+fixed(f)+' at '+fixed(x)+' mas</title></circle>';
+  }
+  const c=X(m.x);
+  pic+='<path fill="#132f3c" d="M '+c+' 108 l 8 8 -8 8 -8 -8 Z"/>';
+  el(name).innerHTML=pic;
+  const values=[["Total light",fixed(m.f,4)+"×"],["Centre",fixed(m.x,4)+" mas"],["Spread",fixed(m.spread,4)+" mas"]];
+  el(name+"Data").innerHTML=values.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join("");
+}
+function draw(){
+  const t=+el("t").value,b=+el("u").value,p=+el("p").value,k=+el("k").value;
+  el("tVal").textContent=fixed(t,2);el("uVal").textContent=fixed(b,2);el("pVal").textContent=fixed(p,0)+"°";
+  const [a,d]=scene(t,b,p,k);
+  components("lens",a,"#00695b",["+","−"]);components("blend",d,"#a13d18",["1","2"]);
+  const X=u=>231+57*u,Y=y=>125-56*y;
+  let pic="";
+  for(let v of [-1,0,1])pic+=line(60,Y(v),402,Y(v),v===0?"#8aa4a5":"#d7e0e0")+text(42,Y(v)+5,fixed(v,0));
+  for(let v of [-3,-2,-1,0,1,2,3])pic+=text(X(v),234,fixed(v,0));
+  pic+=text(232,258,"Time from peak")+text(60,21,"Centre along scan (mas)","start");
+  const curves=["",""];
+  for(let i=0;i<=240;i++) {
+    const tau=-3+i/40, v=scene(tau,b,p,k);
+    for(let j=0;j<2;j++)curves[j]+=(i?"L":"M")+X(tau)+" "+Y(v[j].x)+" ";
+  }
+  pic+='<path fill="none" stroke="#00695b" stroke-width="5" d="'+curves[0]+'"/>';
+  pic+='<path fill="none" stroke="#cf5626" stroke-width="2.5" stroke-dasharray="7 4" d="'+curves[1]+'"/>';
+  pic+=line(X(t),33,X(t),213,"#132f3c",'stroke-dasharray="4 4"');
+  pic+='<circle fill="#132f3c" stroke="white" stroke-width="2" r="6.5" cx="'+X(t)+'" cy="'+Y(a.x)+'"/>';
+  el("track").innerHTML=pic;
+  el("verdict").textContent="Both scenes give "+fixed(a.f,4)+"× the reference light at "+fixed(a.x,4)+" mas.";
+  const gap=Math.abs(a.spread-d.spread);
+  el("width").textContent=(gap<.00005?"The spreads also coincide here. Change the time or scan angle.":"Their projected spreads differ by "+fixed(gap,4)+" mas. A calibrated image could reveal the difference.");
+}
+for (const k of ["t","u","p","k"])el(k).addEventListener("input",draw);
+el("peak").onclick=()=>{el("t").value=0;draw()};
+el("wing").onclick=()=>{el("t").value=-(+el("t").value||1);draw()};
+el("reset").onclick=()=>{for (const k of ["t","u","p"])el(k).value=el(k).defaultValue;el("k").value=".5";draw()};
+draw();
+</script>
+</html>

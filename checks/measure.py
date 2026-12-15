@@ -118,7 +118,7 @@ def group(times, gap):
     return np.cumsum(np.r_[0, np.diff(times) > gap])
 
 
-def baseline(observations, far):
+def baseline(observations, far, *, parameters=False):
     good = [i for i, v in observations.items() if v is not None]
     x, y, v, t, _ = zip(*(observations[i] for i in good))
     t, x, y = np.array(t), np.array(x), np.array(y)
@@ -132,10 +132,12 @@ def baseline(observations, far):
     # original analysis, which used a whitened singular-value fit.
     inv_x = np.linalg.solve(cov[np.ix_(use, use)], x[use])
     b = np.linalg.solve(inv_x.T @ x[use], inv_x.T @ y[use])
+    if parameters:
+        return b
     return dict(zip(good, y - x @ b))
 
 
-def measure(folder, key, linked=None):
+def calendar(folder, key):
     shift, ratio = companion(folder, key)
     al = epochs(folder / f"{key}-al.xml", key, "al")
     g = epochs(folder / f"{key}-g.xml", key, "g")
@@ -158,6 +160,11 @@ def measure(folder, key, linked=None):
         phase[i] = "early" if z <= 2 else "late" if z > 3 else "between"
     far = {i for i in use if phase[i] == "late" and abs(times[i][1]) >= 300}
     normal = {i: reduce_af(al[i]) for i in use}
+    return shift, ratio, al, g, img, times, repeated, numbers, use, phase, far, normal
+
+
+def measure(folder, key, linked=None):
+    _, ratio, al, g, img, times, repeated, numbers, use, phase, far, normal = calendar(folder, key)
     residual = baseline(normal, far)
     near = [i for i in use if phase[i] == "late" and abs(times[i][1]) <= 95]
     errors = []

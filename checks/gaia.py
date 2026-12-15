@@ -162,9 +162,21 @@ def epochs(path, key, product):
             "centroid_pos_error_al": "mas",
         },
         "g": {"g_obs_time": "d", "g_mag": "mag"},
-        "image": {"sm_samples": "electron", "af19_samples": "electron"},
+        "image": {
+            "sm_samples": "electron", "af19_samples": "electron",
+            "sample_pos_al": "mas", "sample_pos_ac": "mas",
+            "sample_size_al": "mas", "sample_size_ac": "mas",
+            "shear_term_al": "mas", "shear_term_ac": "mas",
+            "scan_pos_angle": "deg", "al_win_coord": "0.9828e-3s", "res_ref_time": "50ns",
+        },
     }[product]
     require(all(meta[x].get("unit", "").strip("'") == u for x, u in units.items()), "Unexpected units")
+    if product == "al":
+        require(meta["obs_time_tcb"].get("datatype") == "long", "Lossy observation times")
+    if product in ("al", "image"):
+        for name in ("ra0", "dec0"):
+            values = [float(p.get("value")) for p in root.iterfind(".//{*}PARAM") if p.get("name") == name]
+            require(len(values) == 1 and math.isfinite(values[0]), "Invalid tangent point")
     stream = t.find("{*}DATA/{*}BINARY2/{*}STREAM")
     require(stream.get("encoding") == "base64" and not stream.get("href"), "Expected embedded BINARY2")
     blob = base64.b64decode("".join(stream.text.split()), validate=True)

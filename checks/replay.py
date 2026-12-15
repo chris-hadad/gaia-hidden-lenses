@@ -10,6 +10,8 @@ from statistics import median
 
 from gaia import PAIRS, fetch, require
 from detections import check_near, log_urls, check_logs
+import windows
+import profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 DIGEST = "2502c04aa9f03a36f11cab06f3561ce899e7e44b3a4be24e833e5b51b6232a10"
@@ -148,17 +150,30 @@ if __name__ == "__main__":
     parser.add_argument(
         "--onboard", action="store_true", help="Check the six additional onboard queries"
     )
+    parser.add_argument("--pairs", action="store_true", help="Check the additional joint-pair query")
+    parser.add_argument("--profiles", action="store_true", help="Refit the strips with NumPy and SciPy")
     args = parser.parse_args()
     if args.fetch and args.raw is None:
         parser.error("--fetch needs --raw FOLDER")
     data = read_table()
     audit(data)
+    indices = windows.read_windows(data)
+    windows.audit(data, indices)
+    component = profiles.read_component(data)
     near = check_near(data)
-    if args.onboard and not args.raw:
-        parser.error("--onboard needs --raw FOLDER")
+    if (args.onboard or args.pairs or args.profiles) and not args.raw:
+        parser.error("--onboard, --pairs and --profiles need --raw FOLDER")
     if args.fetch:
-        fetch(args.raw, log_urls(near) if args.onboard else ())
+        extra = list(log_urls(near)) if args.onboard else []
+        if args.pairs:
+            extra.append(windows.pair_url())
+        fetch(args.raw, extra)
     if args.raw:
         check_raw(args.raw, data, near)
+        windows.check_raw(args.raw, indices)
         if args.onboard:
             check_logs(args.raw, near)
+        if args.pairs:
+            windows.joint_check(args.raw)
+        if args.profiles:
+            profiles.check_raw(args.raw, component)

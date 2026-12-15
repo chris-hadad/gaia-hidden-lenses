@@ -2,6 +2,16 @@
 
 [Research note](README.md) · [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Second edition, 15 December 2026 UTC
+
+The [first edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/62485a763d7ac3613e472e331ee5eb39fb25761e) is preserved. The two original tables, figure, explorer, predicted signs, failed light test and selected sources are unchanged. We added three follow-up checks after seeing those results.
+
+1. We found the exact pairs in the joint resolved-pair table after fixing the first analysis. The [second set of projections](WINDOWS.md) uses its fixed relative vectors. This comparison depends on the same mission.
+2. An attempt to fit both stars on the early strips failed across all 50 early visits. We inspected sample coordinates in individual records before counting detector positions outside the nominal strips. The coordinate and relative timing checks are exploratory. The initial charge ratios used sample indices and did not rely on assigning these absolute angular coordinates.
+3. On the later visits we first tried a symmetric profile and found that the edges of some separated strips can include light from the neighbour. We then learned a profile from both stars together. An initial width adjustment dilated the profile about the nominal origin. Its fitted mean could be offset from that origin, so changing the width also moved the centre. The reported [component experiment](COMPONENT.md) preserves each fitted profile’s mean during dilation. The other star’s profile is an additional stress, with both targets already known. These changes were made before this edition.
+
+The [two mathematical examples](AMBIGUITY.md) describe possible failures of identification. They are separate from the measured positions. No estimate of their prevalence and no new target search. The public scripts reproduce the four tables and the numerical example for a finite strip. The full instrument response, on-board selection, and an independent third field remain open.
+
 ## First edition, 15 December 2026 UTC
 
 The original question was whether knowing the time of a microlensing event from ground observations could reveal a gravitational displacement in Gaia that a photometric search might miss. A real brightening can instead change the relative contribution of two stars. That can move the measured position even when there is no measurable gravitational shift.

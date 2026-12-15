@@ -1,10 +1,12 @@
 # When Gaia sees two stars as one
 
-**A scan-angle check on two published microlensing candidates**
+**A scan-angle and image-coordinate study of two published microlensing candidates**
 
-15 December 2026 • First research note • [Methods](METHODS.md) · [Reproduce](checks/README.md) · [Data and credits](REFERENCES.md)
+15 December 2026 • Second edition • [Methods](METHODS.md) · [Reproduce](checks/README.md) · [Data and credits](REFERENCES.md) · [Revision history](PROVENANCE.md)
 
-**[Explore the measurements](explore.html)** · Download the HTML file and open it locally to rotate the scan axis and inspect every visit. It works offline.
+[Explore the measurements](explore.html) · [Compare a lens with two variable stars](twins.html) · Download either HTML file and open it locally. Both work offline.
+
+**New in this edition.** On every early visit to these two stars, at least one fitted detector position falls outside the nominal image strip when we combine two Gaia data products. The effect disappears in the later visits. We also tested whether the later images could recover a small movement of just one star. [The detector check](WINDOWS.md) · [The movement test](COMPONENT.md)
 
 GaiaDR4-ULENS-0834 and GaiaDR4-ULENS-0996 both appeared to brighten early in the mission. The catalogue team already warned that the astrometry was unreliable and that light from Gaia’s other telescope could be involved. [Catalogue §4.5](https://arxiv.org/html/2612.04044v1#S4.SS5) · [ESA validation](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu7var/sec_cu7var_ml/ssec_cu7var_ml_qa.html)
 
@@ -33,9 +35,25 @@ The **image samples** help interpret the shifts. The central charge in the narro
 
 The geometry explains the direction and approximate size of repeated shifts in these two examples. All 11 later close visits carry Gaia’s same-peak blend flag. None of their along-scan detector measurements was used in Gaia’s global astrometric solution. A check for disagreement between detectors missed all 11 because a whole visit can move coherently.
 
+Both pairs also appear in Gaia’s joint astrometric solutions. After the first analysis, we used the fixed pair vectors from that table, reversing the direction for #0996. All 11 signs still agree. Median errors fall to 0.535 and 0.464 mas. These solutions share mission observations. [Exact comparison](WINDOWS.md#the-later-visits-and-a-different-pair-solution)
+
 We also searched the [onboard detection records](data/near.csv) for nearby detections through the other telescope. One of 50 early close visits and none of the 11 later ones met our wider proximity rule. A missing detection cannot rule out stray light, a fainter source or an earlier loss. Both effects can coexist.
 
 **The simple model has a limited range.** At intermediate separations some visits depart dramatically from a single-star trajectory, including one by 122 mas. The pair formula does not describe all of them. The two stars in a pair need not be gravitationally bound. This check cannot exclude an additional lensing event, establish a new lens, measure a lens mass or give a contamination rate for the catalogue.
+
+## Do the image coordinates agree?
+
+**252 of 393 early detector comparisons fall outside the strip, versus zero of 1,123 later comparisons.** A detector here is one part of a visit. The 50 early visits belong to just two scan groups. The early dates fall in a period already excluded from Gaia’s main astrometric solution. We have not established a cause or a catalogue-wide rate.
+
+![For both objects the inferred detector positions run from one side of the nominal window to the other at early times. Later measurements are near the middle.](windows.png)
+
+The [coordinate check](WINDOWS.md) explains the three numbers needed to test a strip. An internal timing comparison shows the same change between periods. We left the early scans out of the next position experiment.
+
+## Can we recover one star’s motion?
+
+On the later close visits we replaced the estimated light of one star with two gravitationally deflected images. We also inserted the same brightening at the original position. **The fit responded to the change, yet a brightening alone left substantial apparent motion.** The median absolute estimates in that control were 1.230 and 0.253 mas. Only one of the eleven estimates was within 0.2 mas of zero. This experiment keeps the original noise and window selection. It cannot tell us the true motion in the recorded visits. [Method and all fits](COMPONENT.md)
+
+There is another ambiguity even with perfectly measured total light. Two stars moving on straight lines can reproduce the complete brightness and centre-of-light track of a point lens if their brightnesses vary together in a specific way. [Try it](twins.html) or [inspect the construction and its limits](AMBIGUITY.md).
 
 ## Challenge the result
 
@@ -45,6 +63,6 @@ Run the offline audit with Python 3.10 or newer.
 python3 -BS checks/replay.py
 ```
 
-The [full reproduction](checks/README.md) starts with ESA’s public files and recomputes the table. The most useful challenges would test whether a different treatment of the windows preserves the signed shifts, whether a realistic image model can predict the intermediate visits, and whether the rule transfers to stars chosen without a prior warning.
+The [full reproduction](checks/README.md) starts with ESA’s public files and recomputes the tables. A useful independent test would compare the same detector indices on stars chosen without a prior warning, in both early and later periods, including isolated stars. A second test would use an independently measured profile to check the response to the small displacement.
 
 Chris Hadad directed the project. OpenAI Codex developed the analysis, software and text and performed internal checks. No external review or priority claim. [AI assistance](AI-ASSISTANCE.md) · [Evidence and limitations](PROVENANCE.md) · [ESA/Gaia/DPAC credits](REFERENCES.md)
