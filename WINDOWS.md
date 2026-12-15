@@ -20,17 +20,21 @@ The 12 sample centres run from 0 through 11. Including half a sample on either s
 
 Use `centroid_pos_al` in [epoch astrometry](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) and `sample_pos_al` and `sample_size_al` in [epoch images](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_image.html). Match the release, source, transit, tangent point and detector slot. This checks consistency under the nominal coordinate mapping. The two products have different calibrations.
 
-| Event | Period | Visits | Usable detector pairs | Outside | Outside after adding a sample at each end |
+| Event | Period | Visits compared / listed | Usable detector pairs | Outside | Outside after adding a sample at each end |
 |---|---|---:|---:|---:|---:|
-| #0834 | Early | 12 | 94 | 61 | 58 |
-| #0834 | Late | 87 | 639 | 0 | 0 |
-| #0996 | Early | 38 | 299 | 191 | 185 |
-| #0996 | Between | 1 | 8 | 0 | 0 |
-| #0996 | Late | 62 | 484 | 0 | 0 |
+| #0834 | Early | 12 / 12 | 94 | 61 | 58 |
+| #0834 | Late | 83 / 87 | 639 | 0 | 0 |
+| #0996 | Early | 38 / 38 | 299 | 191 | 185 |
+| #0996 | Between | 1 / 1 | 8 | 0 | 0 |
+| #0996 | Late | 62 / 62 | 484 | 0 | 0 |
 
 Each early group contains many scans of the same star over a few days. Together these are **two early groups**. A detector pair is a comparison between two records of one measurement. The 393 comparisons are dependent. The 11 later close visits also have Gaia’s shared-peak flag. They supply 87 detector comparisons, all inside the strip. A shared peak alone does not explain the early pattern.
 
-**Which observations entered?** Keep the [original time periods, duplicate handling and geometry](METHODS.md). Use AF2 through AF9 in the faint one-dimensional class. AF1 has only six samples. Require a full-width, untrimmed strip with valid charge samples, no missing window, edge loss, gate or pointing change, and a positive finite centroid error with the specified processing flags. Allow at most 0.1 mas deviation from the nominal 58.9 mas pitch. The early sample lost seven nonexistent AF9 slots in row 4. Of the 1,192 possible later slots, 1,123 were compared. Blank entries in [the table](data/windows.csv) are unavailable for this test. [Exact checks](checks/windows.py)
+**Which observations entered?** Keep the [original time periods, duplicate handling and geometry](METHODS.md). Use AF2 through AF9 in the faint one-dimensional class. AF1 has only six samples. Require a full-width, untrimmed strip with finite, nonconstant charges, no missing window, edge loss, gate or pointing change, and a positive finite centroid error with the specified astrometric processing flags. Require the pitch to differ from 58.9 mas by less than 0.1 mas. This screen can retain image warnings about charge injection or damaged samples.
+
+The early sample lost seven nonexistent AF9 slots in row 4. Of the 1,192 possible later slots, 1,123 were compared. Four later #0834 visits had no usable comparison at all. All four remain in [the table](data/windows.csv) with blank indices. The figure shows the range of available values.
+
+**A stricter check.** Also exclude charge-injection warnings and the [profile test’s](checks/profiles.py) extra image-quality and geometry failures. This leaves **244 of 380** early positions outside and **zero of 1,088** later. The original eight mission files suffice to repeat both screens. [Exact checks](checks/windows.py)
 
 ## An internal timing check
 

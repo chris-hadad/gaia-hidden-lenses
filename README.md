@@ -6,7 +6,7 @@
 
 [Explore the measurements](explore.html) · [Compare a lens with two variable stars](twins.html) · Download either HTML file and open it locally. Both work offline.
 
-**New in this edition.** On every early visit to these two stars, at least one fitted detector position falls outside the nominal image strip when we combine two Gaia data products. The effect disappears in the later visits. We also tested whether the later images could recover a small movement of just one star. [The detector check](WINDOWS.md) · [The movement test](COMPONENT.md)
+**New in this edition.** On every early visit to these two stars, at least one fitted detector position falls outside the nominal image strip when we combine two Gaia data products. We found no such position in the 145 later visits we could check. Four more lacked a usable comparison. We also tested whether the later images could recover a small movement of just one star. [The detector check](WINDOWS.md) · [The movement test](COMPONENT.md)
 
 GaiaDR4-ULENS-0834 and GaiaDR4-ULENS-0996 both appeared to brighten early in the mission. The catalogue team already warned that the astrometry was unreliable and that light from Gaia’s other telescope could be involved. [Catalogue §4.5](https://arxiv.org/html/2612.04044v1#S4.SS5) · [ESA validation](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu7var/sec_cu7var_ml/ssec_cu7var_ml_qa.html)
 

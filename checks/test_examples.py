@@ -106,6 +106,11 @@ class Examples(unittest.TestCase):
         ):
             self.assertIsNone(windows.points(a, im | {name: v(bad)}, 2))
         self.assertIsNone(windows.points(a | dict(centroid_pos_error_al=v(0.0)), im, 2))
+        # A charge-injection warning passes the ordinary comparison.
+        # It must fail the tighter image mask.
+        warned = im | {"ccd_acq_flags": v(65)}
+        self.assertIsNotNone(windows.points(a, warned, 2))
+        self.assertIsNone(profiles.profile_input(warned, a, 2))
 
 
 if __name__ == "__main__":

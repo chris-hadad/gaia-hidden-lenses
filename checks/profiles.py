@@ -67,10 +67,8 @@ def read_component(visits, path=TABLE):
     return rows
 
 
-def sample_grid(r, a, j, t, beta, delta):
-    import numpy as np
-    from scipy.special import ndtr
-
+def profile_input(r, a, j):
+    """Stricter strip mask. The coordinate audit uses it for a sensitivity check."""
     if (
         r["n_samp_al"][j] != 12
         or r["gates"][j]
@@ -85,7 +83,7 @@ def sample_grid(r, a, j, t, beta, delta):
     pitch, rate, vz = r["sample_size_al"][j], a["ac_rate"], r["shear_term_ac"][j]
     w0, z0 = r["sample_pos_al"][j], r["sample_pos_ac"][j]
     angle = r["scan_pos_angle"][j]
-    data = np.array(r["af19_samples"][6 + 12 * (j - 2) : 6 + 12 * (j - 1)])
+    data = r["af19_samples"][6 + 12 * (j - 2) : 6 + 12 * (j - 1)]
     if not (
         abs(pitch - 58.9) < 0.1
         and abs(w0) < 2000
@@ -93,9 +91,22 @@ def sample_grid(r, a, j, t, beta, delta):
         and abs(vz) < 1
         and math.isfinite(angle)
         and abs(rate) < 2
-        and np.isfinite(data).all()
+        and len(data) == 12
+        and all(math.isfinite(x) for x in data)
     ):
         return None
+    return pitch, rate, vz, w0, z0, angle, data
+
+
+def sample_grid(r, a, j, t, beta, delta):
+    import numpy as np
+    from scipy.special import ndtr
+
+    raw = profile_input(r, a, j)
+    if raw is None:
+        return None
+    pitch, rate, vz, w0, z0, angle, values = raw
+    data = np.asarray(values)
     s, c = math.sin(math.radians(angle)), math.cos(math.radians(angle))
     dt = (t - 2739.375) / 365.25
 

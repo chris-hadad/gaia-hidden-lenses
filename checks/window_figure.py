@@ -63,7 +63,7 @@ def figure(path):
             ax.axhline(edge, lw=1.0, color="#81AFA5")
         ax.set(
             xlim=(1.48, 9.52),
-            ylim=(-12.0, 24.0),
+            ylim=(-14.0, 24.0),
             xticks=range(2, 10),
             yticks=(-10, -5, 0, 5, 10, 15, 20),
         )
@@ -88,6 +88,9 @@ def figure(path):
                 for col in INDICES
             ]
             x = [j + dx for j in range(2, 10)]
+            bottom, top = ax.get_ylim()
+            if any(min(v) <= bottom or max(v) >= top for v in data):
+                raise ValueError("Plot bounds would clip a detector range")
             ax.vlines(
                 x,
                 list(map(min, data)),
@@ -122,7 +125,7 @@ def figure(path):
     fig.text(
         0.048,
         0.081,
-        "Markers show medians. Bars span the full range, including outliers. One visit between periods is omitted here.",
+        "Medians and ranges of available values. Four late visits lack comparisons. One visit falls between periods.",
         fontsize=11.7,
         color=SUB,
     )

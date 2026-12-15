@@ -129,9 +129,11 @@ def tangent(file):
 
 def reconstruct(directory):
     from measure import calendar
+    from profiles import profile_input
 
     for key in PAIRS:
-        _, _, al, _, img, visits, _, _, use, _, _, _ = calendar(directory, key)
+        _, _, al, _, img, visits, _, _, use, phase, _, _ = calendar(directory, key)
+        strict = {"early": [], "late": []}
         require(
             tangent(directory / f"{key}-al.xml")
             == tangent(directory / f"image-{key}.xml"),
@@ -159,6 +161,10 @@ def reconstruct(directory):
                 if a["obs_time_tcb"][j] > 0 and math.isfinite(a["scan_pos_angle"][j])
             )
             columns = [points(a, r, j) for j in range(2, 10)]
+            if phase[t] in strict:
+                for j, point in enumerate(columns, 2):
+                    if point is not None and profile_input(r, a, j) is not None:
+                        strict[phase[t]].append(abs(point[0] - 5.5) > 6)
             valid = [v for v in columns if v is not None]
             span = None
             if len(valid) >= 2:
@@ -177,6 +183,15 @@ def reconstruct(directory):
                 span,
                 *(v[0] if v is not None else None for v in columns),
             )
+        counts = [(sum(x), len(x)) for x in strict.values()]
+        require(
+            counts
+            == ([(58, 89), (0, 617)] if key == "0834" else [(186, 291), (0, 471)]),
+            "Stricter detector mask changed",
+        )
+        print(
+            f"#{key} stricter image check, early {counts[0][0]}/{counts[0][1]} outside, late 0/{counts[1][1]}"
+        )
 
 
 def read_windows(visits, path=TABLE):
@@ -233,6 +248,11 @@ def audit(visits, windows):
             outside = sum(abs(x - 5.5) > 6 for line in values for x in line)
             pad = sum(abs(x - 5.5) > 7 for line in values for x in line)
             total = sum(map(len, values))
+            measured = sum(bool(v) for v in values)
+            require(
+                len(rows) - measured == (4 if key == "0834" and phase == "late" else 0),
+                "Missing visit comparison",
+            )
             span = [w["timing_range"] for w in rows if w["timing_range"] is not None]
             if phase == "early":
                 require(
@@ -260,7 +280,7 @@ def audit(visits, windows):
                 )
             print(
                 f"  {phase}: {outside}/{total} outside, {pad} after padding, "
-                f"{len(rows)} visits, timing ranges {min(span):.5f} to {max(span):.5f} samples"
+                f"{measured}/{len(rows)} visits compared, timing ranges {min(span):.5f} to {max(span):.5f} samples"
             )
 
 
