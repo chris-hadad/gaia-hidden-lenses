@@ -6,9 +6,11 @@ A star’s orbital motion can imitate part of the signal used to weigh a gravita
 
 We returned to the published event GaiaDR4-ULENS-0826. Its reported lens mass is 5.44 times the mass of the Sun. We asked how likely the mass is to lie more than 20% away from that value, first with a single background star and then allowing it a white-dwarf companion.
 
-With one model for stellar distances, motions and light, our single-source calculation puts **24.4%** of the probability outside that range. Starting with a **10%** chance of the specified companion raises it to **25.2%**. A five-percentage-point increase would require a starting chance of about **52%** (47–57% in the numerical checks). Put every binary near a one-year period and the requirement falls to about **18%**.
+With one model for stellar distances, motions and light, our single-source calculation puts **24.4%** of the probability outside that range. Starting with a **10%** chance of the specified companion raises it to **25.2%**. A five-percentage-point increase would require a starting chance of about **52%** (47–57% using our two main numerical methods). Put every binary near a one-year period and the requirement falls to about **18%**.
 
 ![Two models of stellar populations give different changes in the probability outside the mass interval. Restricting the orbits to nearly a year has a larger effect in both.](weights.png)
+
+The bars use the two methods chosen for the comparison. An [extra numerical probe](WEIGHTS.md#what-counts-as-numerically-resolved) gives a much wider range and leaves the crossing uncertain. At a 10% starting chance, even that wider check stays below a 1.63-point increase for the full physical model.
 
 **Try it.** Download the [offline calculator](weights.html). Move the prior probability, switch to broader assumptions, or ask about a lens below three solar masses. The vertical scale changes with the question.
 

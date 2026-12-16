@@ -32,7 +32,7 @@ These are central numerical estimates for the probability **outside** the mass i
 
 ![Changes in the two period models as the prior binary probability runs from zero to one. The physical model crosses five points earlier than the logarithmic model.](weights.png)
 
-**How close is the decision?** The numerical range for the five-point crossing is 47.1–57.3% in the full physical model and 15.4–19.3% in the near-year case. The corresponding near-year range with logarithmic priors is 47.8–57.0%. For the wider logarithmic model, the all-binary increase is 2.63–3.42 points in the main numerical checks.
+**How close is the decision?** The two main methods give a numerical range for the five-point crossing of 47.1–57.3% in the full physical model and 15.4–19.3% in the near-year case. The corresponding near-year range with logarithmic priors is 47.8–57.0%. For the wider logarithmic model, the all-binary increase is 2.63–3.42 points in the main numerical checks. Including the [noisier probe](#what-counts-as-numerically-resolved) would fail the full physical model’s evidence precision test and leave a crossing open near 98.5% or higher in the full logarithmic model.
 
 * At a starting chance of **0.4%** the full physical model gives an increase of **0.033 point**, with a numerical range of 0.030–0.036.
 * At **10%** the increase is **0.85 point** (0.76–0.94). The measurements reduce the chance of this type of binary from 10% to 7.3% under these assumptions. The near-year case gives a 2.92 point increase (2.73–3.26).

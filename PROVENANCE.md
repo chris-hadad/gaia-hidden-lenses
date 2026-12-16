@@ -14,6 +14,8 @@ The two methods agreed on the scale of the change at small starting probabilitie
 
 The [published table](data/weights.csv) gives enough information to recompute the two main sets of curves, including the separate near-year test, and their numerical diagnostics. It omits the original measurements, visit and source identifiers, fitted parameter vectors, private overlap decisions and individual draws. The alternative detector reductions and companion classes are reported in aggregate in [the weight study](WEIGHTS.md). These conclusions are conditional on the models and data selection. There has been no external replication.
 
+Internal review of the reader led us to show the effect of the extra, less precise calculation alongside the two main methods’ ranges. We also clarified the small-mass result. The central changes from both main methods are positive, and the combined numerical intervals include zero. The estimates did not change.
+
 ## Seventh edition, 16 December 2026 UTC
 
 The [sixth edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/0a5f4942fd2fb488f3ca3891ec7263ba65234677) studied the brighter image relative to its lens on six hypothetical visits. Gaia generally measures one coordinate of the combined light from unresolved images. We asked whether both the brightening and the movement of that light could agree for different masses.

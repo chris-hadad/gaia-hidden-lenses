@@ -126,7 +126,7 @@ def draw(path):
     text(
         0.055,
         0.097,
-        "Dots mark a five-point change. Horizontal bars show how far that crossing moves in the numerical checks.",
+        "Dots mark five points. Bars show the crossing range from the two main methods. An extra check leaves more uncertainty.",
         12.1,
     )
     text(

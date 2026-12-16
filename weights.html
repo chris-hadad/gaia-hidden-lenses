@@ -45,6 +45,7 @@ figcaption{margin-top:6px}
 .panel .num{font-size:clamp(2rem,3vw,2.5rem);font-weight:730;letter-spacing:-.034em;line-height:1.24;color:var(--sea);margin:5px 0}
 .panel .num.near{color:var(--rust)}
 .panel .switch{color:var(--ink);font-size:.92rem;max-width:35em}
+.probe{border-left:3px solid #c87c40;margin:11px 0 0;padding:1px 0 1px 12px;color:#733311;font-size:.87rem;line-height:1.44}
 .metric{padding:14px 0 17px;border-bottom:1px solid var(--line)}
 .metric:first-child{padding-top:0}
 .metric .heading{color:var(--grey);font-size:.84rem}
@@ -132,6 +133,7 @@ table{font-size:.78rem}
 <div class="num" id="change0"></div>
 <p id="band0" class="band"></p>
 <p class="pair" id="pair0"></p><p class="switch" id="switch0"></p>
+<p class="probe" id="probe" hidden></p>
 </div>
 <div class="metric">
 <div class="heading"><b>Near one year</b><span id="ratio1"></span></div>
@@ -148,7 +150,7 @@ table{font-size:.78rem}
 </section>
 <details>
 <summary>See the numerical checks at fixed starting probabilities</summary>
-<p class="note">Each interval is the spread allowed by repeated calculations and their numerical checks, in percentage points. It does not include uncertainty about the underlying population or the instrument.</p>
+<p class="note">These intervals in percentage points cover the two main numerical methods specified in advance. They exclude the noisier probe in the original coordinates, uncertainty about the population and instrument, and any solutions missed by both methods.</p>
 <table><thead><tr><th>Prior</th><th>100–1,000 days</th><th>Near one year</th></tr></thead><tbody id="bands"></tbody></table>
 </details>
 <footer>Conditional sensitivity of GaiaDR4-ULENS-0826. These curves use rounded integrated results from 93 brightnesses and 89 positions of one previously studied event. They neither identify a companion nor revise the published classification. Read WEIGHTS.md for assumptions, limitations and source credits. This file works offline.</footer>
@@ -173,11 +175,11 @@ function num(x){return signed(x)+value(Math.abs(x),2);}
 function threshold(r){
   if(!r.annual_check)return "Annual consistency check unresolved.";
   const a=Math.abs(r.binary-r.single);
-  if(tail==="below"&&a<.001)return "The sign of this tiny difference can change across numerical methods.";
-  if(a<.05)return r.interval[0]===null?"The central calculation and numerical checks stay below five points.":"The central calculation stays below five points. The numerical checks leave a crossing open.";
+  if(tail==="below"&&a<.001)return "Both main methods estimate a tiny increase at a 100% prior. Their combined numerical interval spans zero, so the direction is uncertain.";
+  if(a<.05)return r.interval[0]===null?"Both main methods stay below five points, even at a 100% prior.":"The central calculation stays below five points. The two main methods leave a crossing open.";
   const q=.05/(.05+r.ratio*(a-.05));
   const mark=(z)=>Math.round(100*z)+"%";
-  const range=r.interval[1]===null?"The numerical checks leave the crossing uncertain.":"The numerical range is "+mark(r.interval[0])+" to "+mark(r.interval[1])+".";
+  const range=r.interval[1]===null?"The two main methods leave the crossing uncertain.":"The two main methods give a range of "+mark(r.interval[0])+" to "+mark(r.interval[1])+".";
   return "Five points at a prior of about "+mark(q)+". "+range;
 }
 function diagnostic(r,p,box){
@@ -190,7 +192,7 @@ function diagnostic(r,p,box){
   const [, ,lo,hi,flag]=entry;
   const band=value(100*lo,3)+" to "+value(100*hi,3);
   const message=flag==="unresolved"?"The five-point test is unresolved.":flag==="below"?"Below five points.":"At least five points.";
-  box.textContent=p===0?"Zero by definition.":"Numerical range "+band+" points. "+message;
+  box.textContent=p===0?"Zero by definition.":"Two-method range "+band+" points. "+message;
   if(flag==="unresolved")box.classList.add("open");
 }
 function chosen(){
@@ -236,6 +238,10 @@ function graph(pair,p){
 function draw(){
   const p=Number(el("probability").value)/1000,pair=chosen();
   el("prior").value=percent(p);
+  el("probe").hidden=tail!=="outside";
+  el("probe").textContent=prior==="physical"
+    ?"Four extra pairs of noisier runs used the original coordinates. Including them would fail the evidence precision test and leave a crossing open anywhere from about 25% upward, or no crossing at all. At a 10% prior even this wider range stays below 1.63 points."
+    :"Four extra pairs of noisier runs used the original coordinates. Including them would leave a five-point crossing open at a prior around 98.5% or higher. At a 10% prior even this wider range stays below 0.42 point.";
   el("probability").setAttribute("aria-valuetext",percent(p));
   for(const b of document.querySelectorAll("[data-p]"))b.setAttribute("aria-pressed",String(Number(b.dataset.p)===p*1000));
   for(const k of ["physical","log","below","outside"]) el(k).setAttribute("aria-pressed",String(k===prior||k===tail));
