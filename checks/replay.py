@@ -170,6 +170,12 @@ if __name__ == "__main__":
     import forecast_counts
     passage.audit()
     forecast_counts.audit()
+    import seasons
+    seasons.audit()
+    import two_masses
+    import dr2
+    two_masses.audit()
+    dr2.audit()
     near = check_near(data)
     if (args.onboard or args.pairs or args.profiles) and not args.raw:
         parser.error("--onboard, --pairs and --profiles need --raw FOLDER")

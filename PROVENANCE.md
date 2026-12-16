@@ -2,6 +2,16 @@
 
 [Research note](README.md) · [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Sixth edition, 16 December 2026 UTC
+
+The [fifth edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/4a1598603cb851b962a5282d2c65211876db7c77) studied forecast arithmetic and light entering an image. We next asked what changing a forecast does to an observing schedule. The two annual examples, four scheduling rules, main comparison, failure criteria and link checks preceded retrieval of the earlier catalogue. The example in which the motion hedge succeeds was chosen after varying the synthetic offsets. Neither example estimates a frequency.
+
+We had already seen the later catalogue. The two tables use overlapping Gaia data. We retrieved a count and one complete projection of the earlier table, then screened both endpoints of every pair. A scheduling routine received only the earlier forecast and an exclusion decision. All its dates were fixed before the comparison with the revised forecasts. This is a retrospective test of modelled shifts. No new individual observations were obtained.
+
+The [DR2 parallax conventions](DR2.md) were inferred from the table after inspecting discrepancies. The flexible-precision bounds, cancellation models beyond a single worst loss and [two-mass result](MASSES.md) are follow-up analyses. We first found a numerical agreement with two different possible source orbits. We then checked exact existence, widened the period search and tested the remaining cases against the continuous range. The six equally spaced visits in the diagram are an independent mathematical example, separate from the appointment grid in the forecast comparison.
+
+The [public checks](checks/README.md) start at complete public inputs for the forecast arithmetic and explicit model inputs for the other examples. We report the restricted forecast comparison in aggregate. Individual alignments, appointments and exclusions from overlapping investigations are not included, so readers cannot independently reconstruct those subset counts from this repository. No new sky sample, calibration, lens discovery or observing proposal follows.
+
 ## Fifth edition, 16 December 2026 UTC
 
 The [fourth edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/4be732540b1daf6b2350ca8096e64795fcaae404) studied unresolved stars. We next asked whether a **known foreground star** and a separate background image would solve the identification problem.

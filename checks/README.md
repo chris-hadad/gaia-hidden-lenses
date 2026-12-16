@@ -8,6 +8,40 @@ python3 -BS checks/replay.py
 
 It verifies the four original tables, the six files from the detector study, the three-rate table and the forecast counts. It also checks the optimal three-observation design. It recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. It also verifies the two moving-star constructions and checks the table of smallest passing error multipliers. To repeat the measurements, start with the mission files.
 
+## Six visits and two possible masses
+
+The [two masses](../MASSES.md) and [two seasons](../SEASONS.md) examples use no catalogue. These commands run offline with the standard library.
+
+```sh
+python3 -BS checks/two_masses.py
+python3 -BS checks/test_masses.py
+python3 -BS checks/seasons.py
+python3 -BS checks/test_seasons.py
+```
+
+The [source orbit calculation](two_masses.py) uses six-point Fourier coefficients. The [interactive diagram](../masses.html) instead solves a six-by-six system. Download the HTML file to open locally. The two relative positions should agree at every original date to within $10^{-10}$ mas. When only the third date moves 60 days later the two fixed predictions should differ by about .093304 mas. The test also checks the distant-source counterexample, the projected orbits, companion masses and light adjustment.
+
+The [schedule reader](seasons.py) uses the stated synthetic appointments, finds the two reference minima, computes the lensing shifts, removes a fresh motion fit on the surviving dates and checks the single-loss bound. It also recomputes the best attainable power with fractional allocation using [four numerical witnesses](../data/schedules.json). Each lists signed days from the original forecast, precision units adding to six and a competing ordinary path in the order east and north position, east and north velocity, parallax. The lower check uses the visits listed. The upper check includes every legal date in the 261-date grid. They are independent of the optimization code that found the allocations.
+
+The [reported forecast stress test](../SEASONS.md#a-retrospective-check-on-real-forecasts) is an aggregate result from a restricted sample. The selected pairs, individual appointments and overlap exclusions are not included. Neither the 998-pair comparison nor the 547-case orbital check is reproduced by these public scripts.
+
+## Check the earlier catalogue
+
+The [DR2 reader](dr2.py) uses only the standard library and shares the scalar ephemeris helper below. For access to the original public data, check [the credits and usage terms](../REFERENCES.md). The following command prints a single HTTPS address without using the network.
+
+```sh
+python3 -BS checks/dr2.py --url
+```
+
+Save that response once as `raw/plc2.xml`. Use the same `raw/de440s.bsp` kernel as for the later forecast calculation below. Run the first command to repeat the [DR2 calculation](../DR2.md) or the second to include the exact-key count once the EDR3 table is also present.
+
+```sh
+python3 -BS checks/dr2.py --table raw/plc2.xml --kernel raw/de440s.bsp
+python3 -BS checks/dr2.py --table raw/plc2.xml --kernel raw/de440s.bsp --later raw/plc3.xml
+```
+
+The reader checks the 41 requested fields, units, version by sorted-value digest and exact identifiers. It uses decimal arithmetic for the radius and displacement and spherical propagation for the closest separations. Expect 3,914 radii verified, 62 nominal increases over 1% at each observer and, optionally, 2,555 recurring ordered identifiers. Changed serialization or a new version should be investigated before comparing results.
+
 ## Repeat the forecast comparison
 
 [Catalogue comparison](../FORECASTS.md) · [Straight-line calculation](../PASSAGE.md) · [Credits](../REFERENCES.md)
@@ -128,7 +162,7 @@ python3 -B checks/replay.py --raw raw --onboard --pairs --profiles
 * [windows.csv](../data/windows.csv) follows the same 200 rows as the visit table. `obmt_rev` is on-board mission time in six-hour revolutions. `scan_deg` is the reference scan position angle. `joint_mas` is the projected separation, before light weighting. `af2` through `af9` give dimensionless sample indices. `timing_range` is the largest pairwise disagreement in sample units. Blank entries mean the corresponding comparison was unavailable. [Definitions](../WINDOWS.md)
 * [component.csv](../data/component.csv) uses the eleven late close visits. The first position fit uses the recorded image. The next three estimates use the same brightening with zero, negative and positive motion. `transmission` is the difference of the signed estimates divided by 8/3 mas. The `other_` columns change only the profile used for the insertion and subtraction. [Assumptions and limits](../COMPONENT.md)
 
-To rebuild the original explorer with the standard library and redraw the five figures with Matplotlib installed, run the following commands.
+To rebuild the original explorer with the standard library and redraw the seven figures with Matplotlib installed, run the following commands.
 
 ```sh
 python3 -BS checks/explore.py reproduced.html
@@ -137,6 +171,8 @@ python3 -B checks/window_figure.py reproduced-windows.png
 python3 -B checks/period_figure.py reproduced-periods.png
 python3 -B checks/exchange_figure.py reproduced-exchange.png
 python3 -B checks/passage_figure.py reproduced-passage.png
+python3 -B checks/season_figure.py reproduced-seasons.png
+python3 -B checks/mass_figure.py reproduced-masses.png
 ```
 
 See the [measurement details](../METHODS.md) and [test order](../PROVENANCE.md) before interpreting a successful replay.

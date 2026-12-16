@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Two lens masses, six positions</title>
+<style>
+:root{--ink:#102f40;--sea:#006d65;--rust:#ab401b;--soft:#e5f2ed;--mute:#455f6f;--line:#c8dadc;--paper:#f7faf9}
+*{box-sizing:border-box}
+body{font:16px/1.5 system-ui,sans-serif;background:var(--paper);margin:0;color:var(--ink)}
+main{max-width:1140px;margin:auto;padding:26px 28px 48px}
+header,.bar,.labels,.choices,.key{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{color:var(--sea);text-transform:uppercase;font-weight:780;font-size:.75rem;letter-spacing:.14em}
+h1{font:500 clamp(2.2rem,5vw,3.7rem)/1.04 Georgia,serif;margin:20px 0 13px;letter-spacing:-.035em}
+p,h2,h3{margin:0}
+h2{font-size:1.14rem;line-height:1.32}
+p{max-width:88ch}
+button,select{font:630 .88rem/1.3 system-ui,sans-serif;background:#fff;border:1px solid #9db7bb;color:var(--ink);padding:9px 14px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{background:#e0f1ec}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0677a5;outline-offset:4px}
+.choices,.key{justify-content:flex-start;gap:7px 12px}
+.bar{margin:20px 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{font-weight:680;font-size:.94rem}
+.adjust{min-width:0;padding:13px 0 10px;border-top:1px solid var(--line)}
+input[type=range]{width:100%;height:26px;accent-color:var(--sea);cursor:pointer;margin:8px 0 0}
+#mass{accent-color:var(--rust)}
+output,b,table,svg text{font-variant-numeric:tabular-nums}
+output{color:var(--rust);font-weight:750}
+#dayValue{color:var(--sea)}
+figure{padding:15px 17px 12px;background:white;border-radius:14px;min-width:0;border:1px solid var(--line);margin:0}
+svg{display:block;width:100%;height:auto;max-width:520px;margin:5px auto}
+svg text{font:13.7px system-ui,sans-serif;fill:var(--mute)}
+svg .num{font-size:14px;fill:var(--ink);font-weight:680}
+.key{margin:3px 0 12px;gap:8px 24px;font-size:.88rem;font-weight:670}
+.key span{display:flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:26px;border-top:3px solid var(--sea)}
+.key .alt{border-top:3px dashed var(--rust)}
+.key .ring{width:12px;height:12px;border:2px solid var(--ink);border-radius:50%;background:white}
+.key .focus{width:12px;height:12px;border:2px solid var(--ink);background:#f8d47b;transform:rotate(45deg)}
+.fine,figcaption{font-size:.87rem;color:var(--mute);line-height:1.45}
+figcaption{text-align:center}
+.results{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding:14px 2px;margin:16px 0;border-block:1px solid var(--line)}
+.results div{font-size:.88rem;color:var(--mute);line-height:1.32}
+.results b{display:block;margin-top:5px;font-size:1.35rem;color:var(--ink)}
+#gap{color:var(--rust)}
+.note{background:var(--soft);border-radius:14px;padding:20px 22px;gap:24px;align-items:center}
+.note h2{color:var(--sea)}.note p{margin-top:9px;font-size:.94rem}
+table{border-collapse:collapse;font-size:.88rem;width:100%}
+td,th{padding:7px 3px;border-bottom:1px solid #b9d7d2;text-align:right}
+th:first-child{text-align:left}
+tfoot td{border:none;text-align:left;color:var(--mute)}
+footer{margin-top:18px}
+@media(max-width:800px){.two{grid-template-columns:1fr;gap:10px}.adjust{padding:10px 0 4px}figure{padding:14px}.results b{font-size:1.15rem}.note{padding:17px}}
+@media(max-width:540px){main{padding:18px 14px 36px}.results{grid-template-columns:1fr 1fr}.results div:first-child{grid-column:1/-1}.results b{font-size:1.24rem}.key{gap:6px 14px}button,select{padding:8px 10px;font-size:.83rem}.choices{gap:7px}.note{padding:15px 12px}table{font-size:.81rem}figure{padding:12px 9px}header{letter-spacing:.1em;font-size:.68rem}h1{font-size:2.3rem}h2{font-size:1.03rem}.fine,figcaption{font-size:.82rem}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Astrometric microlensing</span><span>Interactive model</span></header>
+<h1>Two lens masses, six positions</h1>
+<p>A foreground star bends light from a background star. If the background star orbits an unseen companion, two lens masses can give the same six measurements. Move one visit to see where these particular predictions disagree.</p>
+<div class="bar">
+  <div class="choices" aria-label="Source motion">
+    <button id="match" aria-pressed="true">Allow different orbits</button><button id="plain" aria-pressed="false">One common path</button>
+  </div>
+  <div class="choices"><button id="later">Move 60 days later</button><button id="zero">Original dates</button><button id="reset">Reset</button></div>
+</div>
+<div class="two">
+  <section class="adjust">
+    <div class="labels"><label for="mass">Second lens mass</label><output for="mass" id="massValue">0.40 solar masses</output></div>
+    <input id="mass" type="range" min="40" max="80" step="1" value="40">
+    <p class="fine">The first model keeps a lens of 0.80 solar masses. The orbits are solved at the original six dates.</p>
+  </section>
+  <section class="adjust">
+    <div class="labels">
+      <div class="choices"><label for="when">Move</label><select id="when" aria-label="Choose a visit"><option value="0">Visit 1</option><option value="1">Visit 2</option><option value="2" selected>Visit 3</option><option value="3">Visit 4</option><option value="4">Visit 5</option><option value="5">Visit 6</option></select></div>
+      <output for="days" id="dayValue">Original date</output>
+    </div>
+    <input id="days" aria-label="Days earlier or later" type="range" min="-90" max="90" step="1" value="0">
+    <p class="fine">The other five times stay fixed. Moving a visit keeps both stellar paths unchanged.</p>
+  </section>
+</div>
+<div class="key"><span><i></i>0.80 solar masses</span><span><i class="alt"></i><span id="second">0.40 solar masses</span></span><span><i class="ring"></i>Original visit</span><span><i class="focus"></i>Selected visit</span></div>
+<div class="two">
+  <figure><h2>Eastward offset <small>(mas)</small></h2><svg id="east" viewBox="0 0 450 238" role="img" aria-label="Eastward position of each brighter image relative to a common reference"></svg><figcaption>Years from the centre of the six original dates</figcaption></figure>
+  <figure><h2>Northward offset <small>(mas)</small></h2><svg id="north" viewBox="0 0 450 238" role="img" aria-label="Northward position of each brighter image relative to a common reference"></svg><figcaption>Years from the centre of the six original dates</figcaption></figure>
+</div>
+<div class="results" aria-live="polite">
+  <div>Two-dimensional gap at this visit<b id="gap"></b></div>
+  <div>East difference<b id="dx"></b></div>
+  <div>North difference<b id="dy"></b></div>
+</div>
+<div class="two note">
+  <div><h2 id="answer"></h2><p id="story"></p></div>
+  <table aria-label="The two possible explanations">
+    <thead><tr><th scope="col">Model</th><th scope="col">First</th><th scope="col">Second</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lens mass (solar)</th><td>0.80</td><td id="m2"></td></tr>
+      <tr><th scope="row">Source orbit (years)</th><td id="p1"></td><td id="p2"></td></tr>
+      <tr><th scope="row">Orbit radius (mas)</th><td id="a1"></td><td id="a2"></td></tr>
+    </tbody>
+  </table>
+</div>
+<footer class="fine">A milliarcsecond (mas) is one thousandth of an arcsecond. Both plots subtract the same unlensed reference motion. Differences are first minus second. This example assumes a point lens, fixed distances and ideal two-coordinate measurements of the brighter image. It ignores scheduling and visibility restrictions. Matching these dates does not predict how frequent companions are. The proof and the independent numerical check accompany this diagram.</footer>
+<noscript>JavaScript is needed for these local controls. See the static figure and proof instead.</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const TIMES=[-1.25,-.75,-.25,.25,.75,1.25], A=8.144*.8*30;
+const add=(x,y)=>[x[0]+y[0],x[1]+y[1]], sub=(x,y)=>[x[0]-y[0],x[1]-y[1]];
+const mult=(a,x)=>[a*x[0],a*x[1]];
+const angle=(t,p)=>[Math.cos(2*Math.PI*t/p),Math.sin(2*Math.PI*t/p)];
+const reference=t=>[180*t-30*Math.cos(2*Math.PI*(t+1.25)),160];
+const shift=(d,a)=>{
+  const r=Math.hypot(...d);
+  return mult(2*a/(r*(Math.sqrt(r*r+4*a)+r)),d);
+};
+const row=t=>[1,t,...angle(t,3),...angle(t,1.5)];
+function solve(right){
+  const a=TIMES.map((t,i)=>[...row(t),...right[i]]);
+  for(let j=0;j<6;j++){
+    let k=j;
+    for(let i=j+1;i<6;i++)if(Math.abs(a[i][j])>Math.abs(a[k][j]))k=i;
+    [a[j],a[k]]=[a[k],a[j]];
+    let scale=a[j][j];
+    if(Math.abs(scale)<1e-10)throw Error("Degenerate times");
+    a[j]=a[j].map(x=>x/scale);
+    for(let i=0;i<6;i++)if(i!==j){
+      const u=a[i][j];
+      a[i]=a[i].map((x,l)=>x-u*a[j][l]);
+    }
+  }
+  return a.map(r=>r.slice(6));
+}
+function sumAt(c,t,start,end){
+  const basis=row(t);
+  let a=[0,0];
+  for(let i=start;i<end;i++)a=add(a,mult(basis[i],c[i]));
+  return a;
+}
+function construct(ratio,enabled){
+  let c=TIMES.map(()=>[0,0]);
+  if(enabled)for(let i=0;i<16;i++){
+    const d=TIMES.map(t=>sub(reference(t),sumAt(c,t,4,6)));
+    c=solve(d.map(x=>mult(1-ratio,shift(x,A))));
+  }
+  function values(t){
+    const d=reference(t),x=sub(d,sumAt(c,t,4,6)),y=add(d,sumAt(c,t,0,4));
+    return [sub(add(x,shift(x,A)),d),sub(add(y,shift(y,A*ratio)),d)];
+  }
+  const size=i=>{
+    const [[a,b],[d,e]]=c.slice(i,i+2);
+    return (Math.hypot(a+e,b-d)+Math.hypot(a-e,b+d))/2;
+  };
+  return {values,radii:[size(4),size(2)]};
+}
+let enabled=true;
+const sea="#006d65", rust="#ab401b", ink="#102f40";
+function chart(index,model,which,moved){
+  const ticks=index?[.2,.5,.8,1.1,1.4]:[-.8,-.4,0,.4,.8];
+  const x=t=>48+(t+1.55)*386/3.1;
+  const y=d=>index?196-(d-.05)*178/1.42:107-d*178/1.84;
+  const point=(t,j)=>[x(t),y(model.values(t)[j][index])];
+  let body="";
+  for(const v of ticks){
+    const h=y(v);
+    body+='<path d="M48 '+h+' H434" stroke="#d8e5e4"/><text x="38" y="'+(h+4)+'" text-anchor="end">'+v.toFixed(1).replace("-","−")+'</text>';
+  }
+  for(const [i,t] of TIMES.entries()){
+    body+='<path d="M'+x(t)+' 15 V198" stroke="#c8dadc" stroke-dasharray="3 4"/>';
+    body+='<text class="num" x="'+x(t)+'" y="222" text-anchor="middle">'+t.toFixed(2).replace("-","−")+'</text>';
+  }
+  for(let j=0;j<2;j++){
+    const points=Array.from({length:481},(_,k)=>point(-1.50+k/160,j).map(z=>z.toFixed(3)).join(",")).join(" ");
+    body+='<polyline points="'+points+'" fill="none" stroke="'+(j?rust:sea)+'" stroke-width="2.7" '+(j?'stroke-dasharray="6 4"':'')+'/>';
+  }
+  for(const [i,t] of TIMES.entries()){
+    if(i===which)continue;
+    const a=point(t,0),b=point(t,1),same=Math.abs(a[1]-b[1])<1e-7;
+    for(const [pos,color] of (same?[[a,ink]]:[[a,sea],[b,rust]])){
+      body+='<circle cx="'+pos[0]+'" cy="'+pos[1]+'" r="4.5" stroke="'+color+'" stroke-width="2" fill="white"/>';
+    }
+  }
+  const q=x(moved),a=point(moved,0),b=point(moved,1);
+  body+='<path d="M'+q+' 11 V199" stroke="#966814" stroke-width="1.5"/>';
+  const same=Math.abs(a[1]-b[1])<1e-7;
+  for(const [pos,color] of (same?[[a,ink]]:[[a,sea],[b,rust]])){
+    body+='<path d="M'+q+' '+(pos[1]-5.6)+' l5.6 5.6 -5.6 5.6 -5.6 -5.6 z" fill="#f8d47b" stroke="'+color+'" stroke-width="2.2"/>';
+  }
+  el(index?"north":"east").innerHTML=body;
+}
+function show(d){
+  if(Math.abs(d)<1e-10)return "0.0000 mas";
+  return (Math.abs(d)<.00005?d.toPrecision(3):d.toFixed(4)).replace("-","−")+" mas";
+}
+function draw(){
+  const mass=+el("mass").value/100, days=+el("days").value, which=+el("when").value;
+  const active=enabled&&mass<.8;
+  const model=construct(mass/.8,enabled);
+  const t=TIMES[which]+days/365.25;
+  const [u,v]=model.values(t),delta=sub(u,v),gap=Math.hypot(...delta);
+  ["massValue","second"].forEach(id=>el(id).textContent=mass.toFixed(2)+" solar masses");
+  el("dayValue").textContent=days===0?"Original date":Math.abs(days)+" day"+(Math.abs(days)===1?"":"s")+(days<0?" earlier":" later");
+  el("match").setAttribute("aria-pressed",String(enabled));
+  el("plain").setAttribute("aria-pressed",String(!enabled));
+  el("gap").textContent=show(gap);el("dx").textContent=show(delta[0]);el("dy").textContent=show(delta[1]);
+  el("m2").textContent=mass.toFixed(2);
+  el("p1").textContent=active?"1.5":"—";el("p2").textContent=active?"3.0":"—";
+  for(let i=0;i<2;i++)el("a"+(i+1)).textContent=model.radii[i].toFixed(5);
+  let title,story;
+  if(mass===.8){
+    title="Both models now coincide";
+    story="They have the same mass and motion. Lower the second mass, then compare the two choices of source motion.";
+  }else if(!enabled){
+    title="The same source path reveals the difference";
+    story="Both models now use the reference motion with no companion or change of baseline. A more massive lens moves the image farther away from the foreground star.";
+  }else if(days===0){
+    title="Both models hit every mark";
+    story="The source has a different possible companion and path in each model. The six observed offsets agree in both coordinates. Move the selected visit by 60 days to compare the curves between the marks.";
+  }else{
+    title="One visit has moved";
+    story="The gap for these fixed predictions is "+show(gap)+". The original five visits still agree. A new orbital fit could change the answer, and measurement errors might hide this gap.";
+  }
+  el("answer").textContent=title;el("story").textContent=story;
+  for(let i=0;i<2;i++)chart(i,model,which,t);
+  return {gap,delta};
+}
+for(const id of ["days","mass","when"])el(id).addEventListener("input",draw);
+el("match").onclick=()=>{enabled=true;draw()};
+el("plain").onclick=()=>{enabled=false;draw()};
+el("zero").onclick=()=>{el("days").value=0;draw()};
+el("later").onclick=()=>{el("days").value=60;draw()};
+el("reset").onclick=()=>{enabled=true;el("mass").value=40;el("days").value=0;el("when").value=2;draw()};
+draw();
+</script>
+</body>
+</html>

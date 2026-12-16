@@ -12,6 +12,8 @@ For the fourth edition, Codex developed the classification and minimum swing for
 
 For the fifth edition, Codex checked the published forecast table against the point-lens equations, compared the parallax conventions, developed the three-visit observing design and continuous proof, and wrote the programs, text and graphics. A separate Codex analysis given just a mathematical statement pointed out that contamination in the deflected image itself can exactly hide the displacement even with a known baseline. An internal reviewer challenged the treatment of the fainter image and the distinction between a predicted direction and a measured position. The catalogue predictions belong to the [cited authors](REFERENCES.md).
 
+For the sixth edition, Codex developed the annual examples, calendar comparison, source-orbit construction, positive-mass and exclusion calculations, programs, diagrams and text. A separate Codex analysis given only the mathematical problem supplied the single-loss inequality, a signed-direction counterexample and design arguments. The main analysis checked the results and developed the sharp example and two-mass calculation. Internal review led to changes in exclusion checks, treatment of ties, incomplete records and the interpretation of orbital alternatives.
+
 The catalogue, image processing, measurements and published warnings are the work of ESA, Gaia DPAC and the cited authors. Their work supplied both the starting point and important objections. [Credits and references](REFERENCES.md)
 
 Internal AI checks do not establish independent human review, external replication or peer review. Readers can [run the audit](checks/README.md) and inspect the [limits of the evidence](PROVENANCE.md).

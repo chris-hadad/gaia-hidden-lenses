@@ -1,6 +1,28 @@
-# What can a predicted gravitational lens tell us?
+# Two lens masses, six identical positions
 
-16 December 2026 • Fifth edition • [Forecast comparison](FORECASTS.md) · [Three observations](PASSAGE.md) · [Earlier results](#how-little-light-can-imitate-a-gravitational-lens) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
+16 December 2026 • Sixth edition • [How the orbits work](MASSES.md) · [Six visits](SEASONS.md) · [Forecast tables](DR2.md) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
+
+When a star passes in front of a more distant star, its gravity shifts the image of the background star. The size of that shift can help weigh the foreground star. What happens if the background star is moving around an unseen companion?
+
+**A lens of 0.80 solar masses and a lens of 0.40 solar masses can give exactly the same six relative positions**, even with known distances and perfect measurements. Each model gives the background star a different possible orbit. Both source orbits have apparent radii below 0.19 milliarcseconds.
+
+![Two possible lens masses give the same east and north offsets at all six times. The trajectories differ between visits.](masses.png)
+
+**Try it.** Download [the interactive model](masses.html) and open it locally. Select “One common path” to see the effect of the mass alone. Then allow different orbits again and move the third visit by 60 days. These two predicted positions now differ by 0.093 milliarcseconds.
+
+The [construction and proof](MASSES.md) explain why the six matches are exact, how the ambiguity generalizes, and when the required orbit is too large. These are calculated examples. We report no new detection or mass measurement.
+
+## What if the forecast moves to another season?
+
+In two model encounters, a revision moves the predicted closest date by about ten months. In one, the original six visits retain almost exactly the same evidence. In the other, two visits become unusable because the stars are too close to separate.
+
+We also compared schedules based on an earlier Gaia forecast with a later revision. On 998 selected pairs, protecting against motion errors gained less than one percentage point in mean model power. Protecting against the loss of the **most important visit** mattered much more in that particular test. [Methods, counterexamples and limits of reproduction](SEASONS.md)
+
+The [earlier forecast table](DR2.md) gives another check anyone can repeat. One treatment of missing or negative parallax recovers all 3,914 tabulated Einstein radii. A different treatment better reproduces 1,726 of the 1,763 affected Earth separations.
+
+---
+
+## What can a predicted gravitational lens tell us?
 
 When a foreground star moves close to a more distant one on the sky, its gravity shifts the apparent position of the background star. If we can predict when the stars will pass, what could stop us from seeing the shift?
 
