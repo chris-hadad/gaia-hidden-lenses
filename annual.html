@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Weighing a lens when the source orbits</title>
+<style>
+:root{--ink:#102f40;--sea:#006d65;--rust:#ab401b;--fog:#49616b;--paper:#f7faf9;--line:#c3d7d5;--soft:#e4f2ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif}
+main{max-width:1150px;margin:auto;padding:25px 32px 36px}
+header,.toolbar,.chooser,.legend,.pair,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.pair,.toolbar{justify-content:space-between}
+header{font-size:.73rem;text-transform:uppercase;letter-spacing:.14em;color:var(--sea);font-weight:780}
+h1{font:500 clamp(2.1rem,5.4vw,3.62rem)/1.08 Georgia,serif;letter-spacing:-.033em;margin:18px 0 12px}
+h2,h3,p,figure{margin:0}
+h2{font-weight:720;font-size:1.14rem;line-height:1.3}
+h3,label{font:680 .94rem/1.36 system-ui,sans-serif}
+.lead{font-size:1.04rem;max-width:89ch}
+.toolbar{margin:20px 0 14px}
+button{background:white;color:var(--ink);border-radius:8px;padding:10px 14px;border:1px solid #94afb3;font:640 .89rem/1.25 system-ui,sans-serif;cursor:pointer}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #006d9f;outline-offset:4px}
+#reset{border-color:transparent;text-decoration:underline;text-underline-offset:3px;background:transparent;color:var(--sea)}
+.controls,.grid,.result,.notes{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.controls{padding:14px 0;border-block:1px solid var(--line);align-items:start}
+input{display:block;width:100%;margin:7px 0 0;accent-color:var(--rust);cursor:pointer;height:22px}
+output,svg text,b{font-variant-numeric:tabular-nums}
+output{font-weight:750;color:var(--rust)}
+.row{gap:6px;margin-top:6px}
+.row button{font-size:.86rem;padding:6px 14px}
+.legend{gap:7px 25px;margin:13px 0 11px;font-size:.92rem;font-weight:680}
+.legend span{display:flex;gap:8px;align-items:center}
+.legend i{display:inline-block;width:26px;border-top:4px solid var(--sea)}
+.legend .second{border-top:3px dashed var(--rust)}
+.legend .choose{margin-left:auto;font-size:.85rem}
+select{font:600 .87rem system-ui;color:var(--ink);background:white;border:1px solid #94afb3;border-radius:6px;padding:6px 7px;cursor:pointer}
+select:focus-visible{outline:3px solid #006d9f;outline-offset:4px}
+figure{background:white;padding:15px 16px 0 16px;min-width:0;border:1px solid var(--line);border-radius:15px}
+svg{display:block;width:100%;height:auto;max-width:530px;margin:auto}
+svg text{font:14px system-ui,sans-serif;fill:var(--fog)}
+.small,footer{font-size:.86rem;color:var(--fog)}
+.result{grid-template-columns:1fr 1fr 1fr;padding:15px 0 9px}
+.result div{font-size:.93rem;color:var(--fog)}
+.result b{display:block;font-weight:720;font-size:1.38rem;color:var(--ink);margin-top:3px}
+.notes{margin:18px 0 16px;padding:18px 20px;background:var(--soft);border-radius:13px;gap:26px;align-items:center;grid-template-columns:1.25fr 1fr}
+.notes h2{color:var(--sea);margin-bottom:6px}
+.notes p{font-size:.94rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.88rem}
+td,th{text-align:right;padding:6px 3px;border-bottom:1px solid #bbd5ce}
+td:first-child,th:first-child{text-align:left}
+@media(max-width:810px){
+main{padding:18px}
+.controls,.grid,.notes{grid-template-columns:1fr;gap:12px}
+.toolbar{margin:14px 0}
+.notes{padding:14px}
+h1{font-size:2.58rem}
+figure{padding:14px 11px 0}
+.result{gap:13px}
+.result b{font-size:1.1rem}
+}
+@media(max-width:565px){
+main{padding:15px 13px 30px}
+header{font-size:.66rem;letter-spacing:.095em}
+h1{font-size:2.2rem}
+.lead{font-size:.97rem}
+button{padding:8px 9px;font-size:.815rem}
+.chooser{gap:6px}
+.row button{padding:7px 10px}
+.legend{font-size:.84rem}
+.legend .choose{margin-left:0}
+svg text{font-size:16px}
+.result{grid-template-columns:1fr 1fr}
+.result div{font-size:.82rem}
+.result div:last-child{grid-column:span 2}
+.notes p,table{font-size:.86rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>Astrometric microlensing</span><span>Synthetic example</span></header>
+<h1>Can one light curve hide two masses?</h1>
+<p class="lead">Compare a lens of five solar masses with a second lens whose mass you choose. An orbit of the background star can cancel the change in its apparent path. Try removing the orbit, then view the same event from farther east.</p>
+<div class="toolbar">
+  <div class="chooser" role="group" aria-label="Choose the source motion">
+    <button id="none" aria-pressed="false">No orbits</button>
+    <button id="one" aria-pressed="true">One orbit</button>
+    <button id="both" aria-pressed="false">Two rotated orbits</button>
+  </div>
+  <button id="reset">Reset example</button>
+</div>
+<div class="controls">
+  <div>
+    <div class="pair"><label for="mass">Second lens</label><output id="massValue" for="mass">10.0 solar masses</output></div>
+    <input type="range" id="mass" min="40" max="120" step="1" value="100">
+  </div>
+  <div>
+    <h3>Observer displacement to the east</h3>
+    <div class="row" role="group" aria-label="Displacement in astronomical units">
+      <button id="home" aria-pressed="true">Original</button>
+      <button id="near" aria-pressed="false">0.01 au</button>
+      <button id="wide" aria-pressed="false">0.1 au</button>
+      <button id="far" aria-pressed="false">1 au</button>
+    </div>
+  </div>
+</div>
+<div class="legend"><span><i></i>5 solar masses</span><span><i class="second"></i><strong id="alt">10 solar masses</strong></span>
+<span class="choose"><label for="channel">Compare</label>
+<select id="channel"><option value="3">Radial velocity</option><option value="1">East position</option><option value="2">North position</option></select></span></div>
+<div class="grid">
+  <figure><h2>Brightness relative to baseline</h2><svg viewBox="0 0 460 210" id="light" role="img" aria-label="Two model light curves over two years"></svg></figure>
+  <figure><h2 id="axisTitle">Radial velocity of the source (km/s)</h2><svg viewBox="0 0 460 210" id="velocity" role="img" aria-labelledby="axisTitle"></svg></figure>
+</div>
+<section class="result" aria-label="Largest differences on the displayed times" aria-live="polite">
+  <div>Brightness difference<b id="flux"></b></div>
+  <div>Sky position difference<b id="gap"></b></div>
+  <div>Radial velocity difference<b id="speed"></b></div>
+</section>
+<p class="small">Largest differences at 801 times. Brightness is relative to the five-solar-mass model in parts per million (ppm). Sky position uses both coordinates in microarcseconds (µas). One astronomical unit (au) is roughly the Earth–Sun distance.</p>
+<section class="notes">
+  <div><h2 id="caption"></h2><p id="story"></p></div>
+  <table>
+   <thead><tr><th>Source model</th><th>First</th><th>Second</th></tr></thead>
+   <tbody>
+    <tr><td>Distance (kpc)</td><td>4.000</td><td id="distance"></td></tr>
+    <tr><td>Orbit radius¹ (au)</td><td id="a1"></td><td id="a2"></td></tr>
+    <tr><td>Companion (solar masses)</td><td id="m1"></td><td id="m2"></td></tr>
+   </tbody>
+  </table>
+</section>
+<footer>¹ The primary star’s semimajor axis about the system centre. Each primary has one solar mass. Both models assume equal apparent baseline brightness, dark companions and the same foreground path. The observer moves on an ideal annual ellipse. A displaced observer follows a translated path. The calculation includes orbital light times and omits other changes in brightness, perspective and finite stellar size. No observations are shown.</footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const TAU=2*Math.PI, lightTime=499.004783836/31557600, e=.0167, Y=.5*Math.sqrt(1-e*e), Z=Math.sqrt(3)*Y;
+let mode="one",east=0;
+const places={home:0,near:.01,wide:.1,far:1};
+function solve(m,h){
+  let a=m;
+  for(let i=0;i<6;i++)a-=(a-h*Math.sin(a)-m)/(1-h*Math.cos(a));
+  return a;
+}
+function orbit(m,choice){
+  const ps=.75-2.5/m, d=ps-.25, both=choice==="both";
+  const a=choice==="none"?0:d/(both?ps+.25:ps);
+  const k=TAU*lightTime, h=e-k*Z;
+  let z=Math.abs(a)*Z;
+  for(let i=0;i<8;i++)z=Math.abs(a)*Math.sqrt(1-Y*Y-(h+k*z)**2);
+  let q=Math.abs(a);
+  for(let i=0;i<75;i++)q=Math.abs(a)*(1+q)**(2/3);
+  return {m,ps,a,z,es:h+k*z,q,choice,both};
+}
+function measured(sx,sy,lx,ly,strength,vel){
+  const dx=sx-lx,dy=sy-ly,u=(dx*dx+dy*dy)/strength;
+  return [(u+2)/Math.sqrt(u*(u+4)),sx+dx/(u+2),sy+dy/(u+2),vel];
+}
+function samples(t,o,b){
+  const phi=solve(TAU*t,e), ox=Math.cos(phi)-e+b, oy=Y*Math.sin(phi);
+  const tb=t+lightTime*Z*Math.sin(phi), lx=14*tb-.7-.75*ox,ly=-2.4-.75*oy;
+  const psi=solve(TAU*tb,o.es-TAU*lightTime*o.z), x=o.a*(Math.cos(psi)-o.es),y=o.a*Y*Math.sin(psi);
+  const v=4.74047*TAU*o.z*Math.cos(psi)/(1-o.es*Math.cos(psi));
+  const delta=o.choice==="none"?0:(o.ps-.25)*(o.es-e);
+  const first=measured(-.25*(ox+(o.both?x:0)),-.25*(oy+(o.both?y:0)),lx,ly,8.144*2.5,o.both?v:0);
+  const second=measured(o.ps*(x-ox)+delta,o.ps*(y-oy),lx,ly,8.144*(.75-o.ps)*o.m,v);
+  return [first,second];
+}
+function display(x,k=3){return (Math.abs(x)<1e-7?0:x).toFixed(k)}
+function chart(id,data,component,lo,hi,ticks){
+  const X=t=>54+390*(t+1)/2, y0=val=>155-134*(val-lo)/(hi-lo);
+  let body="";
+  for(const value of ticks){
+    const y=y0(value);
+    body+='<path d="M54 '+y+'H444" stroke="#dbe6e5"/><text x="44" y="'+(y+5)+'" text-anchor="end">'+value+'</text>';
+  }
+  for(const t of [-1,-.5,0,.5,1])body+='<text x="'+X(t)+'" y="174" text-anchor="middle">'+t+'</text>';
+  body+='<text x="249" y="199" text-anchor="middle">Observer time in years</text>';
+  for(let i=0;i<2;i++){
+    const points=data.map((z,j)=>X(j/400-1).toFixed(2)+","+y0(z[i][component]).toFixed(3)).join(" ");
+    const attrs=i?'stroke="#ab401b" stroke-width="2.7" stroke-dasharray="9 6"':'stroke="#006d65" stroke-width="4.2"';
+    body+='<polyline points="'+points+'" fill="none" '+attrs+'/>';
+  }
+  el(id).innerHTML=body;
+}
+function render(){
+  const mass=Number(el("mass").value)/10;
+  const o=orbit(mass,mode);
+  el("massValue").textContent=mass.toFixed(1)+" solar masses";
+  el("mass").setAttribute("aria-valuetext",el("massValue").textContent);
+  el("alt").textContent=mass+" solar masses";
+  for(const name of ["one","both","none"])el(name).setAttribute("aria-pressed",String(mode===name));
+  for(const [name,value] of Object.entries(places))el(name).setAttribute("aria-pressed",String(east===value));
+  const points=Array.from({length:801},(_,j)=>samples(j/400-1,o,east));
+  let df=0,gap=0,dv=0;
+  for(const [a,b] of points){
+    df=Math.max(df,Math.abs(b[0]/a[0]-1)*1e6);
+    gap=Math.max(gap,Math.hypot(a[1]-b[1],a[2]-b[2])*1000);
+    dv=Math.max(dv,Math.abs(a[3]-b[3]));
+  }
+  const maxLight=Math.max(...points.flatMap(p=>p.map(v=>v[0])));
+  const lightStep=Math.max(.25,Math.ceil((maxLight-1)*4/3)/4);
+  chart("light",points,0,.9,1+3.1*lightStep,[1,1+lightStep,1+2*lightStep,1+3*lightStep]);
+  const component=Number(el("channel").value), unit=component===3?5:.5;
+  el("axisTitle").textContent=["","East position of the light centre (mas)","North position of the light centre (mas)","Radial velocity of the source (km/s)"][component];
+  const tick=Math.max(unit,Math.ceil(Math.max(...points.flatMap(p=>p.map(v=>Math.abs(v[component]))))/unit)*unit);
+  chart("velocity",points,component,-tick*1.07,tick*1.07,[-tick,0,tick]);
+  el("flux").textContent=display(df,2)+" ppm";
+  el("gap").textContent=display(gap)+" µas";
+  el("speed").textContent=display(dv)+" km/s";
+  el("distance").textContent=display(1/o.ps);
+  for(const key of ["a","m"]){
+    const value=display(key==="a"?Math.abs(o.a):o.q);
+    el(key+1).textContent=o.both?value:"0.000";
+    el(key+2).textContent=value;
+  }
+  let title,story;
+  if(mass===5){
+    title="The two models coincide";story="Choose another lens mass to see what changes. At five solar masses both background stars have the same parallax and need no companion.";
+  }else if(mode==="none"){
+    title="The source paths differ";story="Changing the source distance keeps the lensing scale fixed, but the annual motion of the source changes too. Select One orbit to see the star compensate for the change in viewpoint.";
+  }else if(east>0){
+    title="A second viewpoint separates the paths";story="The orbits still cancel the original annual motion. They cannot cancel a second observer’s eastward offset at the same time. The positions and light curves now differ, even if the lines look close.";
+  }else if(mode==="one"){
+    title="One orbit hides the change of mass";story="Both stars trace exactly the same apparent path. Only one moves toward and away from us in its orbit. Select Two rotated orbits to see how the velocity difference can vanish too.";
+  }else{
+    title="Even the radial velocities agree";story="Each model now has a companion. Turning the orbit by half a turn on the sky preserves its depth and velocity toward us. Try a different viewpoint to reveal the two paths.";
+  }
+  el("caption").textContent=title;
+  el("story").textContent=story;
+}
+for(const name of ["one","both","none"])el(name).onclick=()=>{mode=name;render()};
+for(const [name,value] of Object.entries(places))el(name).onclick=()=>{east=value;render()};
+el("mass").oninput=render;
+el("channel").onchange=render;
+el("reset").onclick=()=>{mode="one";east=0;el("mass").value=100;el("channel").value=3;render()};
+render();
+</script>
+</body>
+</html>

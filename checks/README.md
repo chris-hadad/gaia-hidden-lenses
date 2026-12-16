@@ -8,6 +8,27 @@ python3 -BS checks/replay.py
 
 It verifies the four original tables, the six files from the detector study, the three-rate table and the forecast counts. It also checks the optimal three-observation design. It recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. It also verifies the two moving-star constructions and checks the table of smallest passing error multipliers. To repeat the measurements, start with the mission files.
 
+## Check the annual orbit example
+
+These commands use only the Python standard library.
+
+```sh
+python3 -BS checks/annual.py
+python3 -BS checks/test_annual.py
+```
+
+The [calculation](annual.py) solves separately for the observer and source emission phases and adds the absolute magnifications of the two image roots. For the default [example](../ANNUAL.md), expect a companion of 0.716919 solar masses and a radial velocity semiamplitude of 12.8992 km/s. With a binary in both models, expect 0.421394 solar masses and 8.5995 km/s in each. [Seven tests](test_annual.py) check the two clocks, Kepler’s law, rotations, individual images, the displaced viewpoint and the statistical comparison.
+
+The [offline diagram](../annual.html) uses the unresolved centroid formula and the common effective phase equation. Download the file and open it in a browser. Switch between the source options and change the viewpoint. With one orbit, the default masses and a 0.01 au shift, expect a maximum sky separation of 3.581 microarcseconds on the sampled times.
+
+For the [observational comparison](../SENSITIVITY.md), the reader starts with the two reported contributions to squared distance. It recomputes the distance, conditional power, bound on accuracy and additional separation needed. No measured time series, excluded keys, private assignments or full fit parameters are supplied for this case. The reader does not reconstruct the data reductions or the fitted models. [Selection and limitations](../PROVENANCE.md#seventh-edition-16-december-2026-utc)
+
+To redraw the annual example with Matplotlib installed, run the following in a fresh output location.
+
+```sh
+python3 -B checks/annual_figure.py reproduced-annual.png
+```
+
 ## Six visits and two possible masses
 
 The [two masses](../MASSES.md) and [two seasons](../SEASONS.md) examples use no catalogue. These commands run offline with the standard library.

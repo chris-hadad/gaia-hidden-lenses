@@ -1,4 +1,24 @@
-# Two lens masses, six identical positions
+# Can an orbit hide the mass of a gravitational lens?
+
+16 December 2026 • Seventh edition • [The calculation](ANNUAL.md) · [What perfect scans identify](CONTINUOUS.md) · [The Gaia comparison](SENSITIVITY.md) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
+
+As a dark object passes in front of a star, gravity changes both the star’s brightness and where its image appears. The observer’s annual motion helps weigh the dark object. What if the star itself moves around an unseen companion once a year?
+
+**A lens of five solar masses and one of ten can give exactly the same brightness and image position at every instant** in an ideal annual observing model. The source is at a different distance in the two explanations. Its orbit can cancel the change in apparent motion, even including the time it takes light to travel across the orbits.
+
+![The brightness and position curves agree for two different lens masses. One proposed source has a changing radial velocity.](annual.png)
+
+**Try it.** Download [the offline model](annual.html) and open it locally. Compare either sky coordinate. Choose “Two rotated orbits” to make the radial velocities agree as well. Then move the observer one astronomical unit east. [Why the match works](ANNUAL.md)
+
+## Does this matter on real observations?
+
+Gaia’s orbit is more complicated. We returned to 93 brightnesses and 89 scan positions of a published event, **GaiaDR4-ULENS-0826**. In a separate finite-data comparison, two models with lens masses of 5.23 and 8.00 solar masses fit closely even at the **same source distance**. Turning the source binary’s orbit on the sky changes the apparent track while preserving its radial velocity.
+
+The [sensitivity study](SENSITIVITY.md) gives the assumptions, tests and limits. The models were chosen to challenge the measurement. A companion has not been detected. We do not estimate the odds of the alternatives or revise the published classification.
+
+---
+
+## Two lens masses, six identical positions
 
 16 December 2026 • Sixth edition • [How the orbits work](MASSES.md) · [Six visits](SEASONS.md) · [Forecast tables](DR2.md) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
 

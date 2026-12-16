@@ -176,6 +176,8 @@ if __name__ == "__main__":
     import dr2
     two_masses.audit()
     dr2.audit()
+    import annual
+    annual.audit()
     near = check_near(data)
     if (args.onboard or args.pairs or args.profiles) and not args.raw:
         parser.error("--onboard, --pairs and --profiles need --raw FOLDER")

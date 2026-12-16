@@ -2,6 +2,18 @@
 
 [Research note](README.md) · [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Seventh edition, 16 December 2026 UTC
+
+The [sixth edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/0a5f4942fd2fb488f3ca3891ec7263ba65234677) studied the brighter image relative to its lens on six hypothetical visits. Gaia generally measures one coordinate of the combined light from unresolved images. We asked whether both the brightening and the movement of that light could agree for different masses.
+
+The [new example](ANNUAL.md) uses synthetic orbits throughout. The annual construction with orbital light time and the basic comparison rules preceded the new event fits. The equal-velocity extension and the [continuous-scan argument](CONTINUOUS.md) followed them. The example is independent of the observations.
+
+The [measurement comparison](SENSITIVITY.md) reuses the Gaia DR4 light and positions of a published, previously examined case. Before fitting source orbits, we checked the original processing versions, excluded overlaps, timing and spacecraft reconstruction and subjected the comparison to an internal challenge. We specified a residual benchmark of one additional unit, an 80% discrimination benchmark at 5% size, cases 20% away in either direction and a separate check below three solar masses. The real and simulated comparisons are conditional on the recorded measurement opportunities. They have no untouched discovery sample.
+
+We subsequently investigated promising incomplete fits, traded off fitting the data against resembling a particular prediction, tested explicit faint companions and constructed pairs sharing their source velocities. The examples selected from those investigations are exploratory. Some solutions sit at parameter limits. The examples and the hypothetical extra observations cannot supply population probabilities or independent confirmation.
+
+We report aggregate costs and selected physical comparisons. To preserve earlier work on overlapping fields we omit individual measurements, dates, cross-matches, visit exclusions and complete fit vectors. The [public reader](checks/README.md) verifies the mathematical examples and the arithmetic from the reported distance components. It does not reproduce the selection or the new event fits. The previous releases and their reproduction paths remain available.
+
 ## Sixth edition, 16 December 2026 UTC
 
 The [fifth edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/4a1598603cb851b962a5282d2c65211876db7c77) studied forecast arithmetic and light entering an image. We next asked what changing a forecast does to an observing schedule. The two annual examples, four scheduling rules, main comparison, failure criteria and link checks preceded retrieval of the earlier catalogue. The example in which the motion hedge succeeds was chosen after varying the synthetic offsets. Neither example estimates a frequency.
