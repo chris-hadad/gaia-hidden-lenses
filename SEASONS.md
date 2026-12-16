@@ -97,6 +97,8 @@ The following numbers compare **predictions**, not measurements of a real deflec
 
 The motion hedge gained **0.94 percentage points** against a target of ten. For the nominal rule, knowing the revised direction on the same dates raised 27.13% to 27.99%. Granting the revision in advance and rebooking gave at least 33.38%. Even optimally dividing precision on the weekly grid gave only 34.15% on average.
 
+**The baseline matters for false alarms.** These powers assume an ordinary path that lies in the five fitted columns. After internal review we also passed complete spherical stellar paths through the same test. The average changed very little, but on individual nominal schedules the intended 5% false alarm probability ranged from 3.71% to 9.01%. Subtracting the departure from the linear model predicted by the earlier spherical path reduced that range to 4.98%–5.02%, rounded outward. This is a check inside a simulator. It does not calibrate the test on the sky.
+
 **The size of the date change is a poor explanation on its own.** Of 87 reported shifts of half a year to a year, 41 met our stricter test for an exchange of two similar minima. In each path we required a second minimum near the other path's winner and within 10% of its own minimum separation. Among 25 cases in which rebooking with the revised direction demonstrably gained ten points or more, 24 were outside those 41. Unavailable close visits and missing motion can matter more than the exchange itself.
 
 ### What about mass?
