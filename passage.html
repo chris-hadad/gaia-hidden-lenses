@@ -164,6 +164,10 @@ function chart(id,m,x,isPosition){
   }
   el(id).innerHTML=markup;
 }
+function gapLabel(v){
+  if(v>0 && v<.0000000005)return "< 0.000000001 mas";
+  return (v>0 && v<.000005?v.toFixed(9):v.toFixed(5))+" mas";
+}
 function draw(){
   el("ordered").setAttribute("aria-pressed",ordered);
   el("free").setAttribute("aria-pressed",!ordered);
@@ -175,11 +179,11 @@ function draw(){
   chart("tracks",m,x,true);chart("leaks",m,x,false);
   el("trackText").textContent="At the marker, the measured offsets are "+p.gravity.toFixed(4)+" and "+p.rival.toFixed(4)+" mas. Both use the original straight motion as their reference.";
   el("lightText").textContent="With gravity, "+Math.abs(p.leak1).toFixed(2)+" ppm comes from the foreground. The straight rival uses "+Math.abs(p.leak0).toFixed(2)+" ppm.";
-  el("actual").textContent=Math.abs(p.gravity-p.rival).toFixed(5)+" mas";
-  el("gap").textContent=(m.delta>0 && m.delta<.000005?"< 0.00001":m.delta.toFixed(5))+" mas";
+  el("actual").textContent=gapLabel(m.same?0:Math.abs(p.gravity-p.rival));
+  el("gap").textContent=gapLabel(m.delta);
   el("limit").textContent=m.limit.toFixed(6)+" ppm";
   el("verdict").textContent=m.same?"The measured paths can coincide":"The paths are distinguishable in principle";
-  el("story").textContent=m.same?"The two explanations trace one recorded path. Extra measurements along it cannot distinguish them. The table shows the limiting schedule as the allowance approaches the threshold.":"The plots show a pair that is as hard as possible to separate. The three visits in the table guarantee a contrast of "+m.delta.toFixed(5)+" mas against any allowed straight rival. No other schedule guarantees more at the same total precision.";
+  el("story").textContent=m.same?"The two explanations trace one recorded path. Extra measurements along it cannot distinguish them. The table shows the limiting schedule as the allowance approaches the threshold.":"The plots show a pair that is as hard as possible to separate. The three visits in the table guarantee a contrast of "+gapLabel(m.delta)+" against any allowed straight rival. No other schedule guarantees more at the same total precision.";
   el("plan").textContent=m.same?"Schedule at the limit":"Best use of observing time";
   const q=[L,m.middle,R];
   el("visits").innerHTML=["First","Middle","Last"].map((label,i)=>"<tr><td>"+label+"</td><td>"+q[i].toFixed(1)+" mas</td><td>"+(100*m.weights[i]).toFixed(1)+"%</td></tr>").join("");
