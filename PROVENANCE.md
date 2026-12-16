@@ -14,6 +14,8 @@ We subsequently investigated promising incomplete fits, traded off fitting the d
 
 We report aggregate costs and selected physical comparisons. To preserve earlier work on overlapping fields we omit individual measurements, dates, cross-matches, visit exclusions and complete fit vectors. The [public reader](checks/README.md) verifies the mathematical examples and the arithmetic from the reported distance components. It does not reproduce the selection or the new event fits. The previous releases and their reproduction paths remain available.
 
+Internal review identified a small time-conversion error in the first static velocity plot. The plot now uses the same barycentric correction as the checked reader. The interactive example already included it. The observational calculations were separate.
+
 ## Sixth edition, 16 December 2026 UTC
 
 The [fifth edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/4a1598603cb851b962a5282d2c65211876db7c77) studied forecast arithmetic and light entering an image. We next asked what changing a forecast does to an observing schedule. The two annual examples, four scheduling rules, main comparison, failure criteria and link checks preceded retrieval of the earlier catalogue. The example in which the motion hedge succeeds was chosen after varying the synthetic offsets. Neither example estimates a frequency.

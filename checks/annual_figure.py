@@ -2,14 +2,13 @@
 
 from pathlib import Path
 import sys
-from math import cos
 
 import matplotlib
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
-from annual import TAU, E, Z, LIGHT, observe, orbit, anomaly
+from annual import observe, orbit, velocity
 
 INK, SEA, RUST, MUTED, GRID = "#102F40", "#006D65", "#B04722", "#456370", "#D9E6E6"
 
@@ -19,9 +18,8 @@ def curves(count=361):
     for j in range(count):
         t = 2 * j / (count - 1) - 1
         a, b = observe(t, o)
-        phi = anomaly(TAU * t, E - TAU * LIGHT * Z)
-        velocity = 4.74047 * TAU * o.depth * cos(phi) / (1 - o.e * cos(phi))
-        yield t, a[0], b[0], a[1], b[1], 0.0, velocity
+        v1, v2 = velocity(t, o)
+        yield t, a[0], b[0], a[1], b[1], v1, v2
 
 
 def draw(path):
