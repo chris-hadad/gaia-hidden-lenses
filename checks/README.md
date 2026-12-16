@@ -8,6 +8,26 @@ python3 -BS checks/replay.py
 
 It verifies the four original tables, the six files from the detector study, the three-rate table and the forecast counts. It also checks the optimal three-observation design. It recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. It also verifies the two moving-star constructions and checks the table of smallest passing error multipliers. To repeat the measurements, start with the mission files.
 
+## How much does an orbit change the estimate?
+
+The [weight comparison](../WEIGHTS.md) has a new [table](../data/weights.csv) and an [offline calculator](../weights.html). Run the calculation and tests from the repository root. The first two commands use only the standard library. The third redraws the plot with Matplotlib installed.
+
+```sh
+python3 -BS checks/weights.py
+python3 -BS checks/test_weights.py
+python3 -B checks/weight_figure.py reproduced-weights.png
+```
+
+The table supplies **model integrals** in a common relative scale within each prior family. The average single-source evidence of the full-period net calculation sets that scale. Each row is one sign in one numerical repetition. Give each sign half the weight. An index in the particle calculation does not designate the same draws as that index in the net calculation.
+
+* `physical` uses a model for distance, luminosity and transverse speed. `log` uses broad priors on logarithms. `net` denotes randomized importance sampling. `particle` is the comparison that starts at the prior and gradually introduces the measurements. `range` uses 100–1,000 days. `annual` restricts that distribution to within 1.5% of one year.
+* `single` and `binary` are the two evidences. The columns with suffixes `_below` and `_outside` give the parts of the corresponding evidence in the mass range in question. These are unnormalized contributions. Sum them before dividing. `window` gives the binary contribution from the annual window, which equals the full binary contribution in the annual runs. The single-source numbers repeat across the two net period laws because that calculation has no orbital period. Do not add them together.
+* `largest_` is the largest normalized weight in that sign and repetition. `ess_` is the inverse sum of squared normalized weights. In a particle calculation, this last number only measures the final weighting step. Several particles can descend from the same earlier draw.
+
+The [reader](weights.py) combines both signs and the independent repetitions, reconstructs the two probability curves under each prior, checks the narrow window against the corresponding part of the wider model and repeats the numerical uncertainty tests. It checks the missed weight needed for a five-point increase in the main physical comparison. It also calculates the selection factor at the central inputs, taking the three aggregate bounds in [the derivation](../WEIGHTS.md#a-bound-using-just-three-fitted-quantities) as supplied. Use `--json` for the values behind the diagram. The [tests](test_weights.py) check the mixture, endpoints, changes of scale, weight concentration, annual subset, omitted contributions and two selection examples.
+
+These checks begin **after** integration. They do not reproduce the individual exposures, the filtered sample, the light and position fits, the galaxy model, or the search for missed solutions. No archive request is needed. The earlier instructions below apply to the separate studies as described.
+
 ## Check the annual orbit example
 
 These commands use only the Python standard library.

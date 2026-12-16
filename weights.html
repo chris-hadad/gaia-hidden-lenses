@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How much can a source orbit change a mass estimate?</title>
+<style>
+:root{--ink:#102f40;--sea:#006d65;--rust:#aa411c;--paper:#f7faf9;--line:#c9dcda;--grey:#446371;--pale:#e4f1ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif}
+main{max-width:1150px;margin:0 auto;padding:26px 34px 35px}
+header,.row,.legend,.heading,.seg,.presets{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+header,.row,.heading{justify-content:space-between}
+header{color:var(--sea);font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;font-weight:750}
+h1,h2,h3,p,figure{margin:0}
+h1{margin:19px 0 13px;font:500 clamp(2.2rem,4.55vw,3.4rem)/1.08 Georgia,serif;letter-spacing:-.034em}
+h2{font-size:1.12rem;line-height:1.3}
+h3,label{font-size:.92rem;font-weight:680}
+.lead{max-width:91ch;font-size:1.04rem}
+.choices,.content{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.choices{padding:19px 0 17px;margin:20px 0;border-block:1px solid var(--line)}
+.seg,.presets{gap:7px;margin-top:9px}
+button{font:620 .91rem/1.24 system-ui,sans-serif;padding:10px 14px;color:var(--ink);background:white;cursor:pointer;border-radius:8px;border:1px solid #93afb0}
+button:hover{background:var(--pale)}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #0069a2;outline-offset:3px}
+#reset{background:transparent;color:var(--sea);border:0;text-decoration:underline;text-underline-offset:3px;padding:0 1px}
+.content{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:start}
+figure{padding:19px 22px 15px;background:#fff;border:1px solid var(--line);border-radius:16px}
+output,.num,b,td,svg text{font-variant-numeric:tabular-nums}
+output{color:var(--rust);font-weight:750;font-size:1.2rem}
+input{width:100%;accent-color:var(--rust);height:21px;cursor:pointer;margin:7px 0}
+.presets{margin:1px 0 20px}
+.presets button{font-size:.83rem;padding:6px 12px}
+svg{width:100%;height:auto;display:block;max-width:650px;margin:11px auto 0}
+svg text{font:14px system-ui,sans-serif;fill:var(--grey)}
+.legend{font-size:.87rem;font-weight:640;gap:6px 18px;margin-top:9px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:23px;border-top:4px solid var(--sea)}
+.legend .near{border-top:3px dashed var(--rust)}
+.hint,figcaption,footer{color:var(--grey);font-size:.86rem}
+figcaption{margin-top:6px}
+.panel{padding-top:3px}
+.panel .num{font-size:clamp(2rem,3vw,2.5rem);font-weight:730;letter-spacing:-.034em;line-height:1.24;color:var(--sea);margin:5px 0}
+.panel .num.near{color:var(--rust)}
+.panel .switch{color:var(--ink);font-size:.92rem;max-width:35em}
+.metric{padding:14px 0 17px;border-bottom:1px solid var(--line)}
+.metric:first-child{padding-top:0}
+.metric .heading{color:var(--grey);font-size:.84rem}
+.metric .pair{margin:4px 0 9px;font-size:.94rem}
+.metric .band{margin:4px 0 10px;font-size:.88rem;color:var(--grey);font-variant-numeric:tabular-nums}
+.metric .band.open{color:#913b1a;font-weight:620}
+.heading b{color:var(--ink)}
+.note{margin-top:16px;line-height:1.44;font-size:.91rem}
+.note p+p{margin-top:8px}
+.details{margin:21px 0 13px;background:var(--pale);border-radius:13px;padding:17px 21px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.details h2{color:var(--sea);margin-bottom:6px}
+.details p{font-size:.92rem}
+details{border-top:1px solid var(--line);padding:12px 0 2px}
+summary{cursor:pointer;font-size:.92rem;font-weight:690}
+table{border-collapse:collapse;margin:10px 0 0;width:100%;text-align:right;font-size:.87rem}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+footer{margin-top:13px}
+@media(max-width:920px){
+main{padding:21px 20px 30px}
+.choices,.content{gap:16px}
+button{padding:9px 11px}
+figure{padding:15px 14px}
+}
+@media(max-width:795px){
+.content,.choices{grid-template-columns:minmax(0,1fr)}
+.choices{padding:14px 0;margin:15px 0;gap:11px}
+.seg{margin-top:5px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.metric{padding:0 0 12px}.note{grid-column:span 2;margin:0}
+.details{gap:14px}
+}
+@media(max-width:555px){
+main{padding:16px 13px 26px}
+h1{font-size:2.02rem;margin:16px 0 9px}
+.lead{font-size:.95rem}
+header{font-size:.66rem;letter-spacing:.08em}
+button{padding:9px 10px;font-size:.82rem}
+h2{font-size:1.01rem}
+h3,label{font-size:.86rem}
+figure{padding:12px 10px 10px}
+.presets{gap:6px;margin-bottom:15px}
+.presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.presets button{padding:8px 0}
+.panel,.details{grid-template-columns:minmax(0,1fr)}
+.panel{gap:13px}.note{grid-column:auto}
+.details{padding:14px}
+.legend{font-size:.8rem}
+svg text{font-size:16px}
+.hint,figcaption,footer{font-size:.82rem}
+table{font-size:.78rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>Astrometric microlensing</span><button id="reset">Reset</button></header>
+<h1>How much weight should an orbit carry?</h1>
+<p class="lead">A hidden companion could change the motion of a distant star and the mass we infer for the object passing in front. Choose how likely you thought that companion was before seeing the light and position measurements. Watch the inferred mass probabilities change.</p>
+<section class="choices" aria-label="Choose a comparison">
+<div><h3>Which lens masses?</h3><div class="seg" role="group" aria-label="Mass range">
+<button id="outside" aria-pressed="true">Outside 4.352–6.528 solar masses</button>
+<button id="below" aria-pressed="false">Below 3</button>
+</div></div>
+<div><h3>What do we assume about the stars?</h3><div class="seg" role="group" aria-label="Assumptions">
+<button id="physical" aria-pressed="true">Physical constraints</button>
+<button id="log" aria-pressed="false">Broad logarithmic priors</button>
+</div></div>
+</section>
+<section class="content">
+<figure>
+<div class="row"><label for="probability">Prior chance of a white-dwarf companion</label><output id="prior" for="probability">10%</output></div>
+<input type="range" id="probability" min="0" max="1000" step="1" value="100" aria-describedby="priorHelp">
+<div class="presets" role="group" aria-label="Example probabilities">
+<button data-p="0">0%</button><button data-p="4">0.4%</button><button data-p="100">10%</button><button data-p="500">50%</button><button data-p="1000">100%</button>
+</div>
+<h2 id="axis">Change from the single-source calculation</h2>
+<div class="legend"><span><i></i>100–1,000 days</span><span><i class="near"></i>Near one year</span></div>
+<svg id="graph" viewBox="0 0 526 282" role="img" aria-labelledby="axis" aria-describedby="graphInfo"></svg>
+<figcaption id="graphInfo"></figcaption>
+</figure>
+<section class="panel" aria-live="polite" aria-label="What changes">
+<div class="metric">
+<div class="heading"><b>100–1,000 days</b><span id="ratio0"></span></div>
+<div class="num" id="change0"></div>
+<p id="band0" class="band"></p>
+<p class="pair" id="pair0"></p><p class="switch" id="switch0"></p>
+</div>
+<div class="metric">
+<div class="heading"><b>Near one year</b><span id="ratio1"></span></div>
+<div class="num near" id="change1"></div>
+<p id="band1" class="band"></p>
+<p class="pair" id="pair1"></p><p class="switch" id="switch1"></p>
+</div>
+<div class="note"><p id="assumption"></p><p id="evidence"></p></div>
+</section>
+</section>
+<section class="details">
+<div><h2>Why one year?</h2><p>As the observer circles the Sun, a source orbit with a similar period can imitate part of the parallax signal. The dashed curve puts every binary within 1.5% of a year. That window holds just 1.18% of the wider model’s period distribution.</p></div>
+<div><h2>Is 0.4% the right starting point?</h2><p id="priorHelp">That figure comes from a model of solar-type stars. The source of this published lens event was selected differently. Each button sets an assumption. None of these frequencies has been measured for this star.</p></div>
+</section>
+<details>
+<summary>See the numerical checks at fixed starting probabilities</summary>
+<p class="note">Each interval is the spread allowed by repeated calculations and their numerical checks, in percentage points. It does not include uncertainty about the underlying population or the instrument.</p>
+<table><thead><tr><th>Prior</th><th>100–1,000 days</th><th>Near one year</th></tr></thead><tbody id="bands"></tbody></table>
+</details>
+<footer>Conditional sensitivity of GaiaDR4-ULENS-0826. These curves use rounded integrated results from 93 brightnesses and 89 positions of one previously studied event. They neither identify a companion nor revise the published classification. Read WEIGHTS.md for assumptions, limitations and source credits. This file works offline.</footer>
+</main>
+<script id="inputs" type="application/json">{"grid":[0.0,0.004,0.01,0.05,0.1,0.25,0.5,0.75,1.0],"log/below/annual":{"annual_check":true,"binary":0.00012826246173067835,"curve":[[0.0,0.0,0.0,0.0,"below"],[0.004,1.3116903943379324e-07,-1.587586782752983e-07,1.1080287834577075e-06,"below"],[0.01,3.276328338813793e-07,-3.965520564985571e-07,2.7675605707356916e-06,"below"],[0.05,1.6285703969803048e-06,-1.9713496210359222e-06,1.3754669736201369e-05,"below"],[0.1,3.2334701074852352e-06,-3.914545376781703e-06,2.7304301933363655e-05,"below"],[0.25,7.91119568203202e-06,-9.58120710281629e-06,6.676792283045033e-05,"below"],[0.5,1.527904857833245e-05,-1.8516037508733407e-05,0.00012884034801860766,"below"],[0.75,2.2157675671391285e-05,-2.6868622709313287e-05,0.00018669675143338587,"below"],[1.0,2.8594238135966666e-05,-3.4694770015734975e-05,0.00024075335680905714,"below"]],"diagnostics":true,"interval":[null,null],"logratio_band":[0.12720463411502306,0.15649118047282143],"particle_binary":0.0001378573745316976,"particle_ratio":1.1524013633657029,"particle_single":3.482808113503653e-05,"ratio":1.1474901286382568,"single":9.966822359471168e-05,"switch":null},"log/below/range":{"annual_check":true,"binary":0.00013039406869392342,"curve":[[0.0,0.0,0.0,0.0,"below"],[0.004,1.0270351210869626e-07,-6.0936215892269056e-09,3.795502947787164e-07,"below"],[0.01,2.5701324765921665e-07,-1.524960206698042e-08,9.498135611765235e-07,"below"],[0.05,1.293613363411415e-06,-7.677040097514164e-08,4.780567155552413e-06,"below"],[0.1,2.608916990002146e-06,-1.5486727489787914e-07,9.641068210878255e-06,"below"],[0.25,6.690565465057799e-06,-3.9747314246868894e-07,2.472274752872666e-05,"below"],[0.5,1.3982364919019565e-05,-8.318744863309701e-07,5.16606396008897e-05,"below"],[0.75,2.196025404837709e-05,-1.308663078841368e-06,8.112551359061964e-05,"below"],[1.0,3.0725845099211735e-05,-1.8344413468010209e-06,0.00011349065552589583,"below"]],"diagnostics":true,"interval":[null,null],"logratio_band":[-0.18448242495183237,-0.17186512023877012],"particle_binary":0.00014955536368442505,"particle_ratio":0.8370688483504883,"particle_single":9.407613161796972e-05,"ratio":0.8350931089918183,"single":9.966822359471168e-05,"switch":null},"log/outside/annual":{"annual_check":true,"binary":0.3042972832028751,"curve":[[0.0,0.0,0.0,0.0,"below"],[0.004,0.0003960348597311647,0.0003797341768854231,0.00044914813168956324,"below"],[0.01,0.0009892122712007734,0.0009485261006471927,0.0011217733847762828,"below"],[0.05,0.0049170951583886735,0.004715827112613072,0.0055725809207625605,"below"],[0.1,0.009762722102643201,0.00936548863042021,0.011055789221463524,"below"],[0.25,0.0238860426649736,0.022931066925057163,0.026990695731599488,"below"],[0.5,0.046131586284883064,0.04433848046879332,0.05195234518103852,"unresolved"],[0.75,0.06690002468850059,0.06436869809889081,0.07511126196923508,"up"],[1.0,0.08633375023694079,0.08315001794835537,0.09666140977085937,"unresolved"]],"diagnostics":true,"interval":[0.47816747773516904,0.5704714992228502],"logratio_band":[0.12720463411502306,0.15649118047282143],"particle_binary":0.30495664169534137,"particle_ratio":1.1524013633657029,"particle_single":0.21487292959689236,"ratio":1.1474901286382568,"single":0.2179635329659343,"switch":0.5453001576946207},"log/outside/range":{"annual_check":true,"binary":0.24912755771359416,"curve":[[0.0,0.0,0.0,0.0,"below"],[0.004,0.00010416816145145114,8.811634673827617e-05,0.00011421613366138783,"below"],[0.01,0.0002606784999620304,0.00022050533805464956,0.0002858223468837351,"below"],[0.05,0.0013120615150237491,0.0011097291778559282,0.0014385840802596805,"below"],[0.1,0.0026461226169204044,0.002237730092711082,0.002901206500529746,"below"],[0.25,0.006785979264545855,0.005735965989826036,0.007439508723137367,"below"],[0.5,0.01418176668404525,0.011977158897522683,0.01554538687844384,"below"],[0.75,0.022273428067437567,0.018792966806411737,0.024411814558417955,"below"],[1.0,0.031164024747659863,0.026265998659711298,0.034151692142116025,"below"]],"diagnostics":true,"interval":[null,null],"logratio_band":[-0.18448242495183237,-0.17186512023877012],"particle_binary":0.24776553894889808,"particle_ratio":0.8370688483504883,"particle_single":0.21741870037249833,"ratio":0.8350931089918183,"single":0.2179635329659343,"switch":null},"physical/below/annual":{"annual_check":true,"binary":3.289664351190514e-05,"curve":[[0.0,0.0,0.0,0.0,"below"],[0.004,1.0093639838916279e-07,-1.35086316073e-07,5.261334394743281e-07,"below"],[0.01,2.516749073633587e-07,-3.368508967609745e-07,1.3119374969778764e-06,"below"],[0.05,1.236613138832044e-06,-1.6559865572814315e-06,6.4486923647817585e-06,"below"],[0.1,2.42089482328835e-06,-3.2439410666001094e-06,1.263026667842904e-05,"below"],[0.25,5.690987097774749e-06,-7.639422954731921e-06,2.972886458926822e-05,"below"],[0.5,1.0352132547133658e-05,-1.3933418383119528e-05,5.4178092091713055e-05,"below"],[0.75,1.4239782518728492e-05,-1.921051082301609e-05,7.46413084732293e-05,"below"],[1.0,1.7531722644646886e-05,-2.369983873848822e-05,9.20209489720293e-05,"below"]],"diagnostics":true,"interval":[null,null],"logratio_band":[0.3208959559522673,0.39919804037676976],"particle_binary":3.4160555117928646e-05,"particle_ratio":1.4333967799949885,"particle_single":1.1581017462956205e-15,"ratio":1.4418835067923017,"single":1.536492086725825e-05,"switch":null},"physical/below/range":{"annual_check":true,"binary":2.8336290490256996e-05,"curve":[[0.0,0.0,0.0,0.0,"below"],[0.004,3.681693119771858e-08,-2.5998857603407456e-08,2.5645013980398046e-07,"below"],[0.01,9.22036395708315e-08,-6.51095421884713e-08,6.422300445113619e-07,"below"],[0.05,4.66468353021471e-07,-3.293447037846638e-07,3.2484660338943434e-06,"below"],[0.1,9.469299584518529e-07,-6.68435384928608e-07,6.592699623764511e-06,"below"],[0.25,2.4788675745367093e-06,-1.7487239752295562e-06,1.7244371125700917e-05,"below"],[0.5,5.380242008379851e-06,-3.7947573009069755e-06,3.73711975187756e-05,"below"],[0.75,8.82220691370198e-06,-6.226560759414712e-06,6.11705192763078e-05,"below"],[1.0,1.2971369622998744e-05,-9.163154209479486e-06,8.975082594712993e-05,"below"]],"diagnostics":true,"interval":[null,null],"logratio_band":[-0.3585035922340678,-0.31299040727486843],"particle_binary":4.246959708938616e-05,"particle_ratio":0.7185309611317322,"particle_single":2.9858780855406655e-06,"ratio":0.7087539930192519,"single":1.536492086725825e-05,"switch":null},"physical/outside/annual":{"annual_check":true,"binary":0.4552247577406744,"curve":[[0.0,0.0,0.0,0.0,"below"],[0.004,0.0012176398420729873,0.0011373203932620321,0.001362286514967089,"below"],[0.01,0.003036064287474688,0.00283626269301743,0.003396213169622562,"below"],[0.05,0.014917804192570744,0.013951063173160931,0.01667116493955548,"below"],[0.1,0.029204311203367056,0.027347016465598676,0.03259970769375159,"below"],[0.25,0.06865286201570961,0.06451558256557231,0.07641012096846694,"up"],[0.5,0.12488229460309222,0.11794858785265382,0.13850077315895004,"unresolved"],[0.75,0.17178071353811994,0.1629205490912179,0.19008533468241867,"unresolved"],[1.0,0.2114928245209444,0.20128821872965413,0.23372629729585692,"unresolved"]],"diagnostics":true,"interval":[0.15438402352008013,0.19340118527756328],"logratio_band":[0.3208959559522673,0.39919804037676976],"particle_binary":0.4558258869853312,"particle_ratio":1.4333967799949885,"particle_single":0.23724325911725133,"ratio":1.4418835067923017,"single":0.24373193321973,"switch":0.17676974077809696},"physical/outside/range":{"annual_check":true,"binary":0.36003373713938774,"curve":[[0.0,0.0,0.0,0.0,"below"],[0.004,0.0003301020352923234,0.00029679242055882793,0.0003640723590564998,"below"],[0.01,0.0008267014140921625,0.0007432521426292971,0.000911723095207595,"below"],[0.05,0.004182373373405324,0.0037591870363841706,0.004610704052623704,"below"],[0.1,0.008490210791484404,0.007628487114482274,0.009355060210677446,"below"],[0.25,0.022225622966244446,0.019947020961288753,0.02445147634578565,"below"],[0.5,0.04823945884553718,0.04319453590885153,0.052920744351455384,"unresolved"],[0.75,0.07910024989163914,0.07061846865712351,0.08650481866761278,"up"],[1.0,0.11630180391965775,0.10342477756073692,0.12675062195367515,"unresolved"]],"diagnostics":true,"interval":[0.4711450778844278,0.5725473604312546],"logratio_band":[-0.3585035922340678,-0.31299040727486843],"particle_binary":0.3514873489504627,"particle_ratio":0.7185309611317322,"particle_single":0.23619801265489743,"ratio":0.7087539930192519,"single":0.24373193321973,"switch":0.5155081966376385}}</script>
+<script>
+"use strict";
+const rows=JSON.parse(document.getElementById("inputs").textContent);
+const el=id=>document.getElementById(id);
+const colors=["#006d65","#aa411c"];
+let prior="physical",tail="outside";
+const signed=x=>x<0?"−":x>0?"+":"";
+function value(x,digits=2){
+  if(Math.abs(x)<1e-10)return "0";
+  if(Math.abs(x)<.1)return Number(x.toPrecision(2)).toString().replace("-","−");
+  return String(Number(x.toFixed(digits))).replace("-","−");
+}
+function percent(x){return value(x*100)+"%";}
+function posterior(r,p){return p*r.ratio/(1-p+p*r.ratio);}
+function points(r,p){return 100*posterior(r,p)*(r.binary-r.single);}
+function num(x){return signed(x)+value(Math.abs(x),2);}
+function threshold(r){
+  if(!r.annual_check)return "Annual consistency check unresolved.";
+  const a=Math.abs(r.binary-r.single);
+  if(tail==="below"&&a<.001)return "The sign of this tiny difference can change across numerical methods.";
+  if(a<.05)return r.interval[0]===null?"The central calculation and numerical checks stay below five points.":"The central calculation stays below five points. The numerical checks leave a crossing open.";
+  const q=.05/(.05+r.ratio*(a-.05));
+  const mark=(z)=>Math.round(100*z)+"%";
+  const range=r.interval[1]===null?"The numerical checks leave the crossing uncertain.":"The numerical range is "+mark(r.interval[0])+" to "+mark(r.interval[1])+".";
+  return "Five points at a prior of about "+mark(q)+". "+range;
+}
+function diagnostic(r,p,box){
+  box.className="band";
+  const entry=r.curve?.find(t=>Math.abs(t[0]-p)<1e-10);
+  if(!entry){
+    box.textContent="Central estimate only. Use a preset to see the numerical check.";
+    return;
+  }
+  const [, ,lo,hi,flag]=entry;
+  const band=value(100*lo,3)+" to "+value(100*hi,3);
+  const message=flag==="unresolved"?"The five-point test is unresolved.":flag==="below"?"Below five points.":"At least five points.";
+  box.textContent=p===0?"Zero by definition.":"Numerical range "+band+" points. "+message;
+  if(flag==="unresolved")box.classList.add("open");
+}
+function chosen(){
+  return ["range","annual"].map(g=>rows[[prior,tail,g].join("/")]);
+}
+function graph(pair,p){
+  const plot=el("graph");
+  const small=plot.getBoundingClientRect().width<410;
+  const w=small?368:526,h=small?268:282,L=small?83:78,R=w-24,T=19,B=h-54;
+  plot.setAttribute("viewBox","0 0 "+w+" "+h);
+  const g=pair.map(r=>points(r,1));
+  const max=Math.max(...g,0),min=Math.min(...g,0);
+  const maxAbs=Math.max(Math.abs(min),max,1e-6);
+  const magnitude=10**Math.floor(Math.log10(maxAbs/3));
+  const inc=[1,2,2.5,5,10].map(v=>v*magnitude).find(x=>x>=maxAbs/(small?4:5))||10*magnitude;
+  const upper=Math.ceil(max/inc)*inc,lower=Math.floor(min/inc)*inc;
+  const ymax=upper+.07*inc,ymin=lower-.07*inc;
+  const denom=Math.max(ymax-ymin,1e-12);
+  const X=t=>L+(R-L)*t,Y=z=>B-(z-ymin)*(B-T)/denom;
+  const path=(attrs)=>'<path fill="none" '+attrs+'/>';
+  const label=(x,y,msg,align="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+msg+'</text>';
+  let s="";
+  const steps=Math.round((upper-lower)/inc);
+  for(let k=0;k<=steps;k++){
+    const z=lower+k*inc;
+    s+=path('stroke="'+(Math.abs(z)<1e-12?"#779197":"#d5e4e2")+'" d="M'+L+' '+Y(z)+'H'+R+'"');
+    s+=label(L-10,Y(z)+5,value(z,5),"end");
+  }
+  for(const f of [0,.25,.5,.75,1])s+=label(X(f),B+23,Math.round(100*f)+"%");
+  s+=label((L+R)/2,B+48,"Prior chance of a companion");
+  if(upper>=5)s+=path('stroke="#637a87" stroke-width="1.6" stroke-dasharray="2 3" d="M'+L+' '+Y(5)+'H'+R+'"');
+  s+=path('stroke="#6e828b" stroke-width="1.2" d="M'+X(p)+' '+T+'V'+B+'"');
+  for(let j=0;j<2;j++){
+    let d="";
+    for(let i=0;i<=500;i++)d+=(i?"L":"M")+X(i/500)+" "+Y(points(pair[j],i/500));
+    s+=path('d="'+d+'" stroke="'+colors[j]+'" stroke-width="3.4" '+(j?'stroke-dasharray="7 5"':""));
+    const y=Y(points(pair[j],p));
+    s+='<circle cx="'+X(p)+'" cy="'+y+'" r="'+(j?4.3:6.4)+'" stroke="#fff" stroke-width="1.6" fill="'+colors[j]+'"/>';
+  }
+  plot.innerHTML=s;
+  el("graphInfo").textContent="Vertical scale in percentage points. "+(upper>=5?"The dotted line marks five points. The curves show central calculations. See the numerical checks before reading a crossing.":"The axis is magnified. The changes are tiny compared with five points and numerical uncertainty can change their sign.");
+}
+function draw(){
+  const p=Number(el("probability").value)/1000,pair=chosen();
+  el("prior").value=percent(p);
+  el("probability").setAttribute("aria-valuetext",percent(p));
+  for(const b of document.querySelectorAll("[data-p]"))b.setAttribute("aria-pressed",String(Number(b.dataset.p)===p*1000));
+  for(const k of ["physical","log","below","outside"]) el(k).setAttribute("aria-pressed",String(k===prior||k===tail));
+  for(let j=0;j<2;j++){
+    const r=pair[j],val=points(r,p),w=posterior(r,p);
+    el("ratio"+j).textContent="Evidence ratio "+r.ratio.toFixed(2);
+    el("change"+j).textContent=num(val)+" points";
+    diagnostic(r,p,el("band"+j));
+    el("pair"+j).textContent=percent(r.single)+" → "+percent(r.single+val/100)+" for the selected mass range";
+    el("switch"+j).textContent=threshold(r);
+    el("change"+j).setAttribute("data-weight",w);
+  }
+  el("assumption").textContent=prior==="physical"?"This model links brightness to distance and dust. It weights masses, motions and distances by an assumed rate of lens passages.":"This model spreads weight across orders of magnitude in distance, timescale, impact and angular size. It makes fewer physical connections.";
+  el("evidence").textContent="The evidence ratio compares average support for binaries with support for a single source. After the data, the chance of a binary in these models is "+percent(posterior(pair[0],p))+" for the wider range and "+percent(posterior(pair[1],p))+" near a year.";
+  const cell=(r,j)=>{
+    if(!r.curve)return "Unresolved";
+    const [q,z,a,b,v]=r.curve[j];
+    return "["+num(100*a)+", "+num(100*b)+"]"+(v==="unresolved"?" *":"");
+  };
+  el("bands").innerHTML=rows.grid.map((p,i)=>"<tr><td>"+percent(p)+"</td><td>"+cell(pair[0],i)+"</td><td>"+cell(pair[1],i)+"</td></tr>").join("")+'<tr><td colspan="3">* Numerical checks did not resolve the five-point test at this prior.</td></tr>';
+  graph(pair,p);
+}
+for(const which of ["physical","log","below","outside"])el(which).onclick=()=>{
+  if(which==="physical"||which==="log")prior=which;else tail=which;
+  draw();
+};
+for(const b of document.querySelectorAll("[data-p]"))b.onclick=()=>{el("probability").value=b.dataset.p;draw();};
+el("probability").oninput=draw;
+el("reset").onclick=()=>{prior="physical";tail="outside";el("probability").value=100;draw();};
+window.addEventListener("resize",draw);
+draw();
+</script>
+</body>
+</html>

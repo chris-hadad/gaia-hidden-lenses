@@ -25,6 +25,17 @@ The seventh edition reuses exposed Gaia DR4 epoch astrometry and photometry obta
 
 * [Yamaguchi, El-Badry & Shahaf (2025)](https://arxiv.org/abs/2505.14786) model selection and the frequency of intermediate-separation white dwarf binaries. Their model has a strong concentration near 0.6 solar masses. [El-Badry et al. (2024)](https://arxiv.org/abs/2411.00088) model Gaia astrometric orbit selection. A binary can fail the catalogue cuts even though motion affects a different fit.
 
+## Weighting physical alternatives
+
+The eighth edition uses the same Gaia light and position measurements and time convention as the seventh. The additional transformations include propagation of both luminous components, marginalization over ordinary motion and brightness, integration under two stated measures and summation of the resulting contributions by mass and period. The numerical table contains those summaries. It includes no individual observing epochs.
+
+* [Kaczmarek et al., Table 2 and §3.2](https://arxiv.org/html/2612.06217v1#S3.SS2) give the ranges that motivated our logarithmic comparison. We use different proper priors for reference position and baseline brightness, an expanded time range, and our own selection and likelihood.
+* [Yamaguchi, El-Badry & Shahaf](https://arxiv.org/html/2505.14786v3) motivate the dependence of the white-dwarf population on period and their preference for small eccentricities. Our discrete mass mixture, luminosity choices and eccentricity law are illustrative. [El-Badry et al.](https://arxiv.org/abs/2411.00088) describe the selection of astrometric orbits.
+* [Mróz et al.](https://arxiv.org/html/2606.20555v1#S6) fit physical source parameters in another microlensing event. [The effect of Galactic dynamics](https://arxiv.org/abs/2010.16146) is one reason to test different kinematics. [Pucek et al.](https://arxiv.org/abs/2611.40017) study blending and recovery in simulations. These comparisons give neither population odds nor calibration for this event.
+* For annealing and the problem of estimating normalizing constants, see [Optimised Annealed Sequential Monte Carlo Samplers](https://arxiv.org/abs/2408.12057). Our particle experiment uses its own change of coordinates and a mixture of two target densities. The likelihood, transformations, assumptions and two independent integration procedures are described in [the note](WEIGHTS.md).
+
+* Robust Bayesian analysis has a long history. See [Wasserman, Lavine & Wolpert (1993)](https://scholars.duke.edu/publication/654187) on converting a nonlinear question about posterior bounds into linear optimization. Our [selection calculation](WEIGHTS.md#how-much-could-selection-matter) considers a change within one component at fixed prior model probabilities and gives a geometric bound for the Gaussian experiment.
+
 ## Forecasts and orbital calculations
 
 The sixth edition also uses [GAVO plc2.data](https://dc.g-vo.org/__system__/dc_tables/show/tableinfo/plc2.data), the DR2 forecast catalogue by J. Klüter, M. Demleitner and S. Proft, marked CC0 1.0. We used the version dated 22 October 2018, accessed 16 December 2026 UTC. The catalogue checks use a projection of the complete table, unit conversion and reconstructed nominal paths and effects. We distribute no raw forecast records. Credit the original Gaia data and both catalogue teams.

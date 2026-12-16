@@ -2,6 +2,18 @@
 
 [Research note](README.md) · [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Eighth edition, 16 December 2026 UTC
+
+The [previous example](SENSITIVITY.md) showed that two particular source binaries can fit the same measurements and imply different lens masses. We wanted to know how much of the distribution of possible binary systems contributes such support. These are calculations on one previously examined event. We have no new stellar observations or independent classification.
+
+Before comparing the integrated weights, we fixed the two mass questions, the five-percentage-point decision scale, the assumed distributions, the two numerical procedures and the uncertainty checks. Simulations showed that a small particle calculation could lose a relevant solution. We changed its coordinates and added a separate estimate for the narrow period interval close to one year. Internal review identified the need to carry the uncertainty on that interval through to the final decision, and to distinguish a missing numerical answer from a physical exclusion.
+
+During setup an import by short name selected an older simulation helper. It processed astrometry from another previously examined control and an earlier selection of the main event. A diagnostic import repeated the read before we identified the side effect. No measurement or output from that helper went into this comparison. Before computing any new evidence, we blocked the old imports, restricted the decoders to the approved filtered inputs, repeated the setup checks and ran the numerical comparisons in isolation with the other control and helper absent.
+
+The two methods agreed on the scale of the change at small starting probabilities. The initial all-binary comparison was less precise than planned. We used the one allowed extension of each method and retained the initial calculations. The odds curves and tests of preferential selection were planned. After seeing the first results we also investigated removal of the annual window, a geometric bound on the cost of renormalizing a different population, and the effect of completely missing regions in both models.
+
+The [published table](data/weights.csv) gives enough information to recompute the two main sets of curves, including the separate near-year test, and their numerical diagnostics. It omits the original measurements, visit and source identifiers, fitted parameter vectors, private overlap decisions and individual draws. The alternative detector reductions and companion classes are reported in aggregate in [the weight study](WEIGHTS.md). These conclusions are conditional on the models and data selection. There has been no external replication.
+
 ## Seventh edition, 16 December 2026 UTC
 
 The [sixth edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/0a5f4942fd2fb488f3ca3891ec7263ba65234677) studied the brighter image relative to its lens on six hypothetical visits. Gaia generally measures one coordinate of the combined light from unresolved images. We asked whether both the brightening and the movement of that light could agree for different masses.

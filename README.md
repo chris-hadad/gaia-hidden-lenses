@@ -1,4 +1,22 @@
-# Can an orbit hide the mass of a gravitational lens?
+# Can a hidden orbit change how much a lens weighs?
+
+16 December 2026 • Eighth edition • [The evidence](WEIGHTS.md) · [Try the odds](weights.html) · [Reproduce the curves](checks/README.md#how-much-does-an-orbit-change-the-estimate) · [Revision history](PROVENANCE.md)
+
+A star’s orbital motion can imitate part of the signal used to weigh a gravitational lens. Two very different lens masses can fit the same data. **Do enough orbits fit well enough to matter?**
+
+We returned to the published event GaiaDR4-ULENS-0826. Its reported lens mass is 5.44 times the mass of the Sun. We asked how likely the mass is to lie more than 20% away from that value, first with a single background star and then allowing it a white-dwarf companion.
+
+With one model for stellar distances, motions and light, our single-source calculation puts **24.4%** of the probability outside that range. Starting with a **10%** chance of the specified companion raises it to **25.2%**. A five-percentage-point increase would require a starting chance of about **52%** (47–57% in the numerical checks). Put every binary near a one-year period and the requirement falls to about **18%**.
+
+![Two models of stellar populations give different changes in the probability outside the mass interval. Restricting the orbits to nearly a year has a larger effect in both.](weights.png)
+
+**Try it.** Download the [offline calculator](weights.html). Move the prior probability, switch to broader assumptions, or ask about a lens below three solar masses. The vertical scale changes with the question.
+
+The result depends on the assumed population and measurement errors. We do not know the actual chance of a companion for this selected source. The [comparison and uncertainty checks](WEIGHTS.md) give no reason to claim a companion, a new lens or a change in the published classification.
+
+---
+
+## Can an orbit hide the mass of a gravitational lens?
 
 16 December 2026 • Seventh edition • [The calculation](ANNUAL.md) · [What perfect scans identify](CONTINUOUS.md) · [The Gaia comparison](SENSITIVITY.md) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
 
@@ -14,7 +32,7 @@ As a dark object passes in front of a star, gravity changes both the star’s br
 
 Gaia’s orbit is more complicated. We returned to 93 brightnesses and 89 scan positions of a published event, **GaiaDR4-ULENS-0826**. In a separate finite-data comparison, two models with lens masses of 5.23 and 8.00 solar masses fit closely even at the **same source distance**. Turning the source binary’s orbit on the sky changes the apparent track while preserving its radial velocity.
 
-The [sensitivity study](SENSITIVITY.md) gives the assumptions, tests and limits. The models were chosen to challenge the measurement. A companion has not been detected. We do not estimate the odds of the alternatives or revise the published classification.
+The [sensitivity study](SENSITIVITY.md) gives the assumptions, tests and limits. The models were chosen to challenge the measurement. That comparison alone did not assign odds. The [eighth edition](WEIGHTS.md) adds a model-dependent estimate of what those odds would need to be. A companion has not been detected.
 
 ---
 
