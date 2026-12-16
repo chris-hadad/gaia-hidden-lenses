@@ -1,0 +1,9 @@
+scope,group,rows,changed,closer,reversed,over_ten,any_distance,old_above,new_above,crossed
+all,nonnegative,2992,0,0,0,0,0,2986,2986,0
+all,negative,1027,1027,1015,0,134,59,1026,970,56
+all,displacement,598,598,595,4,129,69,578,529,45
+all,zero,225,0,0,0,0,0,219,219,0
+window,nonnegative,37,0,0,0,0,0,37,37,0
+window,negative,8,8,7,0,0,0,8,8,0
+window,displacement,19,19,19,0,2,1,19,19,0
+window,zero,11,0,0,0,0,0,11,11,0

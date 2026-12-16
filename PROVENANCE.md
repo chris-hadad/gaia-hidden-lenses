@@ -2,6 +2,16 @@
 
 [Research note](README.md) · [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Fifth edition, 16 December 2026 UTC
+
+The [fourth edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/4be732540b1daf6b2350ca8096e64795fcaae404) studied unresolved stars. We next asked whether a **known foreground star** and a separate background image would solve the identification problem.
+
+We developed the competing-path model and the fixed three-time example before retrieving the forecast table. We then extended the calculation to a continuous interval and optimized the allocation of observing time. The [proof and diagram](PASSAGE.md) concern a mathematical example with a fixed direction. No curve was fitted to a measured encounter.
+
+For the [forecast comparison](FORECASTS.md), we chose the public table, planned the full count, time window and geometry check, and reviewed the design before requesting rows. Finding that every row without a source parallax had a populated motion led us to compare the two displacement columns and inspect the authors’ published software. We then compared alternative conventions across the whole table. The size thresholds and all-separations bound are **exploratory**. They should not be read as preselected tests of the catalogue’s accuracy.
+
+The numerical result was checked with two implementations. One uses arrays and a vector ephemeris evaluation. The public reader uses decimal arithmetic for the angular scales and shifts, and a separate scalar recurrence for the ephemeris. Both depend on the same forecast inputs and planetary data. This edition reports the whole-table calculation and the synthetic result. The separate exploratory assessment of observing opportunities is outside this reproduction. No new stellar series or list of proposed targets is included.
+
 ## Fourth edition, 15 December 2026 UTC
 
 The [third edition](https://github.com/chris-hadad/gaia-hidden-lenses/tree/e5e9d11230eb155d61da60f3e2547a35748adf38) left open whether colour could distinguish the [two-star construction](AMBIGUITY.md) from lensing. The new [classification](TRACK.md) and [interactive comparison](exchange.html) are synthetic. The bound was derived before the three-rate comparison. It assumes an entire two-coordinate trajectory. The coordinated brightnesses are mathematical alternatives with no measured frequency.

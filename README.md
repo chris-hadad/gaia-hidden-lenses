@@ -1,6 +1,34 @@
-# How little light can imitate a gravitational lens?
+# What can a predicted gravitational lens tell us?
 
-15 December 2026 • Fourth edition • [Track and proof](TRACK.md) · [Gaia colour test](COLOUR.md) · [Detector study](EARLY.md) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
+16 December 2026 • Fifth edition • [Forecast comparison](FORECASTS.md) · [Three observations](PASSAGE.md) · [Earlier results](#how-little-light-can-imitate-a-gravitational-lens) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
+
+When a foreground star moves close to a more distant one on the sky, its gravity shifts the apparent position of the background star. If we can predict when the stars will pass, what could stop us from seeing the shift?
+
+### The distance estimate matters twice
+
+We checked **4,842 forecasts** in a [published catalogue](https://dc.g-vo.org/__system__/dc_tables/show/tableinfo/plc3.data) based on early Gaia measurements. Parallax, the apparent motion caused by our changing viewpoint, helps predict both how close the stars will appear and how strongly gravity will bend the light.
+
+When the background parallax is negative or missing, two different rules for handling it reproduce different columns of the table. Applying the rule that better reproduces the encounter geometry to both calculations lowers the nominal shift by more than 10% in **263 forecasts**. For 128, this reduction holds at every common positive separation. [What changed and what the numbers mean](FORECASTS.md)
+
+Only **75** of the forecasts place closest approach in Gaia DR4’s observing interval. Just two of those 75 show a reduction over 10%. The comparison cannot tell us which stars were measured successfully. We report no new lens detection.
+
+### A little foreground light can erase the difference
+
+Even if the encounter is predictable, light from the foreground star can draw the measured position inward. The straight path we would expect without lensing also has to be estimated.
+
+In a [model example](PASSAGE.md), a foreground contribution of about **180 parts per million** to the measured background image can make a lens curve and another straight path produce identical measurements throughout a whole interval. This works even when the contamination can only stay constant or decrease as the stars move apart.
+
+![The recorded position can be the same for a gravitationally deflected image and a different straight path. The best possible separation between the two explanations falls to zero as more foreground light is allowed.](passage.png)
+
+**Try it.** Download [the interactive example](passage.html), open it locally and choose “Show an exact copy”. Watch the measured paths coincide while the two light contributions follow different curves. Then choose “No leakage” to see where to put a third observation. We prove why three times are enough for the best fixed schedule under the stated assumptions. The light fractions are mathematical limits. We have not measured them in Gaia.
+
+[Read the proof](PASSAGE.md) · [Run the checks](checks/README.md#repeat-the-forecast-comparison) · [How the investigation developed](PROVENANCE.md)
+
+---
+
+## How little light can imitate a gravitational lens?
+
+[Track and proof](TRACK.md) · [Gaia colour test](COLOUR.md) · [Detector study](EARLY.md)
 
 Imagine a star getting brighter while its position traces the curve predicted by gravitational lensing. Now replace it with two unresolved stars moving in straight lines. **If the stars change brightness together in just the right way, their total light and its centre can match the lens at every instant.**
 

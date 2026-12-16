@@ -6,9 +6,43 @@ Run from the repository root with Python 3.10 or newer. The first command is off
 python3 -BS checks/replay.py
 ```
 
-It verifies the four original tables, the six files from the detector study and the new three-rate table. It recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. It also verifies the two moving-star constructions and checks the table of smallest passing error multipliers. To repeat the measurements, start with the mission files.
+It verifies the four original tables, the six files from the detector study, the three-rate table and the forecast counts. It also checks the optimal three-observation design. It recomputes the expected shifts, checks the eleven late visits and prints the failures and missing light. Expect 5/5 and 6/6 signs and median absolute errors of 0.834 and 0.552 mas. The second pair solution gives 0.535 and 0.464 mas. Expect 61 and 191 early detector positions outside the nominal strip, zero later. The median responses to the added motion are 1.109 and 1.022. It also verifies the two moving-star constructions and checks the table of smallest passing error multipliers. To repeat the measurements, start with the mission files.
 
-Run the mathematical example and targeted tests without NumPy or network access.
+## Repeat the forecast comparison
+
+[Catalogue comparison](../FORECASTS.md) · [Straight-line calculation](../PASSAGE.md) · [Credits](../REFERENCES.md)
+
+These checks use the standard library. The first verifies the aggregate arithmetic only. The other two independently exercise the mathematical example without the catalogue.
+
+```sh
+python3 -BS checks/forecast_counts.py
+python3 -BS checks/passage.py
+python3 -BS checks/test_passage.py
+```
+
+To recompute the numbers from the **original forecast inputs**, start with the public [GAVO table](https://dc.g-vo.org/__system__/dc_tables/show/tableinfo/plc3.data) and the JPL [DE440s ephemeris](https://naif.jpl.nasa.gov/pub/naif/generic_kernels/spk/planets/de440s.bsp). The following command prints a single HTTPS link. It does not access the network.
+
+```sh
+python3 -BS checks/forecast_counts.py --url
+```
+
+Open that link once and save the returned VOTable as `raw/plc3.xml`. Keep the ephemeris unmodified as `raw/de440s.bsp`. Create the local `raw` directory if necessary. Use the same files for subsequent runs. From the repository root run
+
+```sh
+python3 -BS checks/forecast_counts.py --table raw/plc3.xml --kernel raw/de440s.bsp
+```
+
+The [reader](forecast_counts.py) checks the complete table, decimal identifier strings, field types and units, all 4,842 unique pairs, a digest of the sorted 30-column values and the ephemeris digest. Metadata and transport headers may differ. A change to even the text representation of a returned number can trigger a refusal. Investigate the input version and formatting before comparing different data.
+
+Expect 3,791 foreground and 4,818 background identifiers. The last steps recompute each nominal shift, evaluate each L2 separation using a scalar Chebyshev recurrence, and compare all eight groups with [the summary](../data/conventions.csv). The largest discrepancy under the geometry rule should round to 0.054882 mas. The 23 earlier and 52 later peaks both lie within the DR4 interval.
+
+Each CSV row is a group within a scope. `window` is a subset of `all`. `changed` counts different parallaxes under the two conventions, `closer` counts improved separation agreement and `reversed` counts nonpositive relative parallaxes under the alternative. `over_ten` and `any_distance` count reductions exceeding 10% at the nominal separation and by the uniform ratio bound. `old_above` and `new_above` count nominal shifts at least 0.1 mas. `crossed` counts shifts moving below that level while keeping positive relative parallax.
+
+The [interactive example](../passage.html) works offline. The synthetic calculation uses the analytic derivative to optimize the middle visit. The browser independently searches the function values. With no leakage the middle is at 866.34 mas. The exact-copy thresholds are about 90.00 or 180.00 parts per million depending on the ordering assumption. The reported precision units illustrate 80% power at a one-sided false alarm probability of 0.04/4,842 in the Gaussian example. They allow fractional time allocation within a whole total. No sky search is performed.
+
+## Earlier mathematical examples and tests
+
+Run the other examples and targeted tests without NumPy or network access.
 
 ```sh
 python3 -BS checks/window_alias.py
@@ -94,7 +128,7 @@ python3 -B checks/replay.py --raw raw --onboard --pairs --profiles
 * [windows.csv](../data/windows.csv) follows the same 200 rows as the visit table. `obmt_rev` is on-board mission time in six-hour revolutions. `scan_deg` is the reference scan position angle. `joint_mas` is the projected separation, before light weighting. `af2` through `af9` give dimensionless sample indices. `timing_range` is the largest pairwise disagreement in sample units. Blank entries mean the corresponding comparison was unavailable. [Definitions](../WINDOWS.md)
 * [component.csv](../data/component.csv) uses the eleven late close visits. The first position fit uses the recorded image. The next three estimates use the same brightening with zero, negative and positive motion. `transmission` is the difference of the signed estimates divided by 8/3 mas. The `other_` columns change only the profile used for the insertion and subtraction. [Assumptions and limits](../COMPONENT.md)
 
-To rebuild the original explorer with the standard library and redraw the four figures with Matplotlib installed, run the following commands.
+To rebuild the original explorer with the standard library and redraw the five figures with Matplotlib installed, run the following commands.
 
 ```sh
 python3 -BS checks/explore.py reproduced.html
@@ -102,6 +136,7 @@ python3 -B checks/figure.py reproduced.png
 python3 -B checks/window_figure.py reproduced-windows.png
 python3 -B checks/period_figure.py reproduced-periods.png
 python3 -B checks/exchange_figure.py reproduced-exchange.png
+python3 -B checks/passage_figure.py reproduced-passage.png
 ```
 
 See the [measurement details](../METHODS.md) and [test order](../PROVENANCE.md) before interpreting a successful replay.

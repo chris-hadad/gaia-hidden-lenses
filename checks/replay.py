@@ -166,6 +166,10 @@ if __name__ == "__main__":
     import exchange
     colours.audit()
     exchange.audit()
+    import passage
+    import forecast_counts
+    passage.audit()
+    forecast_counts.audit()
     near = check_near(data)
     if (args.onboard or args.pairs or args.profiles) and not args.raw:
         parser.error("--onboard, --pairs and --profiles need --raw FOLDER")
