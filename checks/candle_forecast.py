@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 
 from analytic import D, moments, normal_check, require
+from additional import additional
 from candles import precision
 from measure import load
 from release_knots import project, PRODUCT
@@ -20,6 +21,7 @@ SOURCE = {
     "mu_mat.fits": "40932c1734b78d09ec0fd057fd19f1e3e78f53ceeed33e10258e16753a36982f",
 }
 PROPOSALS = {
+    "alternate-laws": "b0df9b71cb3ca53b48a23230fa92b49931e720bbefd58a1f50cc5e4c1cb6bcae",
     "channel-cases": "c9cd9be493dbfa079680a56e235c3b58a54efe79d22a9653f4f33563e441cafb",
     "pairs": "3f699370cbc408f2f6c38be06599299280fbc2eb6aea3e4f7d803ffd2dec4f53",
     "rivals": "2819fcf4b53d76484d84d3aeb1f5d922d99174975e3b84c84e0fc33e36c24f82",
@@ -87,6 +89,7 @@ def released(directory, verbose):
     data = {k: proposal(k) for k in PROPOSALS if k != "rounded"}
     masks = set()
     result = replay(z, C, data, verbose, masks)
+    result["alternates"] = additional(z, C, data["alternate-laws"], verbose)
     tab = proposal("rounded")
     require(
         digest(masks) == tab["excluded_hash"]

@@ -26,6 +26,8 @@ We re-evaluated the released matrices in both orders and profiled the offset in 
 
 The full rule was checked numerically on 3,516 pairs of boundaries, 3,456 combinations of test and adverse profile and 262,144 synthetic observations per selected noise design. Several profiles recur under different designs. The simulations are checks on implementation, without any claim of proof by counting. The [public reader](checks/README.md#the-candle-forecast) rechecks the mathematical bounds from the actual histories and inequalities. It omits the original numerical optimizer and simulation runs.
 
+The later [correlation comparison](CORRELATION.md) extends those checks by 2,489 boundary pairs, 2,496 profile comparisons and six more independent likelihood integrations. We added the smaller ±.20 stress after seeing the coupled-ruler result near the 80% goal. We used the same synthetic target, covariance direction and noise assumptions as in the larger ±.80 stress. Neither value came from a measured correlation.
+
 ## Contributions
 
 Chris Hadad commissioned this research, requested independent checks and a reproducible public record, and controls publication decisions. OpenAI Codex developed the analysis, wrote and ran the software, and prepared the text and illustrations. These are AI-assisted research products.

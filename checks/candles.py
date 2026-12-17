@@ -115,6 +115,22 @@ def trend(z):
     return [ln(ONE + t) / ln("3.4") for t in z]
 
 
+def cross(law, acoustic, candle):
+    """Covariance of two raw scores under the specified rank-one stress."""
+    if not law.rho:
+        return E(0)
+    j = law.j
+    b = [E(r[0]) for r in law.B]
+    s = [E(r[0]) - r[j] for r in law.C]
+    return (
+        law.rho
+        * ip(b, acoustic)
+        * ip(s, candle)
+        / (b[0] * (s[0] - s[j])).sqrt()
+        / law.f**2
+    )
+
+
 @lru_cache(maxsize=64)
 def precision(C):
     """Exact rational elimination, positive leading minors, then outward conversion."""

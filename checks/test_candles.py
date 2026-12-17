@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from candle_forecast import proposal, read
 from candles import E, Law, precision, trend
-from falling import read_weights
+from falling import read_weights, volume_payment
 from joint_normal import rectangle, support
 from mixture import cdf_at, dual
 from release_knots import COLUMNS, TYPES, parse_table, fits
@@ -30,6 +30,29 @@ def noisy(case, **extra):
 
 
 class Reader(unittest.TestCase):
+    def test_signed_volume(self):
+        row = proposal("alternate-laws")["scores"]["matter-rho--0.8"]["plan"]["down"]
+        w = list(map(D, row["wB"]))
+        volume_payment(w)
+        with self.assertRaises(ValueError):
+            volume_payment([w[0] * 2, *w[1:]])
+        with self.assertRaises(ValueError):
+            volume_payment(list(map(D, [3, -2.01, 0, 0, 0, 0])))
+
+    def test_coupling(self):
+        from candles import cross
+
+        case = proposal("alternate-laws")["scores"]["shared-rho-0.2"]["case"]
+        law = noisy(case)
+        a = [1] + [0] * 12
+        v = [D(0)] * 22
+        v[0], v[9] = D(1), D(-1)
+        gain = cross(law, a, v)
+        expected = D(".2") * D(".075") * D(".0018").sqrt()
+        self.assertTrue(gain.lo <= expected <= gain.hi)
+        law.rho = -law.rho
+        self.assertEqual(-cross(law, a, v), gain)
+
     def test_small_signs(self):
         z, _ = data()
         two = simple(z)

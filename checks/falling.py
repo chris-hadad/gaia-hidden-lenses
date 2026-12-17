@@ -88,10 +88,24 @@ def lower_at(L, cal, wm, wb):
     return min(map(for_b, bset))
 
 
+def volume_payment(w):
+    """For positive volume weight, later negative terms absorb both early excesses."""
+    require(len(w) == 6 and w[0] > 0 and max(w[1:]) <= 0, "volume signs")
+    require(2 * w[0] / 3 < -sum(w[1::2]), "volume area")
+    total = E(0)
+    for i, x in enumerate(X[:3]):
+        ratio = E(BGS) / x
+        # Lower bounds for the cubic height ratio and its integral, from the volume point.
+        kernel = ratio * ratio * ratio * ratio.sqrt()
+        total -= w[2 * i + 1] * D(".99") * BGS * (1 - kernel) / D("3.5")
+        if i < 2:
+            total -= w[2 * i + 2] * D(".99") * kernel * ratio
+    require(total.lo > w[0] * D(".295") * D("1.35") / 3, "volume height")
+
+
 def certificate(law, trial):
     require(
         law.h == 13
-        and law.rho == 0
         and law.bias in ("none", "step")
         and law.case["response"] == "knot"
         and law.offset
@@ -113,13 +127,16 @@ def certificate(law, trial):
     )
     require(
         len(w) == 6
-        and max(w) <= 0
+        and max(w[1:]) <= 0
         and min(w) < 0
         and all(v[i] >= 0 if t <= D(".2") else v[i] <= 0 for i, t in enumerate(law.z))
         and any(v)
         and D(".2") in law.z,
         "pivot signs",
     )
+    if w[0] > 0:
+        require(not alpha and law.rho < 0, "signed volume scope")
+        volume_payment(w)
     require(
         wm <= 0
         and (wm == 0 or law.cal in ("matter", "pair", "shared"))
@@ -146,7 +163,7 @@ def certificate(law, trial):
         return (
             (E(lower_at(L - alpha * T, law.cal, wm, wb)) + center).lo,
             (ip(selected, S) + stress).hi,
-            L.hi,
+            (L + max(ZERO, w[0]) * G[0]).hi,
         )
 
     start, end, step = map(D, trial["grid"])

@@ -196,7 +196,11 @@ supply this independent channel.
   correlation between the chosen candle contrast and
   volume to +.8 or −.8 moves the .00225 decreasing
   example's refitted distance from 2.588 to 3.141 or
-  2.822. An increased ceiling is not a guarantee.
+  2.822. [Separate tests with these known correlations](CORRELATION.md)
+  attain over 80% in both cases. With the varying
+  ruler even +.20 suffices, while −.20 still fails.
+  These are assumed couplings. A larger ceiling by
+  itself cannot establish a guarantee.
 * **Response.** Under the stated positive midpoint
   average and the same covariance, the coupled pair
   still bounds power by 79.92%. This tests one
@@ -210,7 +214,10 @@ supply this independent channel.
 The published comparison includes 94 single-rival comparisons
 with both signs, 16 two-rival ceilings, 18 whole-family
 tests, 11 further comparisons changing a single distance
-block and the full subset census. The trials reuse the
+block and the full subset census. The [additional
+analysis](CORRELATION.md) checks 13 more tests and six paired
+ceilings for calibration steps and known correlations.
+The trials reuse the
 same design. They are neither independent datasets
 nor p-values. [Numerical verification](checks/README.md#the-candle-forecast)
 · [Research history](PROVENANCE.md).

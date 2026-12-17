@@ -17,7 +17,7 @@ from analytic import (
     target_integral,
 )
 from bounds import Box, ip, quad, power
-from candles import E, KK, MAG, integrated, ln, observed, target_bao
+from candles import E, KK, MAG, integrated, ln, observed, target_bao, cross
 from falling import LOW, TOP, read_weights
 from candles import multiplier
 
@@ -31,7 +31,6 @@ def scale(cal, m, b):
 def basis(law, trial):
     require(
         law.h == 13
-        and law.rho == 0
         and law.bias in ("none", "step")
         and law.case["response"] == "knot"
         and law.offset
@@ -191,7 +190,8 @@ def certificate(law, trial, tol=D(".000001"), budget=400):
     s = start + charge
     require(s.lo > 0, "support")
     center = ip(w, target_bao())
-    sd = (quad(law.B, w) + quad(law.C, sn)).sqrt() / law.f
+    sampling = (quad(law.B, w) + quad(law.C, sn)) / law.f**2
+    sd = (sampling + 2 * cross(law, w, sn)).sqrt()
     cost = 1 - power(E(radius))
     return dict(
         start=start.show(10),

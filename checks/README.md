@@ -100,6 +100,7 @@ The [inputs to the verifier](../proposals/candles) are synthetic histories and c
 * [Two-rival ceilings](mixture.py) use a common target and any two admissible means. The upper endpoint of `dual` bounds power. Its lower endpoint is a bound on the numerical expression only.
 * [Rising](layers.py) and [falling](falling.py) scores produce upper bounds over entire portions of the two nulls. [The joint check](wedge.py) certifies their application in a single rule, including tails, calibration and step changes. The reported `lower` value is the power guarantee. [Proof](../JOINT-TEST.md).
 * [Changing one block](one_block.py) multiplies one set of standard deviations by the indicated retained fraction. In the main price calculations `f` instead divides the standard deviations. [The systematic limit](bias_limit.py) concerns errors that can change separately at every knot. It differs from a common offset, a free drift or a step.
+* [Alternative error laws](additional.py) are checked separately. A name like `shared-rho--0.2` denotes a correlation of minus 0.2 in the coupled ruler model. Compare the [known correlations and unknown steps](../CORRELATION.md). Each test uses its own design assumptions.
 
 ### Explorer and power figure
 

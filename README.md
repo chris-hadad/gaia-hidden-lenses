@@ -35,7 +35,9 @@ We limited false alarms to 5% against **both** directions and asked for an 80% c
 
 In that fixed-ruler example a further independent absolute distance at redshift 0.05 with 2.7% uncertainty would suffice. Allow just 0.004 magnitude of calibration error between nearby and more distant supernovae, and the same 2.7% measurement is too noisy. [What accuracy would be enough?](FORECAST.md#what-a-low-redshift-anchor-must-do)
 
-These are synthetic predictions at published redshifts, with reported errors used as a hypothetical noise model. **We did not fit the measured distances.** This example cannot say whether dark energy has actually crossed the boundary. [How the brightness offset works](CANDLES.md) · [What can hide between the measurements](SYSTEMATICS.md) · [Test against all histories](SHAPE-TESTS.md) · [Joint power proof](JOINT-TEST.md)
+These are synthetic predictions at published redshifts, with reported errors used as a hypothetical noise model. **We did not fit the measured distances.** This example cannot say whether dark energy has actually crossed the boundary.
+
+[How the brightness offset works](CANDLES.md) · [What can hide between the measurements](SYSTEMATICS.md) · [When shared noise changes the answer](CORRELATION.md) · [Test against all histories](SHAPE-TESTS.md) · [Joint power proof](JOINT-TEST.md)
 
 ## Can thirteen distances hide a turn in dark energy?
 

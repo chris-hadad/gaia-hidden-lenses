@@ -5,7 +5,7 @@ from functools import lru_cache
 
 from analytic import D, ONE, ZERO, require
 from bounds import ip, mv
-from candles import E, M0, B0, exp, ln, target_bao
+from candles import E, M0, B0, exp, ln, target_bao, cross
 from falling import certificate as falling, LOW, TOP
 from layers import certificate as rising, scale
 from mixture import cdf_at, phi
@@ -127,6 +127,12 @@ def covariance(law, w, v):
             for j, g in zip(idx, vec):
                 C[i][j] += ip(g[: len(matrix)], z) / scale_factor**2
     C[nuisance][nuisance] += (E(v["anchor"]) * law.anchor).square()
+    if law.rho:
+        for i, vector in [(0, wB), (4, vB)]:
+            for j, direction in [(1, wS), (5, vC)]:
+                cov = cross(law, vector, direction)
+                C[i][j] += cov
+                C[j][i] += cov
     return C
 
 
