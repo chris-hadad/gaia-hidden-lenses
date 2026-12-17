@@ -27,12 +27,14 @@ const env={document:{getElementById:k=>els[k],createElement:makeElement},
   ResizeObserver:class{observe(){}}};
 vm.runInNewContext(code.replace("const percent=x=>", "globalThis.read=measure; const percent=x=>"),env,{timeout:10000});
 const refs=JSON.parse(execFileSync(process.env.PYTHON || "python3",["-BS",file("checks/independent.py")]));
+assert.equal(els.redshift.attrs["aria-valuetext"],"0.295");
 assert.equal(refs.pairs.length,7);
 assert.equal(els.jump.children.length,7);
 let largest=0;
 for (const [i,r] of refs.pairs.entries()) {
   els.jump.children[i].click();
   assert.equal(els.selected.textContent,r.z.toFixed(3));
+  assert.equal(els.redshift.attrs["aria-valuetext"],r.z.toFixed(3));
   const values=env.read(r.z,"exact");
   for (const [j,coord] of ["radial","transverse","volume"].entries()) {
     for(let k=0;k<2;k++){
@@ -62,6 +64,7 @@ for(const w of [240,276,300,375,414,480,570,700,830,960]){
       for(const z of [0,50,295,333,510,Number(span)]){
         els.redshift.value=String(z);els.redshift.input();
         assert.equal(els.selected.textContent,(z/1000).toFixed(3));
+        assert.equal(els.redshift.attrs["aria-valuetext"],els.selected.textContent);
         for(const p of ["density","residual"]){
           const svg=els[p].innerHTML;
           assert(!/NaN|undefined|Infinity/.test(svg));

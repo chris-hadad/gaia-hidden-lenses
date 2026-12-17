@@ -54,10 +54,38 @@ roundoff in the squared expansion rate, the derivative of
 $`u^{-3/2}`$ on $`u\ge.000089`$ is smaller than $`3\cdot10^{10}`$.
 Positive weighted summation, elementary powers at most four,
 and division thus leave ample room inside $`10^{-35}`$ for
-roundoff. $`10^{-23}`$ absolute padding is used per integral
-or point, including first-test sign checks. $`K`$ has its own
-$`10^{-55}`$ allowance. The power-of-ten input conversions in
-diagnostics are evaluated at much coarser tolerances.
+roundoff.
+
+## Which error allowance applies?
+
+* The ordinary integrals are enclosed with $`10^{-23}`$
+  absolute padding. [The chain calculation](checks/geometry.py)
+  uses this also for point values and $`10^{-55}`$ for $`K`$.
+  The steeper [power ramps](SLOPE.md) have a separate disk
+  estimate and $`10^{-22}`$ padding.
+* [The scalar endpoint calculation](checks/edges.py)
+  uses $`10^{-50}`$ for the target density, direct point
+  heights and $`K`$. For these heights the squared rate
+  exceeds .25 throughout the actual evaluations, including
+  the low-redshift and window checks. The derivative of
+  $`u^{-1/2}`$ there has magnitude at most 4. The
+  $`10^{-55}`$ roundoff budget on the squared rate thus
+  contributes less than $`4\cdot10^{-55}`$ to the height.
+  Taking its square root and reciprocal adds less than
+  $`10^{-60}`$. The target log and exponential use bounded
+  arguments as above. The only rounding in $`K`$ is the
+  division of 299792.458 by 10290, with error below
+  $`10^{-62}`$. The tighter point calculation is never
+  used in place of an integral enclosure.
+* [The first matching check](checks/linear.py) pads each
+  difference by $`3\cdot10^{-23}`$. Two terms cover the
+  two integrals and one covers the join value and subtraction.
+  Both endpoints of the slope bracket still have sign
+  margins above $`4.5\cdot10^{-14}`$. For the window
+  comparison the corresponding differences carry
+  $`10^{-21}`$ padding. In the external-calibration
+  calculations a preassembled target BAO coordinate
+  is padded by $`10^{-18}`$ after scaling and transformation.
 
 The [geometry check](checks/geometry.py) uses these padded quantities
 and outward rounding at every subsequent interval operation.

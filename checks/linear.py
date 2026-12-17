@@ -15,7 +15,7 @@ from analytic import (
     target_integral,
     target_h,
 )
-from bounds import Box, ip, mv, norm, power, price, ZPAD
+from bounds import Box, ip, mv, norm, power, price, ZPAD, INTEGRAL_PAD
 from geometry import chain, ideal, matrix_at, certificate
 from measure import covariance
 
@@ -37,9 +37,19 @@ def mismatch(a):
 def first_match():
     a = D("0.0016193462262731244")
     margin = D("1e-12")
+
+    # Two quadrature errors and room for the subtraction and join constant.
+    def difference(x):
+        return Box.around(mismatch(x), 3 * INTEGRAL_PAD)
+
     require(
-        mismatch(a - margin) > D("1e-15") and mismatch(a + margin) < -D("1e-15"),
+        difference(a - margin).lo > D("4.5e-14")
+        and difference(a + margin).hi < -D("4.5e-14"),
         "prefix root",
+    )
+    require(
+        difference(D(0)).lo > D(".00007393") and difference(HI).hi < -D(".00015417"),
+        "smoothing bracket",
     )
     require(qt(D("3.4")) - SHIFT * D("3.4") ** 3 > D(".01190"), "decreasing tail")
     return {

@@ -96,7 +96,7 @@ a{color:var(--radial)}
 </section>
 <section aria-label="Redshift selection">
 <div class="control-line"><label for="redshift">Inspect redshift <output id="selected" for="redshift">0.295</output></label><span class="detail" id="place"></span></div>
-<input type="range" min="0" max="600" value="295" step="1" id="redshift">
+<input type="range" min="0" max="600" value="295" step="1" aria-valuetext="0.295" id="redshift">
 <div class="jump" aria-label="Jump to a measurement" id="jump"></div>
 <div role="status" class="summary" id="summary"></div>
 <table>
@@ -215,6 +215,7 @@ function render(){
   plot(true,z,chosen);plot(false,z,chosen);
   buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===at)));
   id("selected").textContent=z.toFixed(3);
+  control.setAttribute("aria-valuetext",z.toFixed(3));
   id("place").textContent=at===0?"Volume only":at>0?"Radial and transverse pair":k===0?"Present epoch":"Between measurements";
   const note=chosen==="gentle"?
     "The gentler rival gives up exact agreement. Its residual density stays flat through z ≈ 0.559 and then follows the turning model.":
