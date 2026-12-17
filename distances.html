@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can thirteen distances hide a turn in dark energy?</title>
+<style>
+:root { color-scheme:light dark; --ink:#143444; --mute:#476270; --bg:#fbfbf9; --card:#fff;
+ --line:#d5dfdf; --shade:#eaf4f2; --target:#006e67; --rival:#b54821; --radial:#175c9b; --cross:#874598 }
+@media(prefers-color-scheme:dark) {
+ :root {--ink:#e1ebef;--mute:#b2c9d4;--bg:#10222a;--card:#142c36;--line:#37535e;--shade:#1b4043;
+ --target:#6ed5c6;--rival:#ffab79;--radial:#80bcfb;--cross:#e5a6f3}
+}
+*{box-sizing:border-box}
+body {margin:0;color:var(--ink);background:var(--bg);font:16px/1.46 system-ui,-apple-system,sans-serif}
+main {max-width:960px;padding:26px clamp(12px,4vw,38px);margin:auto}
+h1,h2,p{margin:0}
+h1 {font:600 clamp(29px,4.8vw,46px)/1.11 Georgia,serif;letter-spacing:-.022em;margin:.42em 0}
+h2 {font-size:1rem;line-height:1.3}
+p {max-width:78ch}
+.kicker {font-size:12px;font-weight:680;text-transform:uppercase;color:var(--target);letter-spacing:.12em}
+header>p,footer,.detail,small{color:var(--mute)}
+main>section{margin:24px 0 0}
+.controls{display:flex;flex-wrap:wrap;gap:12px 24px}
+.controls label {display:grid;gap:6px;flex:1 1 220px;font-size:.9rem;font-weight:600}
+select,button {font:inherit;min-height:44px;cursor:pointer;color:var(--ink);border:1px solid var(--line);
+ background:var(--card);border-radius:8px;padding:7px 10px;min-width:0;max-width:100%}
+select{width:100%;font-size:1rem;font-weight:450}
+button{font-variant-numeric:tabular-nums;padding:5px 10px;font-size:.875rem}
+button[aria-pressed="true"] {background:var(--shade);border-color:var(--target);color:var(--target);font-weight:650}
+button:hover {border-color:var(--target)}
+.plots{padding:18px 16px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.panel-head,.key,.jump {display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.panel-head {justify-content:space-between}
+.key {font-size:14px}
+.key span:before {content:"";display:inline-block;margin-right:6px;width:24px;vertical-align:middle;border-top:3px solid var(--series)}
+.key span:last-child:before{border-top-style:dashed}
+.key span{white-space:nowrap}
+.plot{width:100%;min-width:0}
+svg{display:block;max-width:100%;font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-variant-numeric:tabular-nums}
+hr{border:none;border-top:1px solid var(--line);margin:6px 0 16px}
+.control-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px}
+output {font-weight:650;font-variant-numeric:tabular-nums}
+input{cursor:pointer;display:block;width:100%;margin:2px 0 10px;accent-color:var(--target);min-height:30px}
+.jump {gap:6px}
+.detail{font-size:.87rem}
+.summary{background:var(--shade);border-inline-start:4px solid var(--target);padding:13px 16px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}
+th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line)}
+th{font-size:.85rem;font-weight:620}
+th:first-child,td:first-child{text-align:left;padding-left:1px}
+td:last-child,th:last-child{padding-right:1px}
+tbody tr.selected{background:var(--shade)}
+tfoot td,footer {font-size:.85rem}
+footer{padding-top:25px;display:grid;gap:9px}
+a{color:var(--radial)}
+@media(max-width:540px) {
+ .plots {padding:14px 9px 8px}
+ table {font-size:13px} th,td{padding:9px 3px}th {font-size:12px}
+ .key {font-size:12px;gap:5px 12px}.key span:before {width:17px}
+ .detail {font-size:13px}
+ .controls {gap:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Cosmic distances &nbsp; / &nbsp; model comparison</div>
+<h1>Can thirteen distances hide a turn in dark energy?</h1>
+<p>One density peaks at redshift ⅓. The other never rises. Compare the distances they predict at any redshift, then check which combinations the experiment measures.</p>
+</header>
+<noscript>This offline calculator requires JavaScript. The accompanying note contains the proof and a static diagram.</noscript>
+<section class="controls" aria-label="Comparison">
+<label>Rival history
+<select id="mode">
+<option value="exact">Exact match · m = 0.309</option>
+<option value="gentle">Gentler rival · m = 0.300</option>
+</select></label>
+<label>Redshift range
+<select id="extent">
+<option value="600">Low redshift · 0 to 0.60</option>
+<option value="2330">All pairs · 0 to 2.33</option>
+</select></label>
+</section>
+<section class="plots">
+<div class="panel-head"><h2>Dark-energy density</h2><div class="key"><span style="--series:var(--target)">Turning</span><span style="--series:var(--rival)">Rival</span></div></div>
+<div class="detail">In units of the reference critical density</div>
+<div id="density" class="plot"></div>
+<hr>
+<div class="panel-head"><h2>Distance difference</h2><div class="key"><span style="--series:var(--radial)">Radial</span><span style="--series:var(--cross)">Transverse</span></div></div>
+<div class="detail">Rival relative to the turning model, in percent</div>
+<div id="residual" class="plot"></div>
+<p class="detail">◇ Volume measurement &nbsp; ● Radial and transverse measurements</p>
+</section>
+<section aria-label="Redshift selection">
+<div class="control-line"><label for="redshift">Inspect redshift <output id="selected" for="redshift">0.295</output></label><span class="detail" id="place"></span></div>
+<input type="range" min="0" max="600" value="295" step="1" id="redshift">
+<div class="jump" aria-label="Jump to a measurement" id="jump"></div>
+<div role="status" class="summary" id="summary"></div>
+<table>
+<thead><tr><th scope="col">Quantity</th><th scope="col">Turning</th><th scope="col">Rival</th><th scope="col">Change</th></tr></thead>
+<tbody id="values"></tbody>
+</table>
+<p class="detail">Highlighted quantities enter the forecast. All distances are divided by the same drag radius. Percentages use unrounded predictions.</p>
+</section>
+<footer>
+<p id="physics"></p>
+<p>The matter coefficient m uses a fixed reference expansion of 70 km/s/Mpc. A radial ratio measures inverse expansion at a point. A transverse ratio accumulates it along the path. The cube of the volume ratio is redshift times the radial ratio times the squared transverse ratio.</p>
+<p>These are calculated examples using the redshift choices of <a href="https://arxiv.org/html/2503.14738v3">DESI DR2 results II</a>. No observed distance entered the calculation. See <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/MATCH.md">the construction</a> and <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/REFERENCES.md">credits and acknowledgments</a>.</p>
+</footer>
+</main>
+<script>
+(() => {
+"use strict";
+const id=name=>document.getElementById(name);
+const control=id("redshift"), extent=id("extent"), mode=id("mode");
+const shots=[295,510,706,934,1321,1484,2330];
+const K=299792.458/70/147, t=.295, start=.510, width=1e-7;
+const peak=1/3, cap=.7672, join=.5594436313305;
+const u=.7510479990052081, v=.7451588203603455;
+const target=z=>.69991*(1+z)**(-2.7)*Math.exp(3.6*z/(1+z));
+const tail=z=>target(z)-.009*(1+z)**3;
+const step=x=>x<=0?0:x>=1?1:1/(1+Math.exp(1/x-1/(1-x)));
+const exact=z=>z<=t?u:z<t+width?u+(v-u)*step((z-t)/width):
+ z<start-width?v:z<start?v+(tail(z)-v)*step((z-start+width)/width):tail(z);
+const gradual=z=>z<join?cap:target(z);
+const height=(z,m,q)=>1/Math.sqrt((m+.00009*(1+z))*(1+z)**3+q(z));
+const h0=z=>height(z,.30,target);
+function area(f,a,b) {
+  const n=160, step=(b-a)/n;
+  let sum=f(a)+f(b);
+  for(let k=1;k<n;k++) sum+=f(a+k*step)*(k%2?4:2);
+  return sum*step/3;
+}
+const cut=[t,t+width,start-width,start,join];
+function transverse(f,z) {
+  let prev=0, result=0;
+  for(const p of cut){
+    if(p>=z)break;
+    result+=area(f,prev,p);prev=p;
+  }
+  return result+area(f,prev,z);
+}
+const cache=new Map();
+function measure(z,which) {
+  const key=which+"-"+z;
+  if(cache.has(key))return cache.get(key);
+  const q=which==="exact"?exact:gradual;
+  const h1=x=>height(x,which==="exact" ? .309 : .3,q);
+  const H=[K*h0(z),K*h1(z)],M=[K*transverse(h0,z),K*transverse(h1,z)];
+  const V=H.map((x,i)=>Math.cbrt(z*x*M[i]*M[i]));
+  const row=[[target(z),q(z)],H,M,V].map(([a,b])=>[a,b,a>0?100*(b/a-1):null]);
+  cache.set(key,row);
+  return row;
+}
+const percent=x=>x===null?"—":Math.abs(x)<.0005?"0.000%":(x>0?"+":"−")+Math.abs(x).toFixed(3)+"%";
+const label=["Density","Radial","Transverse","Volume"];
+const buttons=shots.map(k=>{
+  const b=document.createElement("button");
+  b.type="button";b.textContent=(k/1000).toFixed(3);
+  b.setAttribute("aria-label","Redshift "+b.textContent+(k===295?", volume only":", radial and transverse"));
+  b.addEventListener("click",()=>{
+    if(k>Number(extent.value))extent.value="2330";
+    control.max=extent.value;control.value=String(k);
+    render();
+  });
+  id("jump").append(b);return b;
+});
+let lastWidth=0;
+function plot(density,z,which) {
+  const root=id(density?"density":"residual");
+  const w=Math.max(230,Math.floor(root.clientWidth)),small=w<480,l=46,r=w-16;
+  const bottom=density?164:151, top=22, end=Number(extent.value)/1000, low=end<1;
+  const lo=density?(low ? .68 : 0):-3.45, hi=density?(low ? .82 : .89):1.42;
+  const X=a=>l+(r-l)*a/end, Y=b=>top+(bottom-top)*(hi-b)/(hi-lo);
+  const line=(x1,y1,x2,y2,c,d="none")=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="var(--'+c+')" stroke-dasharray="'+d+'"/>';
+  const text=(x,y,s,k="middle",c="mute")=>'<text x="'+x+'" y="'+y+'" fill="var(--'+c+')" text-anchor="'+k+'">'+s+'</text>';
+  const dot=(x,y,c,a)=>'<circle cx="'+x+'" cy="'+y+'" r="'+a+'" fill="var(--'+c+')"/>';
+  const desc=density?"The turning density peaks near redshift one third. The rival density never rises.":"Model distance differences as percentages. The table reports values for the selected redshift.";
+  let s='<svg role="img" aria-label="'+desc+'" xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+(bottom+(density?29:49))+'">';
+  const ys=density?(low?[.70,.74,.78,.82]:[0,.2,.4,.6,.8]):[-3,-2,-1,0,1];
+  for(const value of ys)s+=line(l,Y(value),r,Y(value),value===0?"mute":"line")+text(l-7,Y(value)+4,density?value.toFixed(2):value+"%","end");
+  for(const k of (low?(small?[0,.2,.4,.6]:[0,.1,.2,.3,.4,.5,.6]):(small?[0,1,2]:[0,.5,1,1.5,2])))
+    s+=text(X(k),bottom+20,k.toFixed(1));
+  if(!density)s+=text((l+r)/2,bottom+41,"Redshift z","middle","ink");
+  const nodes=[...new Set([0,...cut,peak,...shots.filter(k=>k<=Number(extent.value)).map(k=>k/1000),
+                  ...Array.from({length:401},(_,k)=>end*k/400)])].sort((a,b)=>a-b);
+  const colors=density?["target","rival"]:["radial","cross"];
+  const read=(x,j)=>density?measure(x,which)[0][j]:measure(x,which)[1+j][2];
+  for(const j of [0,1]){
+    const points=nodes.map(x=>[x,read(x,j)]).filter(a=>a[1]!==null)
+      .map(([x,y])=>X(x).toFixed(3)+","+Y(y).toFixed(3)).join(" ");
+    s+='<polyline points="'+points+'" stroke="var(--'+colors[j]+')" fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="'+(j===0?"none":"7 4")+'"/>';
+  }
+  if(density){
+    s+=dot(X(peak),Y(target(peak)),"target",3.5);
+    s+=text(X(peak)+7,Y(target(peak))-7,"Peak","start","target");
+  } else {
+    const px=X(t),py=Y(measure(t,which)[3][2]);
+    s+='<path d="M'+px+' '+(py-5)+'l5 5 -5 5 -5 -5Z" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/>';
+    for(const k of shots.slice(1))if(k<=Number(extent.value)){
+      for(const j of [0,1])s+=dot(X(k/1000),Y(read(k/1000,j)),"ink",3.3);
+    }
+  }
+  s+=line(X(z),top,X(z),bottom,"mute","3 3");
+  for(const j of [1,0])if(read(z,j)!==null)s+=dot(X(z),Y(read(z,j)),colors[j],j?4.5:3);
+  root.innerHTML=s+"</svg>";
+}
+function render(){
+  const k=Math.min(control.valueAsNumber,Number(extent.value)), z=k/1000;
+  const chosen=mode.value, row=measure(z,chosen), at=shots.indexOf(k);
+  lastWidth=id("density").clientWidth;
+  plot(true,z,chosen);plot(false,z,chosen);
+  buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===at)));
+  id("selected").textContent=z.toFixed(3);
+  id("place").textContent=at===0?"Volume only":at>0?"Radial and transverse pair":k===0?"Present epoch":"Between measurements";
+  const note=chosen==="gentle"?
+    "The gentler rival gives up exact agreement. Its residual density stays flat through z ≈ 0.559 and then follows the turning model.":
+    at===0?"At 0.295 the radial ratio rises and the transverse ratio falls. The experiment measures only the volume combination here. It agrees exactly.":
+    k>=510?"From 0.510 on, both distance ratios agree even though the two densities differ.":
+    "Below 0.510 the two histories can give different distances. The first measurement combines them at redshift 0.295.";
+  id("summary").textContent=note;
+  id("values").innerHTML=row.map(([a,b,p],i)=>{
+    const mark=at===0?i===3:at>0&&(i===1||i===2);
+    return '<tr'+(mark?' class="selected"':'')+'><th scope="row">'+label[i]+'</th><td>'+a.toFixed(5)+'</td><td>'+b.toFixed(5)+'</td><td>'+percent(p)+'</td></tr>';
+  }).join("");
+  id("physics").textContent=chosen==="exact"?
+    "The two models predict identical values at all 13 measurement coordinates. The 0.0000001-wide transitions in redshift look vertical on this scale. The exact construction requires extreme behavior in the equation of state.":
+    "This plot shows the limiting curve with a corner at the join. Its smooth approximations keep the equation of state between −1.55 and −1. The distance differences remain small at the assumed errors.";
+}
+extent.addEventListener("change",()=>{
+  control.max=extent.value;
+  control.value=String(Math.min(control.valueAsNumber,Number(extent.value)));
+  render();
+});
+mode.addEventListener("change",render);
+control.addEventListener("input",render);
+new ResizeObserver(()=>{if(lastWidth!==id("density").clientWidth)render()}).observe(id("density"));
+render();
+})();
+</script>
+</body>
+</html>
