@@ -28,6 +28,14 @@ The full rule was checked numerically on 3,516 pairs of boundaries, 3,456 combin
 
 The later [correlation comparison](CORRELATION.md) extends those checks by 2,489 boundary pairs, 2,496 profile comparisons and six more independent likelihood integrations. We added the smaller ±.20 stress after seeing the coupled-ruler result near the 80% goal. We used the same synthetic target, covariance direction and noise assumptions as in the larger ±.80 stress. Neither value came from a measured correlation.
 
+## Third cosmology edition, 17 December 2026
+
+The previous calculation suggested a disproportionate role for nearby distances. To isolate compression, we chose one unanchored product, the same population of rows on both sides, a quadratic spline, one fixed turn, both monotonicities, the redshift cuts and the calibration stresses before reading the numerical files. The comparison uses model predictions. The published analyses and release descriptions were known. We did not fit the recorded distances or treat a different survey as an independent confirmation.
+
+The distinction between unrestricted likelihood preservation and the power of one test developed during this comparison. We tested whether a brightness jump could remove the value of the nearest measurements entirely. After the first global score failed on extreme histories, we added guards, combined the two directions in one rule, refined their rivals together, and found three specific contrasts that suffice for the stated goal. The numerical partitions, score parameters, three-contrast construction and extra precision checks were developed on synthetic differences with the released covariance. We did not choose them on observed outcomes.
+
+The authors’ guide and the actual table differed. We used the exact field boundaries and tested false layouts before the calculation. The paper’s reported count matches the final row count. An intermediate subtraction, the distinction between keys and physical events, and the transfer of the noise model to arbitrary histories remain unresolved. The [numerical note](PRECISION.md) explains the checks and assumptions. The two searches at the main and .003 matter errors also encountered line-search warnings during late optimization. Their valid inequalities were checked independently without assuming convergence.
+
 ## Contributions
 
 Chris Hadad commissioned this research, requested independent checks and a reproducible public record, and controls publication decisions. OpenAI Codex developed the analysis, wrote and ran the software, and prepared the text and illustrations. These are AI-assisted research products.
@@ -40,4 +48,6 @@ For the second edition, an independent Codex analysis of the abstract ordered-in
 
 The results review clarified two probability statements. False alarms are bounded above for every allowed history. In a bias sensitivity the ceiling applies to the best worst-case power. The [calibration example](CORRELATION.md) now shows how power at a particular shift can exceed that ceiling.
 
-The survey analyses and measurements are the work of the [DESI Collaboration, Union3.1 team and contributing authors](REFERENCES.md). The illustrative target, rivals, noise comparisons and their interpretation here are our own responsibility.
+For the third edition, Codex designed and checked the experiment and wrote the proof, software and illustrations. A separate Codex analysis of the abstract problem suggested using cumulative signs for log scores. The main analysis developed the weighted suffix argument, the guarded three-contrast rule and the bounds on compression. Internal review led to stricter table validation, exact rank checks and attention to the rounding of cuts. This remains an AI-assisted analysis without independent human replication.
+
+The survey analyses and measurements are the work of the [DESI Collaboration, Union3.1 and Unite teams and contributing authors](REFERENCES.md). The illustrative target, rivals, noise comparisons and their interpretation here are our own responsibility.

@@ -2,14 +2,32 @@
 
 **Branch `cosmology`** · **[Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)**
 
-[Try the redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
+[Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Try the redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
 
 **When can different explanations fit the same measurements?**
 
-- **Cosmology forecast.** [Two histories of dark energy](MATCH.md) predict **exactly the same 13 acoustic distance ratios**. Adding relative supernova distances [breaks the exact match](SUBSETS.md). Can we still tell them apart at the reported noise levels?
+- **Cosmology forecast.** [Two histories of dark energy](MATCH.md) predict **exactly the same 13 acoustic distance ratios**. Adding relative supernova distances [breaks the exact match](SUBSETS.md). [What if the nearest supernovae have their own brightness adjustment?](UNBINNED.md)
 - **Gaia observations.** [Two models of one event](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/SENSITIVITY.md) fit closely with lenses weighing **5.23 and 8.00 times the Sun’s mass**. Both assume an unseen companion to the background star. Neither confirms one.
 
 On GitHub, open the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/cosmology). Choose `main` for Gaia or `cosmology` for distances.
+
+## Can a smooth summary hide the turn?
+
+**Third edition · 17 December 2026**
+
+Suppose all the nearby supernovae were systematically brighter or dimmer by an unknown amount. Can we still recognize a turn in dark energy density? Compare two ways of recording **the same 2,884 rows** from the [Unite supernova design](UNITE.md). Keep their redshifts and their correlated uncertainties. Predict the distances for an illustrative history, without fitting any measured brightness.
+
+Assume a separate, precise measurement of matter and a fixed acoustic ruler. Even with a completely unknown brightness jump through redshift 0.10, a test using the full measurements can succeed at least **81.1%** of the time. After we summarize those same rows with a smooth curve, even the best test can succeed at most **78.6%** of the time in the worst case. In each case the test has to limit false alarms to 5% for every rival whose density only rises or only falls, including constant density.
+
+![Power bounds with one assumed matter calibration. With an arbitrary step the full design gives 81.1 to 82.5 percent and the spline at most 78.6 percent. With no step, keeping redshifts above 0.0233 gives 88.3 to 93.1 percent and keeping only those above 0.10 gives 68.4 to 77.7 percent.](compression.png)
+
+The crucial choice is **which comparisons we save**. Even with an unknown jump, two nearby measurements can still be compared with each other. So can two more distant ones. We found [three weighted brightness comparisons](THREE.md) that together preserve enough information for this particular test. The smooth curve keeps 22 comparisons and can miss the goal.
+
+**Try one pair.** Save [the brightness calculator](compression.html) with **Download raw file**, or [download this branch](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/cosmology.zip) and open `compression.html`. Try the decreasing rival, first with no jump and then with a 0.025 magnitude allowance. See how much difference one extra comparison can recover. The [full power calculation](UNBINNED.md) has to cover every rival at once.
+
+This is a **forecast**. It assumes a known location for the jump, the [Unite measurement design](UNITE.md), the original 13 acoustic ratios, a fixed ruler and an independent matter reading. Without that last measurement, even the full design with no extra jump is capped at 12.3% in the wider matter range. We do not know that the required calibration or noise law holds in nature.
+
+[What a compression preserves](COMPRESSION.md) · [Limits on every test](LIMITS.md) · [Numerical checks](PRECISION.md) · [Reproduce the result](checks/README.md#checking-the-unbinned-forecast)
 
 ## Which three distances matter?
 
@@ -88,7 +106,7 @@ This is a **forecast of what a specified experiment can distinguish**. The targe
 
 ## Reproduce the forecast
 
-From the root of the `cosmology` branch, run the example offline with Python 3.10 or later.
+For the latest result see [checking the unbinned forecast](checks/README.md#checking-the-unbinned-forecast). From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
 
 ```sh
 python3 -BS checks/replay.py

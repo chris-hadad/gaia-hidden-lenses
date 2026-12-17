@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What can a brightness jump hide? · Cosmic distances</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf9f5;--card:#fff;--ink:#142c38;--gray:#455864;--line:#c6d1d0;--bar:#dce6e3;--green:#00665d;--orange:#993b24;--accent:#43407c;--focus:#955500}
+@media(prefers-color-scheme:dark){:root{--paper:#101e24;--card:#172d35;--ink:#f5f6f3;--gray:#c2d0d1;--line:#51696d;--bar:#304953;--green:#78dec2;--orange:#ffab89;--accent:#c1b9ff;--focus:#ffcf5f}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.53 system-ui,sans-serif}main{max-width:52rem;margin:auto;padding:1.4rem clamp(1rem,4vw,2rem) 3rem}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;font-size:.92rem}a{color:var(--green);text-underline-offset:.23em}a:hover{text-decoration-thickness:.15em}
+h1,h2,p{margin:0}h1{text-wrap:balance;font:700 clamp(2.2rem,6vw,3.5rem)/1.04 Georgia,serif;letter-spacing:-.038em;max-width:18em;margin:.5rem 0 1rem}h2{font-size:1.2rem;line-height:1.28;margin:.4rem 0}
+p{max-width:69ch}.muted,footer{color:var(--gray)}.kicker{color:var(--orange);font-weight:700;font-size:.8rem;letter-spacing:.11em;text-transform:uppercase;margin-top:2rem}
+section{margin:1.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3.5vw,1.65rem)}
+fieldset{margin:0 0 1.25rem;padding:0;border:0;min-width:0}legend,label{font-weight:650}legend{padding:0;margin-bottom:.45rem}
+.buttons{display:flex;gap:.5rem;flex-wrap:wrap}button{border-radius:.5rem;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:.6rem .9rem;min-height:2.8rem;cursor:pointer;font:inherit}button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--card);font-weight:650}
+:focus-visible{outline:.2rem solid var(--focus);outline-offset:.24rem}input{width:100%;margin:.3rem 0;min-height:2.5rem;accent-color:var(--green);cursor:pointer}
+output,strong,.value{font-variant-numeric:tabular-nums}.head,.row{display:flex;gap:.25rem .75rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+output{font-size:1.1rem;font-weight:700}.small{font-size:.91rem}.result{border-top:1px solid var(--line);padding-top:.85rem;margin-top:1.2rem}
+.row{margin-top:1.1rem}.value{font-weight:750}.track{background:var(--bar);height:.72rem;margin-top:.3rem;border-radius:.25rem}.fill{height:100%;border-radius:.25rem;background:var(--green)}#spline{background:var(--orange)}#plus{background:var(--accent)}
+.summary{padding-top:1.25rem;line-height:1.5}footer{margin-top:1.8rem;font-size:.92rem}
+details{margin-top:1.1rem}summary{cursor:pointer;color:var(--green);font-weight:650}details p{margin-top:.65rem}code{overflow-wrap:anywhere}button:hover{border-color:var(--green)}
+</style>
+<main>
+<nav><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmic distances</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Switch to Gaia</a></nav>
+<p class="kicker">One pair of histories · Forecast</p>
+<h1>What can a brightness jump hide?</h1>
+<p>Compare a turn in dark energy density with one fixed rival. Let the nearby supernovae have their own brightness adjustment. How much harder does the pair become to tell apart?</p>
+<section aria-label="Distance comparison">
+<fieldset><legend>Direction of the rival’s density with redshift</legend>
+<div class="buttons"><button type="button" id="down" aria-pressed="true">Decreasing</button><button type="button" id="up" aria-pressed="false">Increasing</button></div></fieldset>
+<div class="head"><label for="limit">Allowed shift per history</label><output id="amount" for="limit">0.025 mag</output></div>
+<input type="range" id="limit" min="0" max="30" step="1" value="25" aria-describedby="units">
+<p id="units" class="small muted">From zero to 0.030 magnitude, either sign, through redshift 0.10. Both histories can shift. The overall brightness scale stays free.</p>
+<div class="result">
+<h2>Separation in noise units</h2>
+<p class="muted small">Larger means easier to distinguish. Each bar runs from 0 to 6.</p>
+<div class="row"><span>All 2,884 rows</span><span class="value" id="fullNumber"></span></div>
+<div class="track" aria-hidden="true"><div class="fill" id="full"></div></div>
+<div class="row"><span>Smooth summary</span><span class="value" id="splineNumber"></span></div>
+<div class="track" aria-hidden="true"><div class="fill" id="spline"></div></div>
+<div class="row"><span>Summary + one step comparison</span><span class="value" id="plusNumber"></span></div>
+<div class="track" aria-hidden="true"><div class="fill" id="plus"></div></div>
+<p id="summary" role="status" aria-live="polite" aria-atomic="true" class="summary"></p>
+</div>
+<noscript>Enable JavaScript to adjust the step. At 0.025 magnitude, the decreasing example gives separations of 2.76935, 2.54519 and 2.76934, respectively.</noscript>
+</section>
+<h2>Try sliding all the way left</h2>
+<p>For the decreasing rival the bars almost agree at zero. Move back to 0.025. The smooth summary loses some of the difference between the histories. Keeping a comparison across the brightness step brings most of it back. Now switch to the increasing rival.</p>
+<details><summary>Where do the numbers come from?</summary>
+<p>We hold the rival fixed and choose the permitted shift that brings its prediction closest to the turn. If the permitted size is <em>e</em>, their difference can move between −2<em>e</em> and +2<em>e</em>. Each view uses the same rows and errors. We minimize a quadratic after fitting a common offset.</p>
+<p>The smooth view keeps a covariance-weighted quadratic spline. The extra comparison measures the part of a step outside that space. The acoustic ratios and the separate matter reading stay in every view. This calculation uses three aggregate constants per view, with no measured brightness values.</p></details>
+<footer><strong>This example does not calculate power against every history.</strong> A single test has to handle all the alternatives at once. Read <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/UNBINNED.md">the full forecast</a> and <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/REFERENCES.md">sources and assumptions</a>. The controls work offline.</footer>
+</main>
+<script>
+"use strict";
+const terms={"down":{"full":{"base2":33.98410149309362,"information":14426.625288330119,"shift":0.04270882564654391},"plus":{"base2":33.98401641900299,"information":14426.625288330111,"shift":0.04270882564654392},"spline":{"base2":33.9840163485373,"information":13801.545197629548,"shift":0.044642652580989046}},"up":{"full":{"base2":9.777376882316993,"information":14426.625288330119,"shift":-0.0008716008894279912},"plus":{"base2":9.775882758079916,"information":14426.625288330111,"shift":-0.0008716008894279865},"spline":{"base2":9.775868247633044,"information":13801.545197629548,"shift":-0.000904175706512912}}};
+const get=id=>document.getElementById(id);
+function separation(row,limit){
+ const change=Math.min(2*limit,Math.max(-2*limit,row.shift));
+ return Math.sqrt(row.base2+row.information*change*(change-2*row.shift));
+}
+function display(side){
+ const cap=Number(get("limit").value)/1000;
+ const label=cap.toFixed(3)+" mag";
+ for(const id of ["up","down"])get(id).setAttribute("aria-pressed",String(id===side));
+ get("limit").setAttribute("aria-valuetext",cap.toFixed(3)+" magnitude per history");
+ get("amount").textContent=label;
+ const values={};
+ for(const id of ["full","spline","plus"]){
+  const d=separation(terms[side][id],cap);
+  get(id).style.width=(100*d/6)+"%";
+  get(id+"Number").textContent=d.toFixed(5);
+  values[id]=d;
+ }
+ const loss=values.full**2-values.spline**2, residual=values.full**2-values.plus**2;
+ get("summary").textContent=(side==="down"?"Decreasing":"Increasing")+" rival at "+label+". The smooth summary loses "+loss.toFixed(6)+" in squared separation. With the extra comparison, the loss is "+residual.toFixed(6)+".";
+}
+for(const id of ["down","up"])get(id).addEventListener("click",()=>display(id));
+get("limit").addEventListener("input",()=>display(get("down").getAttribute("aria-pressed")==="true"?"down":"up"));
+display("down");
+</script>
+</html>

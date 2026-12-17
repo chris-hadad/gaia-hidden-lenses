@@ -4,7 +4,7 @@
 
 [Mathematics](../MATCH.md) · [Credits](../REFERENCES.md) · [Numerical accuracy](../ACCURACY.md)
 
-Use the **cosmology** branch. From a fresh checkout, run the commands below in the directory containing this branch's top-level README. The calculation and tests use only the Python standard library, version 3.10 or newer. They make no network requests. The reference run used Python 3.14.8.
+Use the **cosmology** branch. From a fresh checkout, run the commands below in the directory containing this branch's top-level README. The [third edition](#checking-the-unbinned-forecast) adds optional numerical dependencies. The first two editions’ calculations and tests use only the Python standard library, version 3.10 or newer. They make no network requests. The reference run used Python 3.14.8.
 
 ```sh
 git clone --single-branch --branch cosmology --no-tags https://github.com/chris-hadad/gaia-hidden-lenses.git distance-example
@@ -63,7 +63,7 @@ ruff check --no-cache checks
 git diff --check
 ```
 
-The first check uses Node's built-in modules and Python to compare the calculator with a separately integrated model. It tests controls and SVG coordinates, without simulating a complete browser layout. The plot command uses Matplotlib (reference version 3.10.8) and expects a new output filename. Font rendering and PNG bytes can differ across systems. Node, Matplotlib and Ruff are optional. The numerical replay uses none of them.
+The first check uses Node's built-in modules and Python to compare the calculator with a separately integrated model. It tests controls and SVG coordinates, without simulating a complete browser layout. The plot command uses Matplotlib (reference version 3.10.8) and expects a new output filename. Font rendering and PNG bytes can differ across systems. Node, Matplotlib and Ruff are optional. The acoustic numerical replay uses none of them.
 
 ## The candle forecast
 
@@ -112,3 +112,35 @@ python3 -B checks/power_figure.py reproduced-power.png
 ```
 
 The Node check compares every pattern with the digest of the decimal classification, verifies the displayed counts and exercises the controls. The Matplotlib script recreates [the chart](../power.png) from the [six forecast bounds](../proposals/candles/figure.json). The full numerical run checks all six chart rows. File bytes can vary with the plotting environment.
+
+## Checking the unbinned forecast
+
+[Comparison](../UNBINNED.md) · [Three contrasts](../THREE.md) · [Source conditions](../REFERENCES.md#unite-and-the-unbinned-forecast) · [Precision](../PRECISION.md)
+
+**Without survey files** you can reproduce the single-pair calculator using the standard library with Python 3.10 or later. The default command evaluates a quadratic at four uncertainty levels. It does not check the full power bounds. The optional Node check covers 186 displayed values.
+
+```sh
+python3 -BS checks/unbinned/replay.py
+node checks/check_compression.cjs
+```
+
+For the full calculation use a Python environment with NumPy and SciPy. The reference run used Python 3.14.8, NumPy 2.4.3 and SciPy 1.17.1. Keep local inputs separate from any published checkout. Use the two [v2.6 acoustic files](#replay-with-the-release-covariance) and the two additional files below, all together in the folder called `raw` here. The Union3.1 measurements are unnecessary for this calculation. Check source conditions before downloading. Save the original bytes with their original names. No program here fetches them.
+
+| Unanchored input at the checked revision | SHA-256 |
+|---|---|
+| [Unite_COSMO_HD.txt](https://raw.githubusercontent.com/RyanCamo/Unite/432f1dfd0338c714440b4dd3ee2d799de1e35988/3_DATA_AND_LIKELIHOOD/unite_data/Unite_COSMO_HD.txt) | `97b0430cd37d5c417d33b40f02f4b5ef3d7f2ef926d500b2c373e527916962b8` |
+| [Unite_COSMO_covtot_inv_000.npz](https://raw.githubusercontent.com/RyanCamo/Unite/432f1dfd0338c714440b4dd3ee2d799de1e35988/3_DATA_AND_LIKELIHOOD/unite_data/Unite_COSMO_covtot_inv_000.npz) | `26f60bf49e932f35ae3f2a5ff4ae81088b0d4bb1123178040eba2ea1f886c1c1` |
+
+```sh
+python3 -B -m unittest discover -s checks/unbinned -p 'test_*.py'
+python3 -B checks/unbinned/replay.py --inputs raw
+python3 -B checks/unbinned/replay.py --inputs raw --json
+```
+
+The first command runs synthetic tests. The latter two perform the same full check, printing either the headline numbers or the detailed output. Allow a few minutes and at least 2 GiB of available memory. The calculation uses dense double-precision arrays. Differences in numerical libraries can change last digits. Expect the three-contrast lower bound near 0.81127, the refined upper bound near 0.82492, the spline ceiling near 0.78557 and the ceiling above redshift .10 near 0.77644.
+
+- [Input checks](unbinned/audit3.py) verify the file layout, equality groups, masks, both covariance axes and ranks. The [table readers](unbinned/fixed.py) skip the actual brightness measurements.
+- [Synthetic proposals](../proposals/unbinned) specify histories and test choices. [Reintegration](unbinned/independent.py) checks 108 rivals, 276 fixed comparisons and 12 likelihood bounds. [Upper checks](unbinned/projections.py) use a third basis and additional numerical allowances. The JSON keys `upper`, `improved` and `recheck` distinguish the initial, joint and further rival choices.
+- The [signed scores](unbinned/rule.py) and [acoustic bound](unbinned/rising.py) give the cut and bias results under `guarantees`. In those keys `near` retains redshifts above .0233, `middle` above .10, `low` below .85, `first` one row per key and `all` the full sample. The two numbers after the compression label are the allowed signed radius and the extra random SD, respectively. `plus` adds one step direction.
+- [Three contrasts](unbinned/certified.py), [ordered levels](unbinned/layers3.py) and [joint thresholds](unbinned/joint3.py) supply the separate `step` result against an unrestricted jump. Check `boundaries` for the direct verification of 740 maximum probabilities and `budget` for conditioning and arithmetic diagnostics. The reader checks proposed inequalities. It does not repeat the search or the simulation.
+- [Calculator constants](unbinned/calculator.py) are regenerated and compared with the supplied values. Open [compression.html](../compression.html) locally to change the step allowance. With Matplotlib installed, `python3 -B checks/unbinned/figure.py reproduced-compression.png` regenerates the printed bounds figure. Use a new output filename.
