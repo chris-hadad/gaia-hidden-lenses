@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One calibration, 190 choices · Cosmic distances</title>
+<style>
+:root {color-scheme:light dark;--paper:#fbfaf5;--ink:#132f3e;--soft:#435d68;--muted:#d9e2e1;--rule:#b8c6c5;--green:#016753;--amber:#96500c;--fill:#fff;--accent:#923c27;--on:#fff;--focus:#215de0}
+@media(prefers-color-scheme:dark){:root{--paper:#101c24;--ink:#f0f5f3;--soft:#b9ccc9;--muted:#304550;--rule:#576d75;--green:#72dec2;--amber:#ffc068;--fill:#172933;--accent:#ffae8c;--on:#101c24;--focus:#97bfff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;margin:auto;padding:1.1rem clamp(1rem,5vw,3rem) 3rem}
+nav,.legend,.control,.modes{display:flex;gap:.6rem 1.15rem;flex-wrap:wrap;align-items:center}
+nav{font-size:.94rem;border-bottom:1px solid var(--rule);padding-bottom:1rem}
+a{color:var(--green);font-weight:650;text-underline-offset:.18em}
+h1,h2,p{margin:0 0 1rem}
+h1,h2{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);max-width:21ch}
+h2{font-size:clamp(1.6rem,3.8vw,2.5rem);max-width:29ch}
+p{max-width:74ch;text-wrap:pretty}
+.kicker{font-size:.8rem;font-weight:800;letter-spacing:.12em;color:var(--green);margin:1.8rem 0 .7rem}
+.intro{font-size:1.08em}
+.small,footer{color:var(--soft);font-size:.91rem}
+.panel{background:var(--fill);border:1px solid var(--rule);border-radius:16px;padding:clamp(.85rem,3vw,1.6rem);margin:1.4rem 0 1rem}
+.control{justify-content:space-between;gap:.5rem;margin-bottom:.85rem;font-weight:650}
+button,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:7px;min-height:44px;max-width:100%;padding:.42em .7em;cursor:pointer}
+button{font-weight:700;flex:1 1 4.2em;padding:.4em .42em}
+button[aria-pressed=true]{color:var(--on);background:var(--green);border-color:var(--green)}
+button:hover,select:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.modes{gap:.38rem}
+.cells{display:grid;grid-template-columns:repeat(19,1fr);gap:clamp(2px,.53vw,6px);max-width:480px;width:100%;margin:auto}
+.cell{aspect-ratio:1;border-radius:17%;display:grid;place-items:center;background:var(--muted);font:bold clamp(9px,1.65vw,15px)/1 system-ui}
+.cell.pass{background:var(--green);color:var(--on)}
+.cell.open{background:var(--amber);color:var(--on)}
+.breakdown{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1rem,4vw,2.8rem);align-items:center;margin:1.6rem 0 1rem}
+.row{display:grid;grid-template-columns:3.2em auto;gap:1rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--rule)}
+.row:last-child{border:none}
+.row b{font-size:1.85rem;text-align:right;line-height:1.1}
+.row span{line-height:1.27;font-weight:600}
+.pass{color:var(--green)}
+.open{color:var(--amber)}
+.headline{font-size:1.22rem;font-weight:700;margin-top:1rem;line-height:1.35}
+hr{border:0;border-top:1px solid var(--rule);margin:2.2rem 0}
+input[type=range]{width:100%;accent-color:var(--green);min-height:34px;margin:0}
+label{max-width:100%}
+output{font-weight:800;color:var(--green)}
+.detail{display:grid;grid-template-columns:11.5rem minmax(80px,1fr) 5.2rem;gap:.75rem;align-items:center;margin:.85rem 0}
+.detail strong{text-align:right}
+.track{height:13px;border-radius:3px;background:var(--muted);position:relative}
+.track:after{content:"";position:absolute;left:80%;top:-6px;bottom:-6px;border-left:2px dashed var(--amber)}
+.bar{height:100%;background:var(--soft);border-radius:3px}
+#jointBar{background:var(--green)}
+.tick{color:var(--amber);font-weight:600}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:650;margin:0 0 .65rem;padding:0}
+footer p,.panel p:last-child{margin-bottom:0}
+@media(max-width:690px){
+body{font-size:16px}.breakdown{grid-template-columns:1fr;gap:.5rem}
+.row b{font-size:1.45rem}.row{padding:.5rem 0;grid-template-columns:3rem auto}
+.modes button{flex:1 1 21%}.detail{grid-template-columns:1fr auto;gap:.45rem;margin:1.2rem 0}.track{grid-area:2 / 1 / 3 / 3}.detail strong{grid-area:1 / 2}
+select{width:100%}.control{gap:.4rem}.cells{max-width:390px}
+}
+@media(forced-colors:active){.cell{border:1px solid CanvasText}button[aria-pressed=true]{outline:3px double Highlight}.bar{background:Highlight}.track{border:1px solid ButtonText}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmic distances</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Switch to Gaia</a></nav>
+<div class="kicker">01 &nbsp; / &nbsp; A MEASUREMENT TO ADD</div>
+<h1>One calibration, 190 choices</h1>
+<p class="intro">Suppose each of 20 supernova survey groups can shift its brightness scale. You get one independent measurement of the difference between two scales. Which choices let you recognize a turn in dark energy density?</p>
+<p>We want at least <b>80% power</b> with at most <b>5% false alarms</b> against every density that only rises or only falls. Try changing the uncertainty of the extra measurement.</p>
+<section class="panel" aria-label="Pair classification">
+<fieldset><legend>Standard deviation in magnitudes</legend>
+<div class="modes" id="choices"></div></fieldset>
+<div role="status" aria-live="polite" aria-atomic="true">
+<div class="breakdown"><div class="cells" id="cells" aria-hidden="true"></div>
+<div>
+<div class="row pass"><b id="pass">2</b><span>Can reach 80% ✓</span></div>
+<div class="row open"><b id="open">0</b><span>Unresolved ?</span></div>
+<div class="row"><b id="out">188</b><span>Cannot reach 80%</span></div>
+</div></div>
+<p class="headline" id="summary"></p></div>
+<p class="small">One square per pair, grouped by result. Positions are anonymous and can change between settings. An unresolved pair has neither a sufficient test nor a ceiling below 80% in these checks.</p>
+</section>
+<p><b>Why add a new link?</b> Repeated candidates connect 12 groups and leave 8 isolated. Even knowing all the differences within that connected set perfectly gives at most 78.92% power. The two successful choices at 0.072 mag each cross a gap in the network.</p>
+<p class="small">These are counts from separate forecast designs. We selected the uncertainty settings during that study. A more precise measurement can always imitate a noisier one by adding independent noise. The counts use that fact.</p>
+<hr>
+<div class="kicker">02 &nbsp; / &nbsp; WHY TWO RIVALS MATTER</div>
+<h2>Why is it harder to rule out both rivals?</h2>
+<p>Go back to the experiment without the extra measurement. Each rival can place a ceiling on power. The same test must avoid false alarms under both, which can give a lower ceiling.</p>
+<section class="panel" aria-label="Power ceiling calculator">
+<div class="control"><label for="design">Choose the design</label>
+<select id="design">
+<option value="all">All 2,884 rows</option>
+<option value="first">First per candidate</option>
+<option value="means">Simple averages</option>
+<option value="innovations">Decorrelated averages</option>
+<option value="perfect">Perfect repeat links</option>
+<option value="near">Above redshift 0.0233</option>
+<option value="middle">Above redshift 0.10</option>
+<option value="both">Survey offsets plus a step</option>
+<option value="diagonal">Ignore correlations (wrong)</option>
+</select></div>
+<div class="control"><label for="risk">Allowed false alarms</label><output id="riskValue" for="risk">5.0%</output></div>
+<input type="range" id="risk" min="1" max="10" step=".5" value="5" aria-describedby="about">
+<div aria-live="polite" aria-atomic="true" role="status">
+<div class="detail"><span>Rising rival alone</span><div class="track"><div class="bar" id="riseBar"></div></div><strong id="rise"></strong></div>
+<div class="detail"><span>Falling rival alone</span><div class="track"><div class="bar" id="fallBar"></div></div><strong id="fall"></strong></div>
+<div class="detail pass"><b>Both rivals</b><div class="track"><div class="bar" id="jointBar"></div></div><strong id="joint"></strong></div>
+<p class="headline" id="verdict"></p></div>
+<p class="small" id="about"><span class="tick">Dashed line = 80% goal.</span> The bars show upper bounds. A ceiling above 80% leaves the question open. It does not establish a successful test.</p>
+<p class="small" id="caution"></p>
+</section>
+<p>This calculator uses two fixed synthetic histories per design. It evaluates two Gaussian power limits and a joint likelihood bound, keeping the 5% likelihood weights when you move the slider. It takes the smallest valid ceiling. It does not refit the histories. Changing this slider affects only the bars above.</p>
+<footer><hr><p>One illustrative turn, the Unite measurement design, 13 acoustic ratios, a 147 Mpc ruler and an independent matter reading with standard deviation 0.00225. No fit to observed distances. The additional calibration would have to measure a difference in standardized offsets independently of the existing errors.</p>
+<p><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/SURVEYS.md">Results and limits</a> · <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/checks/README.md#checking-the-survey-comparison">Reproduce the calculations</a></p></footer>
+<noscript>JavaScript is needed for the controls. The default forecast supports two of 190 choices at 0.072 mag. Read the linked results for the full comparison.</noscript>
+</main>
+<script id="model">
+"use strict";
+const steps = [[70,2,4],[71,2,2],[72,2,0],[73,1,1],[75,0,2],[79,0,1],[80,0,0]];
+const proposals = {
+  "all": [
+    9.934184208190615,
+    -0.8440695203253352,
+    6.616091608009757,
+    0.8459903091893765,
+    2.2443297075673883
+  ],
+  "first": [
+    9.944391368336007,
+    -0.8560724860808613,
+    6.519430643029468,
+    0.835103684269931,
+    2.2869199121060113
+  ],
+  "means": [
+    9.93995125449436,
+    -0.8538506529987133,
+    6.550890339948465,
+    0.8390218150317309,
+    2.272990801374291
+  ],
+  "innovations": [
+    9.947741715405348,
+    -0.8721355905744876,
+    6.457194733042281,
+    0.8293586297534014,
+    2.314465721809117
+  ],
+  "diagonal": [
+    9.88368061665109,
+    -0.6832831431112927,
+    7.270383227518571,
+    0.9077154862165062,
+    1.9631727251857358
+  ],
+  "near": [
+    9.976268721390655,
+    -0.8903674452260502,
+    6.244479462086403,
+    0.8030540196014523,
+    2.409588509294441
+  ],
+  "middle": [
+    10.435131202049753,
+    -1.0933401839354877,
+    4.149223431381036,
+    0.5054608232733818,
+    3.3320927185340503
+  ],
+  "both": [
+    10.17849842530079,
+    -0.9871005504697696,
+    5.1436941400199,
+    0.6516019118601332,
+    2.9109712956697176
+  ],
+  "perfect": [
+    9.918745604283334,
+    -0.8150605835151403,
+    6.810185105664234,
+    0.8665908860070071,
+    2.1593151012818623
+  ]
+};
+function normal(x) {
+  const z=Math.abs(x), density=Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+  let q;
+  if(z<2.5){
+    let term=z,total=z;
+    for(let j=1;j<40;j++){term*=z*z/(2*j+1);total+=term;}
+    q=.5-density*total;
+  }else{
+    let tail=0;
+    for(let j=80;j>0;j--)tail=j/(z+tail);
+    q=density/(z+tail);
+  }
+  return x>=0?1-q:q;
+}
+function quantile(p) {
+  let l=-6,h=6;
+  for(let j=0;j<46;j++){const x=(l+h)/2;if(normal(x)<p)l=x;else h=x;}
+  return (h+l)/2;
+}
+function limits(key,alpha) {
+  const [xx,y,zz,a,b]=proposals[key];
+  const x=xx+.00005,z=zz+.00005,len=Math.sqrt(x+z-2*y);
+  const u=(x-y)/len,v=(z-y)/len,h=Math.sqrt(x-u*u);
+  let sum=0;
+  const n=2048;
+  for(let j=0;j<=n;j++){
+    const t=-7+14*j/n,w=a*Math.exp(u*t-u*u/2)+b*Math.exp(-v*t-v*v/2);
+    const r=h/2-Math.log(w)/h;
+    sum+=(j===0||j===n?1:j%2?4:2)*Math.exp(-t*t/2)*(normal(r)-w*normal(r-h));
+  }
+  const threshold=quantile(1-alpha);
+  const one=normal(Math.sqrt(x)-threshold)+.00001;
+  const two=normal(Math.sqrt(z)-threshold)+.00001;
+  const joint=alpha*(a+b)+sum*14/(3*n*Math.sqrt(2*Math.PI))+.00001;
+  return [one,two,Math.min(1,one,two,joint)];
+}
+</script>
+<script id="view">
+const el=id=>document.getElementById(id);
+function choose(index) {
+  const [n,ok,maybe]=steps[index], ruled=190-ok-maybe;
+  [...el("choices").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
+  el("cells").replaceChildren();
+  for(let j=0;j<190;j++){
+    const box=document.createElement("span");
+    box.className="cell";
+    if(j<ok){box.classList.add("pass");box.textContent="✓";}
+    else if(j<ok+maybe){box.classList.add("open");box.textContent="?";}
+    el("cells").appendChild(box);
+  }
+  el("pass").textContent=ok;el("open").textContent=maybe;el("out").textContent=ruled;
+  const intro="At "+(n/1000).toFixed(3)+" mag, ";
+  el("summary").textContent=intro+(maybe===1&&ok===0?"at most one pair could work.":maybe?"between "+ok+" and "+(ok+maybe)+" pairs could work.":ok?"exactly two pairs work.":"no pair can work.");
+}
+steps.forEach(([n],i)=>{
+  const b=document.createElement("button");b.type="button";b.textContent=(n/1000).toFixed(3);
+  b.addEventListener("click",()=>choose(i));el("choices").appendChild(b);
+});
+function update(){
+  const name=el("design").value,alpha=Number(el("risk").value);
+  el("riskValue").textContent=alpha.toFixed(1)+"%";
+  el("risk").setAttribute("aria-valuetext",alpha.toFixed(1)+" percent false alarms");
+  const values=limits(name,alpha/100);
+  ["rise","fall","joint"].forEach((id,j)=>{
+    const pct=Math.min(100,Math.ceil(10000*values[j])/100);
+    el(id).textContent=pct.toFixed(2)+"%";el(id+"Bar").style.width=pct+"%";
+  });
+  el("verdict").textContent=values[2]<.80?"This design falls short of 80%.":"These bounds leave 80% undecided.";
+  el("caution").textContent=({
+    diagonal:"Deliberately wrong for these data. The diagonal model removes every correlation between supernova measurements.",
+    both:"In addition to the 20 offsets, allow a separate shift through redshift 0.10.",
+    perfect:"In this design every difference connected by repeats is known exactly. Different components can still shift independently.",
+    innovations:"Remove the noise predicted by repeat differences from the averages, transform the offsets and then discard the differences."
+  })[name]||"One free standardized brightness offset per survey group. All other forecast assumptions remain fixed.";
+}
+el("design").addEventListener("change",update);
+el("risk").addEventListener("input",update);
+choose(2);update();
+</script>
+</body>
+</html>

@@ -144,3 +144,49 @@ The first command runs synthetic tests. The latter two perform the same full che
 - The [signed scores](unbinned/rule.py) and [acoustic bound](unbinned/rising.py) give the cut and bias results under `guarantees`. In those keys `near` retains redshifts above .0233, `middle` above .10, `low` below .85, `first` one row per key and `all` the full sample. The two numbers after the compression label are the allowed signed radius and the extra random SD, respectively. `plus` adds one step direction.
 - [Three contrasts](unbinned/certified.py), [ordered levels](unbinned/layers3.py) and [joint thresholds](unbinned/joint3.py) supply the separate `step` result against an unrestricted jump. Check `boundaries` for the direct verification of 740 maximum probabilities and `budget` for conditioning and arithmetic diagnostics. The reader checks proposed inequalities. It does not repeat the search or the simulation.
 - [Calculator constants](unbinned/calculator.py) are regenerated and compared with the supplied values. Open [compression.html](../compression.html) locally to change the step allowance. With Matplotlib installed, `python3 -B checks/unbinned/figure.py reproduced-compression.png` regenerates the printed bounds figure. Use a new output filename.
+
+## Checking the survey comparison
+
+[Results](../SURVEYS.md) · [Repeat geometry](../REPEATS.md) · [Calibration bounds](../CALIBRATION-PRICE.md) · [Decision rule](../SURVEY-TEST.md) · [Numerical limits](../SURVEY-PRECISION.md) · [Source terms](../REFERENCES.md#survey-calibration-and-repeated-candidates)
+
+**Without survey files**, the standard-library example recomputes the two individual and joint power ceilings from the proposed geometry for nine designs. The first design gives about 93.41%, 82.31% and 78.07%. This checks the likelihood calculation only. It cannot establish that the two histories or the survey pairs have those properties.
+
+```sh
+python3 -BS checks/surveys/replay.py
+```
+
+Save [surveys.html](../surveys.html) and open it locally. The first panel shows seven precomputed counts. The second evaluates the single-rival and two-rival bounds as you move the false-alarm limit, using fixed comparison weights. It displays the smallest of the two single bounds and the joint bound for the third bar. A higher ceiling alone does not prove achievability.
+
+**Full verification** needs the four original files in the [unbinned instructions](#checking-the-unbinned-forecast), in one folder called `raw` below. The reference environment was Python 3.14.8, NumPy 2.4.3 and SciPy 1.17.1. Use at least 3 GiB of available memory. Allow several minutes. No program downloads inputs or fits any recorded brightness.
+
+```sh
+python3 -B -W error -m unittest discover -s checks/surveys -p 'test_*.py'
+python3 -B -W error checks/surveys/replay.py --inputs raw
+python3 -B -W error checks/surveys/replay.py --inputs raw --json > survey-results.json
+```
+
+The first command runs 25 synthetic tests, including singular repeat differences, an offset that nearly disappears after averaging, shifted columns, omitted covariance axes and a false threshold. The next two perform the same full calculation. The final command gives detailed aggregate output. Use a new output name for any results you want to retain.
+
+| Verified quantity | Expected value |
+|---|---:|
+| Power guarantee and ceiling with 20 free shifts | 0.778107 and 0.780688 |
+| Ceiling given perfect repeat-linked offsets | 0.789111 |
+| Number of successful pair choices at 0.072 mag | 2 of 190 |
+| Smaller guarantee on those two | 0.800135 |
+| Largest ceiling among the other choices | 0.799900 |
+| Largest ceiling at 0.080 mag | 0.799849 |
+
+Small changes in final digits can depend on numerical libraries. Use the threshold checks in [verdict.py](surveys/verdict.py). The exact classification concerns the fixed, hypothetical error model. It should not be generalized to uncertain measurement responses.
+
+1. [The readers](surveys/equality.py) authenticate the two unanchored products and use the redshifts and local equality of candidate and survey tokens. [Geometry](surveys/geometry.py) verifies offset rank and masks. [A separate decomposition](surveys/repeat_value.py) puts the same pair through all three ways of handling repeats.
+2. [The rival check](surveys/independent.py) uses scale factor and covariance whitening. [The test construction](surveys/certificates.py) uses [synthetic choices](../proposals/surveys/choices.json), support over all ordered levels and a [three-face Gaussian test](surveys/corner.py). [Direct integration](surveys/boundary.py) checks the probability cuts. [Stress tests](surveys/stress.py) use synthetic histories and Gaussian draws.
+3. [The pair census](surveys/census_links.py) covers all unordered pairs. [Independent verification](surveys/audit_prices.py) refits each at two precisions in the augmented measurement space. [Pricing](surveys/pricing.py) also covers one arbitrary normalized difference of weighted averages. The remaining proposal files specify feasible histories, forecast settings and reference calculations. No saved optimizer success flag is required as evidence.
+4. The calculation checks a fixed set of proposed adversaries. It regenerates the test coefficients and some small nuisance fits. A failure of an optimization or a numerical condition must be investigated before using that result. The `stressed` group is diagnostic. The `lower` and `upper` groups carry the two directions of the principal power bounds. The `prices` and `links` groups address the extra measurement. The `geometry` and `repeats` groups concern the existing measurement.
+
+Optional checks use Node and Matplotlib. The first verifies all 513 displayed values and the seven settings, the second also checks the counts against the full verification above. The figure script needs a new output filename.
+
+```sh
+node checks/check_surveys.cjs
+node checks/check_surveys.cjs survey-results.json
+python3 -B checks/surveys/figure.py reproduced-surveys.png
+```

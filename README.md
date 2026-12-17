@@ -2,7 +2,7 @@
 
 **Branch `cosmology`** · **[Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)**
 
-[Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Try the redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
+[Survey explorer](#what-can-one-survey-comparison-buy) · [Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Try the redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
 
 **When can different explanations fit the same measurements?**
 
@@ -10,6 +10,24 @@
 - **Gaia observations.** [Two models of one event](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/SENSITIVITY.md) fit closely with lenses weighing **5.23 and 8.00 times the Sun’s mass**. Both assume an unseen companion to the background star. Neither confirms one.
 
 On GitHub, open the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/cosmology). Choose `main` for Gaia or `cosmology` for distances.
+
+## What can one survey comparison buy?
+
+**Fourth edition · 17 December 2026**
+
+Imagine looking back in time at a universe where the density of dark energy first rises and then falls. Could we recognize that turn if each survey had an unknown shift in the brightness of its supernovae?
+
+We tested this question using the redshifts and correlated uncertainties of **2,884 measurements in 20 survey groups**. Our goal was to recognize one particular turn 80% of the time while limiting false alarms to 5% for every density that only rises or only falls. With a free shift for each group, the best guaranteed chance of success lies between **77.81% and 78.07%**.
+
+The same candidates sometimes appear in several surveys. The brightness differences between those observations tell us something about the relative scales. They link 12 groups. Even if we could learn **all** the relative shifts connected by these repeats perfectly, the best guarantee would still fall short.
+
+![With free offsets in 20 groups, knowing every difference linked by repeats caps power at 78.92%. One comparison across disconnected groups can succeed. Two of 190 choices work at 0.072 magnitude uncertainty.](surveys.png)
+
+**Try one more measurement.** Save the [survey explorer](surveys.html) with **Download raw file**, or [download this branch as a ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/cosmology.zip) and open `surveys.html`. At 0.072 magnitude uncertainty, **two of the 190 possible pairs** can get us to the goal. At 0.080, none can. Try varying the false-alarm limit in the second example to see how two rivals can impose a stronger limit together than either does alone.
+
+The margin at 0.072 is small. This is a forecast for **one independent measurement of a difference in standardized offsets**. We have no evidence here that a real calibration supplies it. The calculation assumes a fixed acoustic ruler, a precise independent matter reading and a particular error model. Dropping the correlations between supernovae would incorrectly suggest that no extra calibration is needed to reach 80%.
+
+[Results and limits](SURVEYS.md) · [What repeats buy](REPEATS.md) · [Pricing a measurement](CALIBRATION-PRICE.md) · [The test](SURVEY-TEST.md) · [Numerical accuracy](SURVEY-PRECISION.md) · [Reproduce the comparison](checks/README.md#checking-the-survey-comparison)
 
 ## Can a smooth summary hide the turn?
 
@@ -106,7 +124,7 @@ This is a **forecast of what a specified experiment can distinguish**. The targe
 
 ## Reproduce the forecast
 
-For the latest result see [checking the unbinned forecast](checks/README.md#checking-the-unbinned-forecast). From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
+For the latest result see [checking the survey comparison](checks/README.md#checking-the-survey-comparison). The [third edition](checks/README.md#checking-the-unbinned-forecast) uses the same four input files. From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
 
 ```sh
 python3 -BS checks/replay.py
