@@ -16,6 +16,33 @@ from layers import first_cell
 
 
 class Inference(unittest.TestCase):
+    def test_swapped_survivors(self):
+        from audit_prices import agree
+
+        a = {(0, 1), (0, 2)}
+        b = {(0, 1), (1, 2)}
+        agree(a, a, a)
+        agree(set(), set(), set())
+        for wrong in ((a, a, b), (a, b, a), (b, a, a)):
+            self.assertRaises(ValueError, agree, *wrong)
+
+    def test_displayed_guarantee(self):
+        from verdict import pair_floor
+
+        for bad in (0.8, 0.80012, 0.8001349):
+            self.assertRaises(ValueError, pair_floor, bad)
+        pair_floor(0.800135)
+
+    def test_height_accounting(self):
+        from profiles import BAO, K
+
+        x = 1 + BAO
+        self.assertGreater(
+            (K / np.sqrt(0.31 * x**3 + 0.00009 * x**4 + 0.88)).sum(), 113.0
+        )
+        self.assertLess((K / np.sqrt(0.28 * x**3)).sum(), 151.0)
+        self.assertLess(2 * K * (1 - 1 / np.sqrt(x[-1])) / np.sqrt(0.28), 50.0)
+
     def test_calibration(self):
         g = np.array([0, 0, 1, 2, 1, 3])
         x = basis(g)

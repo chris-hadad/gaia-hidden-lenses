@@ -40,6 +40,11 @@ def layer_check(t, m, q, w, s, first, level):
     g = values(lev)[0]
     scale = np.sqrt(0.31 / m)
     y = g * scale
+    # Prefix errors multiply intervals only. Heights have their own point terms.
+    require(
+        np.count_nonzero(rad) == 7 and y[~rad].sum() < 50 and y[rad].sum() < 151,
+        "height accounting",
+    )
     cumulative = (y * (~rad)).cumsum()
     h = np.searchsorted(pts, BAO)
     loc = h[0]

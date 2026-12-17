@@ -55,7 +55,11 @@ def direct(data, rec, root, X):
     return Qa, y
 
 
-def challenge(data, objects, links):
+def agree(first, second, selected):
+    require(first == second == selected, "surviving pairs do not match")
+
+
+def challenge(data, objects, links, local_sets):
     p, c, z, g, keys = data
     x = basis(g)
     j, a, b = edges(keys)
@@ -116,20 +120,18 @@ def challenge(data, objects, links):
             and abs(max(rejected) - book["excluded_ceiling"]) < 1e-8,
             "census",
         )
-        if tau == 0.072:
-            require(feasible == selected, "surviving pairs do not match")
-        else:
-            require(not feasible, "unexcluded pair")
+        agree(local_sets[tau], feasible, selected if tau == 0.072 else set())
         answer[str(tau)] = dict(
             not_excluded=len(feasible),
             excluded=len(rejected),
             largest_excluded=max(rejected),
             connected_survivors=inside,
+            sets_agree=True,
         )
     return dict(census=answer, augmented_solves=denom)
 
 
-def run(links):
+def run():
     ids, g, z, p, c = original()
     raw = ids, g, z, None, p, c
     data, k = select(raw, "all")
@@ -160,7 +162,13 @@ def run(links):
         cases["link-0.08"],
         *auxiliary,
     ]
-    info = challenge(data, records, links)
+    import census_links
+
+    # Compare both exact sets against the constructive choices in this process only.
+    local_sets = {}
+    links = census_links.run(local_sets)
+    info = challenge(data, records, links, local_sets)
+    local_sets.clear()
     # A second set of directions and half the angular cell width.
     r = cases["link-0.082"]
     precise = price(
@@ -172,4 +180,4 @@ def run(links):
         and saved["bias-0.01105"]["upper"] < 0.8,
         "missing decision",
     )
-    return dict(checked=saved, refinement=precise, **info)
+    return links, dict(checked=saved, refinement=precise, **info)

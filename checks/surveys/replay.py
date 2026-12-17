@@ -86,7 +86,6 @@ def full(folder):
     import independent
     import audit_prices
     import repeat_value
-    import census_links
     import stress
     import verdict
 
@@ -98,9 +97,8 @@ def full(folder):
         geometry=geometry.audit(),
         upper=independent.run(),
         repeats=repeat_value.run(),
-        links=census_links.run(),
     )
-    data["prices"] = audit_prices.run(data["links"])
+    data["links"], data["prices"] = audit_prices.run()
     data["lower"], data["stressed"] = stress.check()
     summary = verdict.certify(data, proposal("choices"))
     for name, v in illustration().items():

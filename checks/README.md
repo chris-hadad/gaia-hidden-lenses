@@ -165,18 +165,18 @@ python3 -B -W error checks/surveys/replay.py --inputs raw
 python3 -B -W error checks/surveys/replay.py --inputs raw --json > survey-results.json
 ```
 
-The first command runs 25 synthetic tests, including singular repeat differences, an offset that nearly disappears after averaging, shifted columns, omitted covariance axes and a false threshold. The next two perform the same full calculation. The final command gives detailed aggregate output. Use a new output name for any results you want to retain.
+The first command runs 28 synthetic tests, including singular repeat differences, an offset that nearly disappears after averaging, shifted columns, omitted covariance axes and a false threshold. The next two perform the same full calculation. The final command gives detailed aggregate output. Use a new output name for any results you want to retain.
 
 | Verified quantity | Expected value |
 |---|---:|
-| Power guarantee and ceiling with 20 free shifts | 0.778107 and 0.780688 |
-| Ceiling given perfect repeat-linked offsets | 0.789111 |
+| Power guarantee and ceiling with 20 free shifts | 0.778107 and 0.780689 |
+| Ceiling given perfect repeat-linked offsets | 0.789112 |
 | Number of successful pair choices at 0.072 mag | 2 of 190 |
 | Smaller guarantee on those two | 0.800135 |
 | Largest ceiling among the other choices | 0.799900 |
-| Largest ceiling at 0.080 mag | 0.799849 |
+| Largest ceiling at 0.080 mag | 0.799850 |
 
-Small changes in final digits can depend on numerical libraries. Use the threshold checks in [verdict.py](surveys/verdict.py). The exact classification concerns the fixed, hypothetical error model. It should not be generalized to uncertain measurement responses.
+The displayed bounds round outward. Small changes in final digits can depend on numerical libraries. Use the threshold checks in [verdict.py](surveys/verdict.py). The exact classification concerns the fixed, hypothetical error model. It should not be generalized to uncertain measurement responses.
 
 1. [The readers](surveys/equality.py) authenticate the two unanchored products and use the redshifts and local equality of candidate and survey tokens. [Geometry](surveys/geometry.py) verifies offset rank and masks. [A separate decomposition](surveys/repeat_value.py) puts the same pair through all three ways of handling repeats.
 2. [The rival check](surveys/independent.py) uses scale factor and covariance whitening. [The test construction](surveys/certificates.py) uses [synthetic choices](../proposals/surveys/choices.json), support over all ordered levels and a [three-face Gaussian test](surveys/corner.py). [Direct integration](surveys/boundary.py) checks the probability cuts. [Stress tests](surveys/stress.py) use synthetic histories and Gaussian draws.

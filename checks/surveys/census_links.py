@@ -10,7 +10,7 @@ from pricing import base, best_weights
 from independent import ceiling
 
 
-def cover_pairs(data, taus, records):
+def cover_pairs(data, taus, records, local_sets=None):
     x = basis(data[3])
     _, j, k = edges(data[4])
     connected = components(x, j, k)
@@ -45,6 +45,8 @@ def cover_pairs(data, taus, records):
                 err = max(err, float(abs(direct - raw[index]).max()))
                 best[index] = min(best[index], ceiling(direct, lam)[0])
         require(err < 1e-8, "link identity")
+        if local_sets is not None and tau in (0.072, 0.080):
+            local_sets[tau] = frozenset(indices[i] for i in np.flatnonzero(best >= 0.8))
         out[str(tau)] = dict(
             weights=weights,
             pairs=len(best),
@@ -57,7 +59,7 @@ def cover_pairs(data, taus, records):
     return out
 
 
-def run():
+def run(local_sets=None):
     raw = inputs()
     data = dataset(raw, np.ones(len(raw[0]), bool))
     a = json.loads(regular(HERE / "polished.json"))["all"]
@@ -67,4 +69,5 @@ def run():
         data,
         [0.070, 0.071, 0.072, 0.0721, 0.073, 0.075, 0.079, 0.080],
         [a, b["link-0.076"], b["link-0.08"], *supplement],
+        local_sets,
     )

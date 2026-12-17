@@ -3,6 +3,10 @@
 from common import require
 
 
+def pair_floor(value):
+    require(value >= 0.800135, "published pair guarantee")
+
+
 def certify(result, choices):
     geo = result["geometry"]
     upper = result["upper"]["cases"]
@@ -44,11 +48,11 @@ def certify(result, choices):
         "repeat decomposition",
     )
     caps = {
-        "polished-all": 0.7807,
+        "polished-all": 0.780689,
         "polished-first": 0.7764,
         "polished-means": 0.7778,
         "polished-innovations": 0.7735,
-        "perfect-refit": 0.7892,
+        "perfect-refit": 0.789112,
         "unrepeated-refit": 0.7718,
         "without-link-refit": 0.7774,
         "polished-near": 0.7635,
@@ -73,7 +77,7 @@ def certify(result, choices):
         "missing matter reading",
     )
     floors = {
-        "all": 0.7781,
+        "all": 0.778107,
         "diagonal": 0.8007,
         "first": 0.7737,
         "near": 0.7608,
@@ -98,8 +102,8 @@ def certify(result, choices):
         "bias-0.0107": 0.8006,
         "pair-0.05": 0.8153,
         "pair-0.07": 0.8016,
-        "pair-0.072": 0.8001,
-        "other-0.072": 0.8001,
+        "pair-0.072": 0.80013,
+        "other-0.072": 0.80013,
         "pair-0.073": 0.8001,
         "weighted-0.074": 0.8005,
         "weighted-0.075": 0.8,
@@ -113,12 +117,15 @@ def certify(result, choices):
             and achieved("all", key) > goal,
             "link or box " + key,
         )
+    for label in ("pair-0.072", "other-0.072"):
+        pair_floor(achieved("all", label))
     require(
-        links["0.072"]["pairs"] == 190
+        all(prices["census"][k]["sets_agree"] for k in ("0.072", "0.08"))
+        and links["0.072"]["pairs"] == 190
         and links["0.072"]["unknown"] == 2
-        and links["0.072"]["excluded_ceiling"] < 0.79991
+        and links["0.072"]["excluded_ceiling"] < 0.799900
         and links["0.08"]["unknown"] == 0
-        and links["0.08"]["cap"] < 0.7999
+        and links["0.08"]["cap"] < 0.799850
         and prices["census"]["0.072"]["not_excluded"] == 2
         and prices["census"]["0.08"]["excluded"] == 190
         and prices["augmented_solves"] == 1900,
