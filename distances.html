@@ -62,10 +62,19 @@ a{color:var(--radial)}
  .detail {font-size:13px}
  .controls {gap:10px}
 }
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 .9rem;margin-bottom:.8rem;font-size:.875rem}
+nav a{padding:.3rem 0}
+nav a{color:var(--radial);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
+<nav aria-label="Research guides on GitHub">
+ <span>GitHub</span>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Distance guide</a>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Switch to Gaia</a>
+</nav>
 <header>
 <div class="kicker">Cosmic distances &nbsp; / &nbsp; model comparison</div>
 <h1>Can thirteen distances hide a turn in dark energy?</h1>
@@ -95,7 +104,7 @@ a{color:var(--radial)}
 <p class="detail">◇ Volume measurement &nbsp; ● Radial and transverse measurements</p>
 </section>
 <section aria-label="Redshift selection">
-<div class="control-line"><label for="redshift">Inspect redshift <output id="selected" for="redshift">0.295</output></label><span class="detail" id="place"></span></div>
+<div class="control-line"><span><label for="redshift">Inspect redshift</label> <output id="selected" for="redshift">0.295</output></span><span class="detail" id="place"></span></div>
 <input type="range" min="0" max="600" value="295" step="1" aria-valuetext="0.295" id="redshift">
 <div class="jump" aria-label="Jump to a measurement" id="jump"></div>
 <div role="status" class="summary" id="summary"></div>
