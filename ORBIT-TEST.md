@@ -1,5 +1,7 @@
 # How to check a six-date mass ambiguity
 
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
 [Start with the worked example](MASSES.md) · [The forecast comparison](SEASONS.md#what-about-mass)
 
 Here are the tests behind the factor-of-two calculation. They apply to a specified, fixed reference path. The results do not generalize to all astrophysically credible orbits, and failure of exact equality does not imply useful statistical power.

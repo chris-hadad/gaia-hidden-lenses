@@ -1,6 +1,8 @@
 # A position outside the image strip
 
-[Overview](README.md) · [First analysis](METHODS.md) · [Reproduce](checks/README.md) · [All 200 visits](data/windows.csv)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[First analysis](METHODS.md) · [Reproduce](checks/README.md) · [All 200 visits](data/windows.csv)
 
 **Follow-up.** [The new detector test](EARLY.md) checks the pattern on a separate set of catalogue stars. It also asks how close the two original examples can come to agreement after giving every visit its own clock correction. The measurements below are preserved from the second edition.
 

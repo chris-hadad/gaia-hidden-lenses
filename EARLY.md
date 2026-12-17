@@ -1,6 +1,8 @@
 # Checking Gaia’s early image coordinates
 
-[Overview](README.md) · [The first two stars](WINDOWS.md) · [Try a clock correction](clock.html) · [Reproduce](checks/README.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[The first two stars](WINDOWS.md) · [Try a clock correction](clock.html) · [Reproduce](checks/README.md)
 
 **Before combining Gaia DR4 images and fitted positions, check where the fitted position falls on the image.** We predicted a large discrepancy at two particular detectors, with opposite signs. It appeared on every comparable early visit to the stars in our six-field position sample. The comparison was stable on every usable later visit.
 

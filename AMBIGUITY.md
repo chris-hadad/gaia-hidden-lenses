@@ -1,5 +1,7 @@
 # Two skies with the same measured track
 
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
 [Interactive example](twins.html) · [Measurement experiment](COMPONENT.md) · [Reproduce](checks/README.md)
 
 **Follow-up.** [The smallest possible change of light](TRACK.md) classifies the full family of straight-line pairs. [The three-rate test](COLOUR.md) checks one of their assumptions on the original observations.

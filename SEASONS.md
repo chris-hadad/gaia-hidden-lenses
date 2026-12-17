@@ -1,6 +1,8 @@
 # What does a wrong observing season cost?
 
-[Research note](README.md) · [Two possible masses](MASSES.md) · [Old forecast table](DR2.md) · [Reproduce the models](checks/README.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Two possible masses](MASSES.md) · [Old forecast table](DR2.md) · [Reproduce the models](checks/README.md)
 
 When a foreground star passes close to a background star, Earth's orbit can bring the pair close together more than once. The two smallest separations may be nearly tied. A tiny change in the predicted path can move the **date** of closest approach by many months.
 

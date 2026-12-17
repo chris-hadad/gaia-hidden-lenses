@@ -1,6 +1,8 @@
 # Can a known foreground star settle the direction of lensing?
 
-[Research note](README.md) · [Move the observation](passage.html) · [Check the arithmetic](checks/passage.py)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Move the observation](passage.html) · [Check the arithmetic](checks/passage.py)
 
 Imagine two stars moving apart. Gravity makes the brighter image of the background star appear farther from the foreground star. Foreground light in its image pulls the measured position the other way. Surely those opposite signs should tell us which happened.
 

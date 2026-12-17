@@ -1,6 +1,8 @@
 # Can Gaia distinguish two masses if the source is a binary?
 
-[Project](README.md) · [Exact mathematical example](ANNUAL.md) · [What perfect scans identify](CONTINUOUS.md) · [Scope of reproduction](checks/README.md#check-the-annual-orbit-example)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Exact mathematical example](ANNUAL.md) · [What perfect scans identify](CONTINUOUS.md) · [Scope of reproduction](checks/README.md#check-the-annual-orbit-example)
 
 **Two models with lenses of 5.23 and 8.00 solar masses fit the same 93 brightnesses and 89 scan positions of an already published event.** They give the background star the same distance and the same orbital velocity along the line of sight. The direction of its orbit on the sky differs.
 

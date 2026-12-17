@@ -1,6 +1,8 @@
 # What could a perfect record tell us?
 
-[Annual example](ANNUAL.md) · [Measured comparison](SENSITIVITY.md) · [Project](README.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Annual example](ANNUAL.md) · [Measured comparison](SENSITIVITY.md)
 
 The [annual example](ANNUAL.md) trades distance for orbital motion. Suppose we somehow knew the source distance exactly. Could two different masses **still** agree at every instant if the instrument measured only one sky coordinate at a time?
 

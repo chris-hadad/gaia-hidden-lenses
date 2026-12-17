@@ -1,6 +1,8 @@
 # Two uses of parallax in the earlier forecasts
 
-[Research note](README.md) · [EDR3 comparison](FORECASTS.md) · [Reproduction](checks/README.md) · [Sources](REFERENCES.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[EDR3 comparison](FORECASTS.md) · [Reproduction](checks/README.md) · [Sources](REFERENCES.md)
 
 Parallax affects both **how closely** two stars pass on the sky and **how far** gravity moves the brighter image. We checked those two uses in the [GAVO forecast catalogue based on Gaia DR2](https://dc.g-vo.org/__system__/dc_tables/show/tableinfo/plc2.data).
 

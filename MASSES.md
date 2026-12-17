@@ -1,6 +1,8 @@
 # Can six positions tell two lens masses apart?
 
-[Research note](README.md) · [Move a visit](masses.html) · [Run the calculation](checks/two_masses.py) · [Choose six dates](SEASONS.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Move a visit](masses.html) · [Run the calculation](checks/two_masses.py) · [Choose six dates](SEASONS.md)
 
 **Even if both distances are known and the images are clean, the answer can be no.** In the example below, gravity bends the light in both models. A foreground star with 0.80 times the mass of the Sun produces **exactly the same six relative positions** as a star with half that mass. Each explanation allows the background star to orbit one unseen companion.
 

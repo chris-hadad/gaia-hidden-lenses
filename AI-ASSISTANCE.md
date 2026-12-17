@@ -1,5 +1,7 @@
 # Contributions and review
 
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
 Chris Hadad set the research direction, requested verification and a reproducible public record, and controls release decisions.
 
 OpenAI Codex developed the analysis, recognized the repeated scan geometry in these examples, recorded predictions, wrote and ran the software and drafted the note. A separate Codex implementation worked from measurement conventions and synthetic fixtures without seeing the earlier estimates. The main analysis compared the reductions and checked the results against the public replay code. The software and text are AI-assisted research products.

@@ -1,6 +1,8 @@
 # From a pair of stars to a signed forecast
 
-[Research note](README.md) · [Files and commands](checks/README.md) · [References](REFERENCES.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Files and commands](checks/README.md) · [References](REFERENCES.md)
 
 ## Geometry
 

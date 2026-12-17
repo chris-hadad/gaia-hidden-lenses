@@ -1,5 +1,7 @@
 # Sources and reuse
 
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
 ## Gaia data
 
 This work uses observations from the European Space Agency’s [Gaia mission](https://www.cosmos.esa.int/gaia), processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). DPAC funding comes from national institutions, especially those participating in the Gaia Multilateral Agreement. We thank the mission, archive and processing teams. No endorsement by ESA, the authors or DPAC is implied.

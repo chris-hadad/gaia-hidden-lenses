@@ -1,6 +1,8 @@
 # How the result was obtained
 
-[Research note](README.md) · [Methods](METHODS.md) · [Sources](REFERENCES.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Methods](METHODS.md) · [Sources](REFERENCES.md)
 
 ## Eighth edition, 16 December 2026 UTC
 

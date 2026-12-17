@@ -1,8 +1,23 @@
-# Can a hidden orbit change how much a lens weighs?
+# Gaia microlensing
 
-16 December 2026 • Eighth edition • [The evidence](WEIGHTS.md) · [Try the odds](weights.html) · [Reproduce the curves](checks/README.md#how-much-does-an-orbit-change-the-estimate) · [Revision history](PROVENANCE.md)
+**Branch `main`** · **[Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)**
 
-A star’s orbital motion can imitate part of the signal used to weigh a gravitational lens. Two very different lens masses can fit the same data. **Do enough orbits fit well enough to matter?**
+[All 8 editions](#gaia-study-guide) · [Offline models](#try-the-gaia-models) · [Checks](checks/README.md)
+
+**When can different explanations fit the same measurements?**
+
+- **Gaia observations.** [Two models of one event](SENSITIVITY.md) fit closely with lenses weighing **5.23 and 8.00 times the Sun’s mass**. Both assume an unseen companion to the background star. Neither confirms one.
+- **Cosmology forecast.** [Two histories of dark energy](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/MATCH.md) predict **exactly the same 13 distance ratios**. Only one density rises and then falls. This idealized test uses synthetic distances at DESI redshifts.
+
+On GitHub, open the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/main). Choose `main` for Gaia or `cosmology` for distances.
+
+## Can a hidden orbit change how much a lens weighs?
+
+**Eighth edition · 16 December 2026**
+
+[The evidence](WEIGHTS.md) · [Reproduce the curves](checks/README.md#how-much-does-an-orbit-change-the-estimate) · [Revision history](PROVENANCE.md)
+
+A gravitational lens bends the light of a star behind it. The star appears brighter and its image shifts. The star’s own orbital motion can imitate part of the signal used to weigh the lens. **Do enough orbits fit well enough to matter?**
 
 We returned to the published event GaiaDR4-ULENS-0826. Its reported lens mass is 5.44 times the mass of the Sun. We asked how likely the mass is to lie more than 20% away from that value, first with a single background star and then allowing it a white-dwarf companion.
 
@@ -12,15 +27,54 @@ With one model for stellar distances, motions and light, our single-source calcu
 
 The bars use the two methods chosen for the comparison. An [extra numerical probe](WEIGHTS.md#what-counts-as-numerically-resolved) gives a much wider range and leaves the crossing uncertain. At a 10% starting chance, even that wider check stays below a 1.63-point increase for the full physical model.
 
-**Try it.** Download the [offline calculator](weights.html). Move the prior probability, switch to broader assumptions, or ask about a lens below three solar masses. The vertical scale changes with the question.
+**Try it.** Open the [lens mass calculator](weights.html), choose **Download raw file** on GitHub and open the saved file in a browser. Move the prior probability, switch to broader assumptions, or ask about a lens below three solar masses. The vertical scale changes with the question.
 
 The result depends on the assumed population and measurement errors. We do not know the actual chance of a companion for this selected source. The [comparison and uncertainty checks](WEIGHTS.md) give no reason to claim a companion, a new lens or a change in the published classification.
 
 ---
 
+## Gaia study guide
+
+**8** · [How much can the odds change?](#can-a-hidden-orbit-change-how-much-a-lens-weighs)
+
+**7** · [Can two masses fit one event?](#can-an-orbit-hide-the-mass-of-a-gravitational-lens)
+
+**6** · [What can six perfect visits miss?](#two-lens-masses-six-identical-positions)
+
+**5** · [What can distort a lens forecast?](#what-can-a-predicted-gravitational-lens-tell-us)
+
+**4** · [Can two stars imitate a lens?](#how-little-light-can-imitate-a-gravitational-lens)
+
+**3** · [Why check Gaia’s early images?](#when-a-gaia-position-falls-outside-its-image)
+
+**2** · [Can we separate blended stars?](#what-happened-on-the-original-images)
+
+**1** · [Why did the stars appear to shift?](#how-a-search-for-gravitational-lensing-led-here)
+
+[Research history](PROVENANCE.md) · [Methods](METHODS.md) · [Sources and credits](REFERENCES.md) · [AI contributions](AI-ASSISTANCE.md) · [Switch to cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+## Try the Gaia models
+
+[Download the Gaia branch (ZIP)](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/main.zip), unzip it and open any of the HTML files in a browser. For just one model, follow its file link on GitHub, choose **Download raw file** and open the saved file locally. No installation is needed.
+
+- [Lens mass calculator](weights.html) · Change the assumed chance of a companion.
+- [Annual orbits](annual.html) · Move the observer and watch the two predictions separate.
+- [Six visits](masses.html) · Change one observing date.
+- [Foreground light](passage.html) · Match a lens curve with a straight path.
+- [Two moving stars](exchange.html) · Change the separation allowed between them.
+- [Detector timing](clock.html) · Try to align the strips with one clock.
+- [Gaia visits](explore.html) · Inspect the measured shifts for the original pair of events.
+- [Variable stars](twins.html) · Copy the brightness and motion of a lens.
+
+[Back to the Gaia overview](#gaia-microlensing)
+
+---
+
 ## Can an orbit hide the mass of a gravitational lens?
 
-16 December 2026 • Seventh edition • [The calculation](ANNUAL.md) · [What perfect scans identify](CONTINUOUS.md) · [The Gaia comparison](SENSITIVITY.md) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
+**Seventh edition · 16 December 2026**
+
+[The calculation](ANNUAL.md) · [What perfect scans identify](CONTINUOUS.md) · [The Gaia comparison](SENSITIVITY.md) · [Reproduce](checks/README.md#check-the-annual-orbit-example) · [Revision history](PROVENANCE.md)
 
 As a dark object passes in front of a star, gravity changes both the star’s brightness and where its image appears. The observer’s annual motion helps weigh the dark object. What if the star itself moves around an unseen companion once a year?
 
@@ -30,17 +84,21 @@ As a dark object passes in front of a star, gravity changes both the star’s br
 
 **Try it.** Download [the offline model](annual.html) and open it locally. Compare either sky coordinate. Choose “Two rotated orbits” to make the radial velocities agree as well. Then move the observer one astronomical unit east. [Why the match works](ANNUAL.md)
 
-## Does this matter on real observations?
+### Does this matter on real observations?
 
 Gaia’s orbit is more complicated. We returned to 93 brightnesses and 89 scan positions of a published event, **GaiaDR4-ULENS-0826**. In a separate finite-data comparison, two models with lens masses of 5.23 and 8.00 solar masses fit closely even at the **same source distance**. Turning the source binary’s orbit on the sky changes the apparent track while preserving its radial velocity.
 
 The [sensitivity study](SENSITIVITY.md) gives the assumptions, tests and limits. The models were chosen to challenge the measurement. That comparison alone did not assign odds. The [eighth edition](WEIGHTS.md) adds a model-dependent estimate of what those odds would need to be. A companion has not been detected.
 
+[Back to the Gaia study guide](#gaia-study-guide)
+
 ---
 
 ## Two lens masses, six identical positions
 
-16 December 2026 • Sixth edition • [How the orbits work](MASSES.md) · [Six visits](SEASONS.md) · [Forecast tables](DR2.md) · [Reproduce](checks/README.md) · [Revision history](PROVENANCE.md)
+**Sixth edition · 16 December 2026**
+
+[How the orbits work](MASSES.md) · [Six visits](SEASONS.md) · [Forecast tables](DR2.md) · [Reproduce](checks/README.md#six-visits-and-two-possible-masses) · [Revision history](PROVENANCE.md)
 
 When a star passes in front of a more distant star, its gravity shifts the image of the background star. The size of that shift can help weigh the foreground star. What happens if the background star is moving around an unseen companion?
 
@@ -52,7 +110,7 @@ When a star passes in front of a more distant star, its gravity shifts the image
 
 The [construction and proof](MASSES.md) explain why the six matches are exact, how the ambiguity generalizes, and when the required orbit is too large. These are calculated examples. We report no new detection or mass measurement.
 
-## What if the forecast moves to another season?
+### What if the forecast moves to another season?
 
 In two model encounters, a revision moves the predicted closest date by about ten months. In one, the original six visits retain almost exactly the same evidence. In the other, two visits become unusable because the stars are too close to separate.
 
@@ -60,9 +118,13 @@ We also compared schedules based on an earlier Gaia forecast with a later revisi
 
 The [earlier forecast table](DR2.md) gives another check anyone can repeat. One treatment of missing or negative parallax recovers all 3,914 tabulated Einstein radii. A different treatment better reproduces 1,726 of the 1,763 affected Earth separations.
 
+[Back to the Gaia study guide](#gaia-study-guide)
+
 ---
 
 ## What can a predicted gravitational lens tell us?
+
+**Fifth edition · 16 December 2026**
 
 When a foreground star moves close to a more distant one on the sky, its gravity shifts the apparent position of the background star. If we can predict when the stars will pass, what could stop us from seeing the shift?
 
@@ -86,9 +148,13 @@ In a [model example](PASSAGE.md), a foreground contribution of about **180 parts
 
 [Read the proof](PASSAGE.md) · [Run the checks](checks/README.md#repeat-the-forecast-comparison) · [How the investigation developed](PROVENANCE.md)
 
+[Back to the Gaia study guide](#gaia-study-guide)
+
 ---
 
 ## How little light can imitate a gravitational lens?
+
+**Fourth edition · 15 December 2026**
 
 [Track and proof](TRACK.md) · [Gaia colour test](COLOUR.md) · [Detector study](EARLY.md)
 
@@ -110,7 +176,13 @@ In each case **one particular visit** was enough to change that answer. On #0834
 
 The mathematical example does not tell us how often two stars vary in this way. The observations leave the cause of the discrepancies open. We report no new lens detection.
 
+[Back to the Gaia study guide](#gaia-study-guide)
+
+---
+
 ## When a Gaia position falls outside its image
+
+**Third edition · 15 December 2026**
 
 **A detector test on 13 comparison stars, and the two published microlensing candidates that led to it**
 
@@ -130,7 +202,13 @@ The disagreement is visible in the effective spacing of the detectors in the ima
 
 [Try to align the strips with one clock](clock.html) · [Explore the original measurements](explore.html) · [Compare a lens with two variable stars](twins.html). Download any HTML file and open it locally. All three work offline.
 
+[Back to the Gaia study guide](#gaia-study-guide)
+
+---
+
 ## How a search for gravitational lensing led here
+
+**First edition · 15 December 2026**
 
 GaiaDR4-ULENS-0834 and GaiaDR4-ULENS-0996 both appeared to brighten early in the mission. The catalogue team already warned that the astrometry was unreliable and that light from Gaia’s other telescope could be involved. [Catalogue §4.5](https://arxiv.org/html/2612.04044v1#S4.SS5) · [ESA validation](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu7var/sec_cu7var_ml/ssec_cu7var_ml_qa.html)
 
@@ -165,7 +243,15 @@ We also searched the [onboard detection records](data/near.csv) for nearby detec
 
 **The simple model has a limited range.** At intermediate separations some visits depart dramatically from a single-star trajectory, including one by 122 mas. The pair formula does not describe all of them. The two stars in a pair need not be gravitationally bound. This check cannot exclude an additional lensing event, establish a new lens, measure a lens mass or give a contamination rate for the catalogue.
 
-### What happened on the original images?
+[Next, inspect the original images](#what-happened-on-the-original-images) · [Back to the Gaia study guide](#gaia-study-guide)
+
+---
+
+## What happened on the original images?
+
+**Second edition · 15 December 2026**
+
+This follow-up returns to the [two stars in the first edition](#how-a-search-for-gravitational-lensing-led-here), GaiaDR4-ULENS-0834 and GaiaDR4-ULENS-0996.
 
 **252 of 393 early detector comparisons fall outside the strip, versus zero of 1,123 later comparisons.** A detector here is one part of a visit. The 50 early visits belong to just two scan groups. The early dates fall in a period already excluded from Gaia’s main astrometric solution. We have not established a cause or a catalogue-wide rate.
 
@@ -179,9 +265,13 @@ On the later close visits we replaced the estimated light of one star with two g
 
 There is another ambiguity even with perfectly measured total light. Two stars moving on straight lines can reproduce the complete brightness and centre-of-light track of a point lens if their brightnesses vary together in a specific way. [Try it](twins.html) or [inspect the construction and its limits](AMBIGUITY.md).
 
+[Back to the Gaia study guide](#gaia-study-guide)
+
+---
+
 ## Challenge the result
 
-Run the offline audit with Python 3.10 or newer.
+From the root of the Gaia branch (`main`), run the offline audit with Python 3.10 or newer. For the latest mass estimates, also [reproduce the probability curves](checks/README.md#how-much-does-an-orbit-change-the-estimate).
 
 ```sh
 python3 -BS checks/replay.py
@@ -190,3 +280,5 @@ python3 -BS checks/replay.py
 The [full reproduction](checks/README.md) starts with ESA’s public files and recomputes the measurements. A useful challenge would measure the two sources’ brightnesses separately at the times of the predicted exchange. For the detector study, test other window classes or an independent calibration of the image origins, with the same time periods and all incomplete visits reported. The [component test](COMPONENT.md) also needs an independently measured profile before a small displacement can be trusted.
 
 Chris Hadad directed the project. OpenAI Codex developed the analysis, software and text and performed internal checks. No external review or priority claim. [AI assistance](AI-ASSISTANCE.md) · [Evidence and limitations](PROVENANCE.md) · [ESA/Gaia/DPAC credits](REFERENCES.md)
+
+[Back to the Gaia overview](#gaia-microlensing) · [Browse all eight editions](#gaia-study-guide) · [Switch to cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)

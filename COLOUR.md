@@ -1,6 +1,8 @@
 # Can one pair of fixed spectra explain the light?
 
-[Research note](README.md) · [Results table](data/colour.csv) · [Reproduce](checks/README.md#repeat-the-three-rate-test) · [Mathematical example](TRACK.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Results table](data/colour.csv) · [Reproduce](checks/README.md#repeat-the-three-rate-test) · [Mathematical example](TRACK.md)
 
 Two stars look like one. Suppose each has a different colour and each can get brighter or dimmer by any amount. How could the light alone contradict that explanation?
 

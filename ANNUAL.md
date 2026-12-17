@@ -1,6 +1,8 @@
 # How an orbit can hide a change of mass
 
-[Project](README.md) · [Interactive example](annual.html) · [Calculation](checks/annual.py) · [A comparison with Gaia](SENSITIVITY.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Interactive example](annual.html) · [Calculation](checks/annual.py) · [A comparison with Gaia](SENSITIVITY.md)
 
 **An ideal observer can see exactly the same brightening and exactly the same image motion for two different lens masses, at every instant.** In one version, the line-of-sight velocities of the two possible background stars agree as well.
 

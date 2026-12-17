@@ -1,6 +1,8 @@
 # How much can an unseen source companion change a lens mass?
 
-[Project](README.md) · [Previous pair of models](SENSITIVITY.md) · [Try the comparison](weights.html) · [Repeat the calculation](checks/README.md#how-much-does-an-orbit-change-the-estimate)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Previous pair of models](SENSITIVITY.md) · [Try the comparison](weights.html) · [Repeat the calculation](checks/README.md#how-much-does-an-orbit-change-the-estimate)
 
 ## From two fits to a distribution of orbits
 

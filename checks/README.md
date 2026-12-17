@@ -1,5 +1,7 @@
 # Reproduce the check
 
+[Gaia guide](../README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
 Run from the repository root with Python 3.10 or newer. The first command is offline and uses only the standard library.
 
 ```sh

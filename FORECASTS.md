@@ -1,6 +1,8 @@
 # Which parallax goes into a microlensing forecast?
 
-[Research note](README.md) · [Eight groups](data/conventions.csv) · [Reproduce from the forecast table](checks/README.md#repeat-the-forecast-comparison)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Eight groups](data/conventions.csv) · [Reproduce from the forecast table](checks/README.md#repeat-the-forecast-comparison)
 
 A foreground star about to pass close to a background star can magnify its light and displace its image. Planning a measurement requires two calculations. **How close will the stars appear? How far will gravity move the image?** The difference in their parallaxes enters both.
 

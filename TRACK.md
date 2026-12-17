@@ -1,6 +1,8 @@
 # How little must two stars change to copy a lens?
 
-[Interactive example](exchange.html) · [Run the checks](checks/exchange.py) · [What the Gaia files show](COLOUR.md) · [Research note](README.md)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[Interactive example](exchange.html) · [Run the checks](checks/exchange.py) · [What the Gaia files show](COLOUR.md)
 
 A single point lens produces a distinctive curve in the sky. Can two unresolved stars travelling in straight lines produce that very curve if they vary in brightness?
 

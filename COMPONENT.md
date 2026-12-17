@@ -1,6 +1,8 @@
 # Can we measure a small movement in a blended image?
 
-[Overview](README.md) · [The coordinate check](WINDOWS.md) · [Reproduce](checks/README.md) · [Eleven trials](data/component.csv)
+[Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+
+[The coordinate check](WINDOWS.md) · [Reproduce](checks/README.md) · [Eleven trials](data/component.csv)
 
 **A fit can respond to a small movement and still give the wrong position.** We tested that distinction on the eleven later close visits in the first note. We knew the two stars, their estimated separation and the exact amount of brightening we added to the target. All eleven visits already had Gaia’s shared-peak warning.
 
