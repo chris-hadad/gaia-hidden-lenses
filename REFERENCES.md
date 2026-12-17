@@ -1,6 +1,8 @@
 # Sources, coordinate order and credit
 
-[Research note](README.md) · [Full DESI acknowledgments](ACKNOWLEDGMENTS.md) · [Reproduction instructions](checks/README.md)
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
+[Full DESI acknowledgments](ACKNOWLEDGMENTS.md) · [Reproduction instructions](checks/README.md)
 
 ## Which coordinates
 

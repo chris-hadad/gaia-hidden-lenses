@@ -1,6 +1,8 @@
 # Reproduce the distance comparison
 
-[Start with the note](../README.md) · [Mathematics](../MATCH.md) · [Credits](../REFERENCES.md) · [Numerical accuracy](../ACCURACY.md)
+[Distance guide](../README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
+[Mathematics](../MATCH.md) · [Credits](../REFERENCES.md) · [Numerical accuracy](../ACCURACY.md)
 
 Use the **cosmology** branch. From a fresh checkout, run the commands below in the directory containing this branch's top-level README. The calculation and tests use only the Python standard library, version 3.10 or newer. They make no network requests. The reference run used Python 3.14.8.
 

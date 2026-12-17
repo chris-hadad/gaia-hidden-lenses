@@ -1,5 +1,7 @@
 # Which measurement could settle this example?
 
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
 The target is the fixed turning history in [the construction](MATCH.md). We allow both full monotone families. In each test the noise is Gaussian with the same known covariance for all histories. We require a false-positive probability of at most 5% under every history that stays on one side. Power is the probability of rejecting those histories when the target generates the measurements. We ask for 80%. These are hypothetical tests. The full survey response, attainable precision and independence of external calibrations would have to be demonstrated before using them for observations.
 
 [Separate measurements](proposals/single.json) · [Paired measurements](proposals/paired.json) · [Proof of power](POWER.md) · [Run the checks](checks/README.md)

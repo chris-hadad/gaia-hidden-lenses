@@ -1,5 +1,7 @@
 # Why the measurement operator changes the verdict
 
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
 **An exact degeneracy disappears and the experiment still
 has almost no power.** In one overlapping example the
 twelve averaged ratios can all agree. Adding the low

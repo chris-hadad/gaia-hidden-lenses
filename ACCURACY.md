@@ -1,5 +1,7 @@
 # What supplies the numerical bounds?
 
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
 Changing a numerical optimizer, or even using one that stops early,
 must leave a valid, possibly wide, bracket. The proposed densities
 and score weights are decimal numbers. Re-evaluate them from scratch.

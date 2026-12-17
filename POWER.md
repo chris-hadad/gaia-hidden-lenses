@@ -1,5 +1,7 @@
 # Checking both signs at once
 
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
 [Design and units](MATCH.md) · [Core proof](GEOMETRY.md) ·
 [Power results](CALIBRATION.md) · [Single measurements](proposals/single.json)
 · [Joint decisions](proposals/paired.json).

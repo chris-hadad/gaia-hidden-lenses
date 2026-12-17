@@ -1,5 +1,7 @@
 # Which distances can a monotone density produce?
 
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
 [Definitions](MATCH.md) · [Score calculations](checks/geometry.py) · [Numerical accuracy](ACCURACY.md)
 
 The [exact copy](MATCH.md#an-explicit-13-row-match) settles the union for the point measurements alone. A separate computation is needed to answer what those distances say about the increasing family or what happens if a measurement changes.

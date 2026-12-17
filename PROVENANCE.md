@@ -1,6 +1,8 @@
 # How the comparison developed
 
-[Research note](README.md) · [Original sources](REFERENCES.md) · [Run the checks](checks/README.md)
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
+[Original sources](REFERENCES.md) · [Run the checks](checks/README.md)
 
 ## First cosmology edition, 17 December 2026
 

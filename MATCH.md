@@ -1,6 +1,8 @@
 # The exact match
 
-[Overview](README.md) · [All monotone histories](GEOMETRY.md) · [Noise and power](CALIBRATION.md) · [Reproduce](checks/README.md)
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
+[All monotone histories](GEOMETRY.md) · [Noise and power](CALIBRATION.md) · [Reproduce](checks/README.md)
 
 The question is whether a particular turn in dark-energy density can be distinguished from **every** history that stays on one side of $`w=-1`$. We use a flat homogeneous background in general relativity with separately conserved matter, radiation and positive dark-energy density. This is a kinematic example. We do not assume a stable field theory for the turning history or its rivals.
 

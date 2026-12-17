@@ -1,5 +1,7 @@
 # Does the copy require an extreme equation of state?
 
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
 **For exact agreement, yes. For losing almost all power at
 the released noise level, no.** This is an additional physical stress
 test prompted by the thin layers in the [exact match](MATCH.md).

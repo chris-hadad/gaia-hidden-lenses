@@ -1,5 +1,7 @@
 # Why one more perfect distance is insufficient
 
+[Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
+
 **For this target, no single extra radial, transverse or
 volume distance at any one redshift from 0 through 2.33
 can deliver .80 power at size .05 with the existing
