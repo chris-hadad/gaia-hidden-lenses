@@ -55,10 +55,19 @@ tfoot td{border:none;text-align:left;color:var(--mute)}
 footer{margin-top:18px}
 @media(max-width:800px){.two{grid-template-columns:1fr;gap:10px}.adjust{padding:10px 0 4px}figure{padding:14px}.results b{font-size:1.15rem}.note{padding:17px}}
 @media(max-width:540px){main{padding:18px 14px 36px}.results{grid-template-columns:1fr 1fr}.results div:first-child{grid-column:1/-1}.results b{font-size:1.24rem}.key{gap:6px 14px}button,select{padding:8px 10px;font-size:.83rem}.choices{gap:7px}.note{padding:15px 12px}table{font-size:.81rem}figure{padding:12px 9px}header{letter-spacing:.1em;font-size:.68rem}h1{font-size:2.3rem}h2{font-size:1.03rem}.fine,figcaption{font-size:.82rem}}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 .9rem;margin-bottom:.8rem;font-size:.875rem}
+nav a{padding:.3rem 0}
+a{color:var(--sea);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
+<nav aria-label="Research guides on GitHub">
+ <span>GitHub</span>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Gaia guide</a>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Switch to cosmology</a>
+</nav>
 <header><span>Astrometric microlensing</span><span>Interactive model</span></header>
 <h1>Two lens masses, six positions</h1>
 <p>A foreground star bends light from a background star. If the background star orbits an unseen companion, two lens masses can give the same six measurements. Move one visit to see where these particular predictions disagree.</p>
@@ -71,12 +80,12 @@ footer{margin-top:18px}
 <div class="two">
   <section class="adjust">
     <div class="labels"><label for="mass">Second lens mass</label><output for="mass" id="massValue">0.40 solar masses</output></div>
-    <input id="mass" type="range" min="40" max="80" step="1" value="40">
+    <input id="mass" type="range" min="40" max="80" step="1" value="40" aria-valuetext="0.40 solar masses">
     <p class="fine">The first model keeps a lens of 0.80 solar masses. The orbits are solved at the original six dates.</p>
   </section>
   <section class="adjust">
     <div class="labels">
-      <div class="choices"><label for="when">Move</label><select id="when" aria-label="Choose a visit"><option value="0">Visit 1</option><option value="1">Visit 2</option><option value="2" selected>Visit 3</option><option value="3">Visit 4</option><option value="4">Visit 5</option><option value="5">Visit 6</option></select></div>
+      <div class="choices"><label for="when">Move</label><select id="when" aria-label="Move a visit"><option value="0">Visit 1</option><option value="1">Visit 2</option><option value="2" selected>Visit 3</option><option value="3">Visit 4</option><option value="4">Visit 5</option><option value="5">Visit 6</option></select></div>
       <output for="days" id="dayValue">Original date</output>
     </div>
     <input id="days" aria-label="Days earlier or later" type="range" min="-90" max="90" step="1" value="0">
@@ -104,7 +113,7 @@ footer{margin-top:18px}
     </tbody>
   </table>
 </div>
-<footer class="fine">A milliarcsecond (mas) is one thousandth of an arcsecond. Both plots subtract the same unlensed reference motion. Differences are first minus second. This example assumes a point lens, fixed distances and ideal two-coordinate measurements of the brighter image. It ignores scheduling and visibility restrictions. Matching these dates does not predict how frequent companions are. The proof and the independent numerical check accompany this diagram.</footer>
+<footer class="fine">A milliarcsecond (mas) is one thousandth of an arcsecond. Both plots subtract the same unlensed reference motion. Differences are first minus second. This example assumes a point lens, fixed distances and ideal two-coordinate measurements of the brighter image. It ignores scheduling and visibility restrictions. Matching these dates does not predict how frequent companions are. See <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/MASSES.md">the proof</a> and <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/checks/README.md#six-visits-and-two-possible-masses">the independent numerical check</a>.</footer>
 <noscript>JavaScript is needed for these local controls. See the static figure and proof instead.</noscript>
 </main>
 <script>
@@ -205,6 +214,8 @@ function draw(){
   const [u,v]=model.values(t),delta=sub(u,v),gap=Math.hypot(...delta);
   ["massValue","second"].forEach(id=>el(id).textContent=mass.toFixed(2)+" solar masses");
   el("dayValue").textContent=days===0?"Original date":Math.abs(days)+" day"+(Math.abs(days)===1?"":"s")+(days<0?" earlier":" later");
+  el("mass").setAttribute("aria-valuetext",el("massValue").textContent);
+  el("days").setAttribute("aria-valuetext",el("dayValue").textContent);
   el("match").setAttribute("aria-pressed",String(enabled));
   el("plain").setAttribute("aria-pressed",String(!enabled));
   el("gap").textContent=show(gap);el("dx").textContent=show(delta[0]);el("dy").textContent=show(delta[1]);

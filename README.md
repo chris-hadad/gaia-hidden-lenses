@@ -237,8 +237,6 @@ The **image samples** help interpret the shifts. The central charge in the narro
 
 The geometry explains the direction and approximate size of repeated shifts in these two examples. All 11 later close visits carry Gaia’s same-peak blend flag. None of their along-scan detector measurements was used in Gaia’s global astrometric solution. A check for disagreement between detectors missed all 11 because a whole visit can move coherently.
 
-Both pairs also appear in Gaia’s joint astrometric solutions. After the first analysis, we used the fixed pair vectors from that table, reversing the direction for #0996. All 11 signs still agree. Median errors fall to 0.535 and 0.464 mas. These solutions share mission observations. [Exact comparison](WINDOWS.md#the-later-visits-and-a-different-pair-solution)
-
 We also searched the [onboard detection records](data/near.csv) for nearby detections through the other telescope. One of 50 early close visits and none of the 11 later ones met our wider proximity rule. A missing detection cannot rule out stray light, a fainter source or an earlier loss. Both effects can coexist.
 
 **The simple model has a limited range.** At intermediate separations some visits depart dramatically from a single-star trajectory, including one by 122 mas. The pair formula does not describe all of them. The two stars in a pair need not be gravitationally bound. This check cannot exclude an additional lensing event, establish a new lens, measure a lens mass or give a contamination rate for the catalogue.
@@ -252,6 +250,8 @@ We also searched the [onboard detection records](data/near.csv) for nearby detec
 **Second edition · 15 December 2026**
 
 This follow-up returns to the [two stars in the first edition](#how-a-search-for-gravitational-lensing-led-here), GaiaDR4-ULENS-0834 and GaiaDR4-ULENS-0996.
+
+Both pairs also appear in Gaia’s joint astrometric solutions. After the first analysis, we used the fixed pair vectors from that table, reversing the direction for #0996. All 11 signs still agree. Median errors fall to 0.535 and 0.464 mas. These solutions share mission observations. [Exact comparison](WINDOWS.md#the-later-visits-and-a-different-pair-solution)
 
 **252 of 393 early detector comparisons fall outside the strip, versus zero of 1,123 later comparisons.** A detector here is one part of a visit. The 50 early visits belong to just two scan groups. The early dates fall in a period already excluded from Gaia’s main astrometric solution. We have not established a cause or a catalogue-wide rate.
 

@@ -77,10 +77,19 @@ svg text{font-size:16px}
 .result div:last-child{grid-column:span 2}
 .notes p,table{font-size:.86rem}
 }
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 .9rem;margin-bottom:.8rem;font-size:.875rem}
+nav a{padding:.3rem 0}
+a{color:var(--sea);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
+<nav aria-label="Research guides on GitHub">
+ <span>GitHub</span>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Gaia guide</a>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Switch to cosmology</a>
+</nav>
 <header><span>Astrometric microlensing</span><span>Synthetic example</span></header>
 <h1>Can one light curve hide two masses?</h1>
 <p class="lead">Compare a lens of five solar masses with a second lens whose mass you choose. An orbit of the background star can cancel the change in its apparent path. Try removing the orbit, then view the same event from farther east.</p>
@@ -131,7 +140,7 @@ svg text{font-size:16px}
    </tbody>
   </table>
 </section>
-<footer>¹ The primary star’s semimajor axis about the system centre. Each primary has one solar mass. Both models assume equal apparent baseline brightness, dark companions and the same foreground path. The observer moves on an ideal annual ellipse. A displaced observer follows a translated path. The calculation includes orbital light times and omits other changes in brightness, perspective and finite stellar size. No observations are shown.</footer>
+<footer>¹ The primary star’s semimajor axis about the system centre. Each primary has one solar mass. Both models assume equal apparent baseline brightness, dark companions and the same foreground path. The observer moves on an ideal annual ellipse. A displaced observer follows a translated path. The calculation includes orbital light times and omits other changes in brightness, perspective and finite stellar size. No observations are shown. <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/ANNUAL.md">Read the annual orbit calculation</a>.</footer>
 </main>
 <script>
 "use strict";

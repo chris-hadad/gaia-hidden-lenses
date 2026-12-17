@@ -41,7 +41,7 @@ section,aside{padding:21px 23px}
 .key .inside::before{background:var(--green);border-radius:50%}.key .outside::before{background:var(--orange);border-radius:2px}
 .key .bg::before{background:#e4f2ec;border:1px solid #a7cbc1;width:16px}
 .note{font-size:14px;margin:9px 0 0}
-label{display:block;margin-top:15px}output,dd{font-variant-numeric:tabular-nums}
+.setting{margin-top:15px;font-size:15px;font-weight:650}output,dd{font-variant-numeric:tabular-nums}
 output{float:right;color:var(--green)}input{width:100%;display:block;margin:12px 0 9px;accent-color:var(--green)}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 aside p{font-size:16px}dl{font-size:15px;margin:20px 0 5px}
@@ -52,10 +52,19 @@ dl div{border-top:1px solid var(--line);display:flex;justify-content:space-betwe
 footer{margin:17px 2px 0}code{font-size:.95em}
 @media(max-width:830px){.layout,.reason{grid-template-columns:1fr}.reason{gap:12px}.row{height:38px}main{max-width:650px}}
 @media(max-width:460px){main{padding:16px 12px 28px}body{font-size:16px}section,aside{padding:15px 13px}.row{grid-template-columns:38px 1fr 55px;font-size:13px}.direction{font-size:12px;margin:0 54px 0 38px}.key{font-size:13px;gap:4px 10px}button{font-size:14px;padding:7px 10px}.choice{gap:6px}dl{font-size:14px}.eyebrow{font-size:11px}.row{height:35px}}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 .9rem;margin-bottom:.8rem;font-size:.875rem}
+nav a{padding:.3rem 0}
+a{color:var(--green);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
+<nav aria-label="Research guides on GitHub">
+ <span>GitHub</span>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Gaia guide</a>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Switch to cosmology</a>
+</nav>
 <header>
 <div class="eyebrow">A model of a Gaia observation &nbsp; / &nbsp; Synthetic data</div>
 <h1>Can one clock align nine strips?</h1>
@@ -79,8 +88,10 @@ footer{margin:17px 2px 0}code{font-size:.95em}
 <aside class="panel">
 <h2>Adjust the clock</h2>
 <p id="intro"></p>
-<label>Offset <output id="aText" for="offset"></output><input type="range" min="-6" max="6" step="any" value="0" id="offset"></label>
-<label>Rate change <output id="bText" for="rate"></output><input type="range" min="-1350" max="1350" step="any" value="0" id="rate"></label>
+<div class="setting"><label for="offset">Offset</label> <output id="aText" for="offset"></output>
+<input type="range" min="-6" max="6" step="any" value="0" id="offset"></div>
+<div class="setting"><label for="rate">Rate change</label> <output id="bText" for="rate"></output>
+<input type="range" min="-1350" max="1350" step="any" value="0" id="rate"></div>
 <div class="controls"><button id="solve">Best possible fit</button><button id="reset">Reset clock</button></div>
 <dl>
 <div><dt>Outside the strip</dt><dd id="outside"></dd></div>
@@ -100,7 +111,7 @@ footer{margin:17px 2px 0}code{font-size:.95em}
 <p>Draw a line between any two markers on a graph of offset against time. The vertical distance of a third marker from that line cannot change under a clock adjustment. A bend forces some error to remain, even when every marker is inside its strip.</p>
 </div>
 </section>
-<footer>This example uses invented readout intervals inspired by the Gaia detector comparison. One sample spans about 59 milliarcseconds. The calculation is an exercise in coordinate consistency. It does not measure a star’s motion. See EARLY.md for the observations and ESA/Gaia/DPAC credits.</footer>
+<footer>This example uses invented readout intervals inspired by the Gaia detector comparison. One sample spans about 59 milliarcseconds. The calculation is an exercise in coordinate consistency. It does not measure a star’s motion. See <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/EARLY.md">EARLY.md</a> for the observations and <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/REFERENCES.md">ESA/Gaia/DPAC credits</a>.</footer>
 <noscript>Open this file with JavaScript enabled to try the clock fits.</noscript>
 </main>
 <script>
@@ -148,6 +159,8 @@ function draw(){
   el("intro").textContent=messages[mode];
   el("aText").textContent=signed(a,2)+" samples";
   el("bText").textContent=signed(b,1)+" ppm";
+  el("offset").setAttribute("aria-valuetext",el("aText").textContent);
+  el("rate").setAttribute("aria-valuetext",signed(b,1)+" parts per million");
   el("left").textContent="−"+extent;
   el("right").textContent="+"+extent;
   d.forEach((v,j)=>{

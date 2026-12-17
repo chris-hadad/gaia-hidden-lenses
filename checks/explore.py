@@ -25,7 +25,7 @@ button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--i
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
 .grid>*{min-width:0}#chart{margin-top:16px}
 svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font-family:inherit}
-label{display:block;font-weight:600;font-size:15px}input{width:100%;accent-color:var(--accent)}
+label,.angle{font-weight:600;font-size:15px}input{width:100%;accent-color:var(--accent)}
 .reading{font-size:26px;letter-spacing:-.02em;font-weight:650;font-variant-numeric:tabular-nums}
 small,footer{font-size:14px;color:var(--muted)}.legend{margin:4px 0 10px;font-size:14px}
 .green{color:var(--accent)}.rust{color:var(--signal)}
@@ -33,10 +33,19 @@ table{font-size:15px;font-variant-numeric:tabular-nums;border-collapse:collapse;
 th,td{text-align:right;border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
 th{position:sticky;top:0;background:#ecf2ee}th:first-child,td:first-child{text-align:left}
 .scroller{overflow:auto;max-height:325px;border:1px solid var(--line);margin:16px 0}
-a{color:var(--accent)}footer{padding:6px 3px}
+footer{padding:6px 3px}
 @media(max-width:720px){.grid{grid-template-columns:1fr;gap:10px}main{padding-top:18px}body{font-size:16px}.card{margin-top:14px}}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 .9rem;margin-bottom:.8rem;font-size:.875rem}
+nav a{padding:.3rem 0}
+a{color:var(--accent);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 <main>
+<nav aria-label="Research guides on GitHub">
+ <span>GitHub</span>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Gaia guide</a>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Switch to cosmology</a>
+</nav>
 <header><p class="kicker">Gaia DR4 &nbsp; / &nbsp; 15 December 2026</p>
 <h1>Two stars in a Gaia scan</h1>
 <p>When Gaia measures along one direction, two stars can project onto almost the same spot. Rotate that direction to see the effect, then compare it with the released measurements.</p></header>
@@ -50,7 +59,7 @@ a{color:var(--accent)}footer{padding:6px 3px}
 </div><div>
 <h2>Rotate the scan</h2>
 <p>The stars stay fixed in this illustration. The dashed lines project their positions onto the scan axis.</p>
-<label for="angle">Angle from the pair’s perpendicular · <output id="deg"></output></label>
+<div class="angle"><label for="angle">Angle from the pair’s perpendicular</label> · <output id="deg" for="angle"></output></div>
 <input id="angle" type="range" min="-90" max="90" step=".25" value="5">
 <div class="reading" id="offset"></div>
 <p id="explain" aria-live="polite"></p>
@@ -71,7 +80,7 @@ a{color:var(--accent)}footer{padding:6px 3px}
 <small>Day = BJD(TCB) − 2455197.5. Signed positions are in mas. Predictions are shown only for close angles. G flux, astrometric-field charge (AF) and Sky Mapper charge (SM) are ratios to separate baselines. A dash marks a missing measurement. The charge ratios are uncalibrated.</small>
 </section>
 <footer><p>These are two previously flagged cases. The original test required G-band repeats in both cases. It failed because all six later close visits to #0996 lack matching G measurements. The position-only follow-up was added after seeing this gap.</p>
-<p>Chris Hadad directed this AI-assisted study. Derived from ESA/Gaia/DPAC, Gaia DR4, under <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/">CC BY-NC 3.0 IGO</a>. <a href="https://github.com/chris-hadad/gaia-hidden-lenses">Methods, credits, limitations and code</a>.</p></footer>
+<p>Chris Hadad directed this AI-assisted study. Derived from ESA/Gaia/DPAC, Gaia DR4, under <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/">CC BY-NC 3.0 IGO</a>. <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/METHODS.md">Methods</a> · <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/REFERENCES.md">Credits</a> · <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/PROVENANCE.md">Limitations</a> · <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/checks/README.md">Code</a>.</p></footer>
 </main>
 <script>
 const data=__DATA__, el=id=>document.getElementById(id);
@@ -84,6 +93,7 @@ function draw(){
  let a=key==='0834'?611.5:397.4, q=10**(-.4*(key==='0834'?.2:.12)), d=a*u;
  el('separation').textContent='Catalogue separation ≈ '+Math.round(a)+' mas';
  el('deg').textContent=num(angle)+'°';
+ el('angle').setAttribute('aria-valuetext',num(angle)+' degrees');
  el('offset').textContent=num(d,1)+' mas projected';
  el('explain').textContent=Math.abs(d)<=95?'If the light merges, the position moves by about '+num(d*q/(1+q),1)+' mas along the scan.':Math.abs(d)<300?'Intermediate separation. A single blended position is unreliable here.':'These stars project far apart. We use later visits like these to fit the reference motion.';
  let out=line(220-149*u,158-149*v,220+149*u,158+149*v,'#182e3a','stroke-width="2"');

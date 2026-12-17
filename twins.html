@@ -15,7 +15,7 @@ h2{font-size:clamp(25px,3.5vw,34px)}p{margin:4px 0 14px;color:var(--muted);max-w
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 section,.controls{background:white;border:1px solid var(--line);border-radius:12px;padding:21px 24px}
 .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 30px;margin:22px 0 17px}
-label{display:block;font-size:15px;font-weight:600}output{float:right;font-variant-numeric:tabular-nums;color:var(--teal)}
+label,output{font-size:15px;font-weight:600}output{float:right;font-variant-numeric:tabular-nums;color:var(--teal)}
 input[type=range]{display:block;width:100%;margin:11px 0 5px;accent-color:var(--teal)}button,select{border:1px solid #9eb4ae;padding:6px 12px;background:white;font:inherit;color:var(--ink);border-radius:6px;cursor:pointer}button:hover{background:#edf6f2}
 :focus-visible{outline:3px solid #26708d;outline-offset:3px}
 .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px 13px;align-items:center;font-size:15px}
@@ -29,17 +29,29 @@ dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap
 .summary b{color:var(--ink)}strong{color:var(--ink)}.readout{font-size:19px}
 @media(max-width:760px){main{padding:17px 13px 28px}body{font-size:16px}.grid,.summary,.controls{grid-template-columns:1fr}.controls,section{padding:16px}.intro{min-height:0}.summary{gap:5px}.actions{gap:10px}.actions label{width:100%}#reset{margin-left:0}}
 @media(max-width:380px){dl div{font-size:14px}.actions{font-size:14px}.actions label{font-size:14px}}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 .9rem;margin-bottom:.8rem;font-size:.875rem}
+nav a{padding:.3rem 0}
+a{color:var(--teal);text-underline-offset:.18em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style>
 <main>
+<nav aria-label="Research guides on GitHub">
+ <span>GitHub</span>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Gaia guide</a>
+ <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Switch to cosmology</a>
+</nav>
 <header>
 <p class="eyebrow">An idealized experiment &nbsp; / &nbsp; astrometric microlensing</p>
 <h1>Two skies, one measured track</h1>
 <p>A lens splits the light of one star into two images. Two unlensed stars can produce the same total light and centre of light if they vary together in just the right way. Move through the event or turn the scan direction to see which measurement can tell them apart.</p>
 </header>
 <div class="controls">
-<label>Time from peak <output id="tVal" for="t"></output><input id="t" type="range" min="-3" max="3" step=".01" value=".75"></label>
-<label>Closest approach <output id="uVal" for="u"></output><input id="u" type="range" min=".1" max="1" step=".01" value=".5"></label>
-<label>Scan angle <output id="pVal" for="p"></output><input id="p" type="range" min="-180" max="180" step="1" value="90"></label>
+<div><label for="t">Time from peak</label> <output id="tVal" for="t"></output>
+<input id="t" type="range" min="-3" max="3" step=".01" value=".75"></div>
+<div><label for="u">Closest approach</label> <output id="uVal" for="u"></output>
+<input id="u" type="range" min=".1" max="1" step=".01" value=".5"></div>
+<div><label for="p">Scan angle</label> <output id="pVal" for="p"></output>
+<input id="p" type="range" min="-180" max="180" step="1" value="90"></div>
 <div class="actions">
 <label>Relative speed <select id="k"><option value=".5">Half</option><option value="1">Equal</option></select></label>
 <button id="peak">At peak</button><button id="wing">Other wing</button><button id="reset">Reset</button>
@@ -66,6 +78,7 @@ dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap
 <footer>
 Time is in Einstein crossing times. Closest approach is in Einstein radii. The radius is fixed at 4 milliarcseconds (mas).
 The lens-to-source vector points east with increasing time and has a constant north component. Scan angle runs from north through east. Relative speed compares the two stars’ separation rate with the lens-to-source motion. This example uses the full light, without cropping or noise. The tuned brightness laws show a possible ambiguity. Their frequency in the sky is unknown.
+<a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/AMBIGUITY.md">How the two tracks coincide</a>.
 </footer>
 </main>
 <script>
@@ -111,6 +124,9 @@ function components(name,m,colour,labels){
 function draw(){
   const t=+el("t").value,b=+el("u").value,p=+el("p").value,k=+el("k").value;
   el("tVal").textContent=fixed(t,2);el("uVal").textContent=fixed(b,2);el("pVal").textContent=fixed(p,0)+"°";
+  el("t").setAttribute("aria-valuetext",el("tVal").textContent+" Einstein crossing times");
+  el("u").setAttribute("aria-valuetext",el("uVal").textContent+" Einstein radii");
+  el("p").setAttribute("aria-valuetext",fixed(p,0)+" degrees");
   const [a,d]=scene(t,b,p,k);
   components("lens",a,"#00695b",["+","−"]);components("blend",d,"#a13d18",["1","2"]);
   const X=u=>231+57*u,Y=y=>125-56*y;
