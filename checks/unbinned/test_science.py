@@ -59,6 +59,21 @@ class Science(unittest.TestCase):
         self.assertRaises(ValueError, laws[1].weigh, scenario(rho=0.2))
         self.assertRaises(ValueError, laws[0].weigh, scenario(step=0.04, random=0.02))
 
+    def test_tied_order(self):
+        from free import clip
+
+        z = np.array([0.05, 0.05, 0.07, 0.15, 0.35])
+        a = clip(z, np.array([1.0, -1.0, 0.0, 1.0, -1.0]))
+        b = clip(z, np.array([-1.0, 1.0, 0.0, 1.0, -1.0]))
+        np.testing.assert_array_equal(a[:3], [1.0, -1.0, 0.0])
+        np.testing.assert_array_equal(b[:3], [0.0, 0.0, 0.0])
+
+    def test_single_power(self):
+        from independent import single_power
+
+        self.assertAlmostEqual(single_power(float(a.NEED), {"power": 0.8}), 0.80001, 10)
+        self.assertRaises(ValueError, single_power, float(a.NEED), {"power": 0.799})
+
     def test_signed_weights(self):
         z = np.linspace(0.003, 2.26, 151)
         s = np.where(z <= 0.2, 1.0, -1.0)

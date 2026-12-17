@@ -102,11 +102,12 @@ def full(folder):
         and 0.805 < scores["all-spline-0.004-0.0-matter-release-0.0"]["lower"]
         and 0.851 < scores["near-spline-0.01-0.0-matter-release-0.0"]["lower"]
         and 0.860 < scores["near-spline-0.004-0.0-matter-release-arbitrary"]["lower"]
-        and 0.931
-        > json.loads(regular(HERE / "histories.json"))["near-baseline"]["up"]["full"][
-            "power"
-        ]
-        + 0.00001,
+        and pairs["single_caps"]["near-baseline"] < 0.931
+        and pairs["single_caps"]["all-baseline"] < 0.931
+        and pairs["single_caps"]["low-baseline"] < 0.926
+        and pairs["single_caps"]["first-baseline"] < 0.931
+        and pairs["single_caps"]["all-broad"] < 0.123
+        and pairs["single_caps"]["all-narrow"] < 0.381,
         "printed comparisons",
     )
     return dict(

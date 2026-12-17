@@ -6,7 +6,7 @@ from reference import bao
 
 def clip(z, s):
     # Project the cumulative coefficients on the required sign cone.
-    idx = np.argsort(z)
+    idx = np.argsort(z, kind="stable")
     x = z[idx]
     y = s[idx]
     for g in [x <= 0.1, (x > 0.1) & (x <= 0.2)]:

@@ -184,6 +184,13 @@ def mirrored(G, weights):
     )
 
 
+def single_power(dist, record):
+    # The one-sided Gaussian power bound uses a separately integrated distance.
+    value = math.erfc((1.6448536269514727 - dist) / math.sqrt(2)) / 2
+    require(abs(record["power"] - value) < 1e-8, "stored single-rival probability")
+    return min(1.0, value + 1e-5)
+
+
 def recheck():
     ids, z, p, c = original()
     allrows = json.loads(regular(HERE / "histories.json"))
@@ -192,6 +199,7 @@ def recheck():
     err = 0.0
     dualerr = 0.0
     lost = {}
+    caps = {}
     for key, k in all_masks(ids, z).items():
         zz = np.array(z)[k]
         C = c[np.ix_(k, k)]
@@ -215,7 +223,11 @@ def recheck():
                         err = max(
                             err, abs(dist - ref["distance"]), abs(step - ref["delta"])
                         )
+                        bound = single_power(dist, ref)
+                        if form == "full":
+                            caps[name] = min(caps.get(name, 1.0), bound)
                         if form == source:
+                            single_power(dist, row)
                             err = max(err, abs(dist - row["distance"]))
                         results[sign, source, form] = vector
                         norms[form] = dist**2
@@ -256,4 +268,5 @@ def recheck():
         max_pair_error=err,
         max_dual_error=dualerr,
         squared_loss=lost,
+        single_caps=caps,
     )

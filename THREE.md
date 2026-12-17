@@ -14,7 +14,7 @@ Take the candle observations relative to the target. Use the following three sca
 2. A score above .15 testing the increasing family.
 3. A score with **separate zero sums** below or at .10 and above .10 testing the decreasing family. Its early and late signs obey the prefix and suffix conditions proved below.
 
-The last two weights come from applying the appropriate marginal precision to a synthetic difference after removing nuisance columns. The third starts with the marginal through .80 and adjusts cumulative signs. [Construction and rounding](checks/unbinned/certified.py) specify their actual weights on the whole vector, in integer units of $10^{-9}$, verified before use. Sums are exact, including after the sign repair. No claim of a minimum number. The test also uses the 13 acoustic ratios and the independent matter reading. These remain available under every compression compared here.
+The last two weights come from applying the appropriate marginal precision to a synthetic difference after removing nuisance columns. The third starts with the marginal through .80 and adjusts cumulative signs. [Construction and rounding](checks/unbinned/certified.py) specify their actual weights on the whole vector, in integer units of $10^{-9}$, verified before use. Sums are exact, including after the sign repair. Tied redshifts are processed in the original file order. No claim of a minimum number. The test also uses the 13 acoustic ratios and the independent matter reading. These remain available under every compression compared here.
 
 ## Turning a smooth function into an ordered problem
 
