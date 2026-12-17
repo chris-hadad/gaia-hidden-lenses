@@ -2,14 +2,40 @@
 
 **Branch `cosmology`** · **[Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)**
 
-[Calculator](#try-the-two-histories) · [What helps](#what-additional-information-could-help) · [Limits](#what-this-tells-us-about-the-sky) · [Checks](checks/README.md)
+[Try the redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
 
 **When can different explanations fit the same measurements?**
 
-- **Cosmology forecast.** [Two histories of dark energy](MATCH.md) predict **exactly the same 13 distance ratios**. Only one density rises and then falls. This idealized test uses synthetic distances at DESI redshifts.
+- **Cosmology forecast.** [Two histories of dark energy](MATCH.md) predict **exactly the same 13 acoustic distance ratios**. Adding relative supernova distances [breaks the exact match](SUBSETS.md). Can we still tell them apart at the reported noise levels?
 - **Gaia observations.** [Two models of one event](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/SENSITIVITY.md) fit closely with lenses weighing **5.23 and 8.00 times the Sun’s mass**. Both assume an unseen companion to the background star. Neither confirms one.
 
 On GitHub, open the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/cosmology). Choose `main` for Gaia or `cosmology` for distances.
+
+## Which three distances matter?
+
+**Second edition · 17 December 2026**
+
+Imagine that the density of dark energy rose and then fell as we looked further into the past. A supernova whose brightness has been standardized can tell us about the **shape** of the distance curve even when we don’t know its absolute brightness. Redshift tells us where on that curve to look.
+
+Take 22 redshifts from the [Union3.1 supernova analysis](REFERENCES.md#relative-supernova-distances) and predict ideal distances for one history with a turn. Out of **1,540 ways to pick three**, only two rule out every history in which the density falls or stays flat. Both use the nearest and furthest points. The third is at redshift 0.10 or 0.15. Two particular choices of **sixteen** still allow a perfect match.
+
+**Try it.** Save [the redshift explorer](candles.html) using **Download raw file** and open the saved file in a browser. Or [download this branch as a ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/cosmology.zip) and open `candles.html`. It works offline.
+
+1. Switch between **Three that rule it out** and **Three that fit**. Only the furthest point changes.
+2. Select **Four together**. Remove any one and the others can be matched. A different brightness adjustment works each time.
+3. Choose **Sixteen that fit**. Add any point. [Why the endpoints decide all 4,194,303 selections](SUBSETS.md).
+
+Even all 22 distances can be copied by a history in which the density only **increases** with redshift. The acoustic measurements can exclude that direction. The two kinds of measurement complement each other.
+
+## How much survives the noise?
+
+We limited false alarms to 5% against **both** directions and asked for an 80% chance of recognizing the chosen turn. That probability is called power. When the matter coefficient is allowed to range from 0.280 to 0.310, the best possible power is only **11.11–11.36%**. Even a separate, precise measurement of matter in one fixed-ruler model gets us to **77.88–78.31%**. The last small gap matters because the same rule must work against every rival.
+
+![Guaranteed and maximum power in six assumed experiments. Both uncalibrated designs are below 33 percent. The calibrated designs straddle the 80 percent goal, with only exact knowledge of the matter coefficient clearing it.](power.png)
+
+In that fixed-ruler example a further independent absolute distance at redshift 0.05 with 2.7% uncertainty would suffice. Allow just 0.004 magnitude of calibration error between nearby and more distant supernovae, and the same 2.7% measurement is too noisy. [What accuracy would be enough?](FORECAST.md#what-a-low-redshift-anchor-must-do)
+
+These are synthetic predictions at published redshifts, with reported errors used as a hypothetical noise model. **We did not fit the measured distances.** This example cannot say whether dark energy has actually crossed the boundary. [How the brightness offset works](CANDLES.md) · [What can hide between the measurements](SYSTEMATICS.md) · [Test against all histories](SHAPE-TESTS.md) · [Joint power proof](JOINT-TEST.md)
 
 ## Can thirteen distances hide a turn in dark energy?
 
@@ -50,7 +76,7 @@ The real measurement also averages information over redshift. In one [overlappin
 
 We set a goal of an 80% chance of detecting the turn if the turning model is true, with at most a 5% chance of falsely reporting a turn for any of the alternatives.
 
-[One more perfect distance](ONE-MORE.md) cannot deliver 80% power for this example at the existing errors, even if we choose where to put it anywhere from redshift 0 to 2.33. Knowing the matter density exactly also falls short on its own.
+[One more perfect distance](ONE-MORE.md) cannot deliver 80% power for this example at the existing errors, even if we choose where to put it anywhere from redshift 0 to 2.33. Knowing the matter density exactly also falls short with those 13 ratios alone. The [second edition](FORECAST.md) adds an entire relative distance curve.
 
 Two independent kinds of calibration can complement each other. In the fixed-ruler forecast, a 0.5% measurement of inverse expansion today and a separate matter constraint put the best possible power between **87.48% and 88.19%**. A second forecast allows the ruler to vary with two correlated density estimates. [What those numbers require](CALIBRATION.md) · [How the power bounds work](POWER.md)
 
@@ -64,8 +90,9 @@ From the root of the `cosmology` branch, run the example offline with Python 3.1
 
 ```sh
 python3 -BS checks/replay.py
+python3 -BS checks/candle_forecast.py
 ```
 
-The default run uses the paper's rounded errors for noisy comparisons. The [full check](checks/README.md#replay-with-the-release-covariance) uses two original files from the public likelihood release. The differences between the two versions matter. [Measurement conventions](REFERENCES.md) · [Numerical bounds](ACCURACY.md) · [Research history and AI contributions](PROVENANCE.md)
+The first command uses rounded paper errors for the original acoustic comparison. The second verifies the entire subset census on the rounded redshift grid. The [acoustic release check](checks/README.md#replay-with-the-release-covariance) needs two original files. The [full candle forecast](checks/README.md#the-candle-forecast) needs two more. The differences between the two acoustic noise models matter. [Measurement conventions](REFERENCES.md) · [Numerical bounds](ACCURACY.md) · [Research history and AI contributions](PROVENANCE.md)
 
 [Back to the cosmic distances overview](#cosmic-distances) · [Switch to Gaia microlensing (`main`)](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)

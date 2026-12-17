@@ -14,6 +14,18 @@ The separate increasing-family analysis uses an ordered list of effective densit
 
 We used numerical optimization to propose histories and score directions. An optimizer's stopping criterion cannot certify the result. The [reader](checks/README.md) starts from [explicit proposals](proposals) and evaluates the feasibility, support and probability bounds. The separate numerical solution of the smooth example uses the scale factor and Simpson integration. The checks verify calculations on the same assumptions. They cannot validate the response of a real survey to every allowed history.
 
+## Second cosmology edition, 17 December 2026
+
+The first example left a concrete question. Could the shape of a standardized supernova distance curve break the ambiguity in the acoustic ratios without a known absolute brightness? Before retrieving the numerical supernova summaries, we fixed the synthetic target, full comparison families, two matter ranges, release and allowed columns, covariance and offset checks, 5% false-alarm limit, 80% power goal, calibration laws, bias scales and input restrictions. The papers and public release descriptions were already known. We used no measured magnitude or acoustic central value to select or fit a model.
+
+The exact classification of all redshift subsets grew out of checking a three-distance obstruction. The four outside indices decide the comparison for these locations and target. The sharp error radius, smooth interpolation examples, rotated Gaussian tests and refined precision thresholds are follow-up calculations on the same synthetic question. Threshold refinements and the split between improving the acoustic and supernova errors were informed by the forecasts. They do not constitute independent experiments on the sky.
+
+### Checks of the second edition
+
+We re-evaluated the released matrices in both orders and profiled the offset in several ways. One numerical search proposed ordered histories and score coefficients. An independent calculation integrated in scale factor, read the acoustic rows in file order and used the other supernova format. It agreed on the 188 single-rival distances to within two billionths of a noise unit, including printed rounding. A second Gaussian integration in another orientation landed inside all 16 two-rival enclosures.
+
+The full rule was checked numerically on 3,516 pairs of boundaries, 3,456 combinations of test and adverse profile and 262,144 synthetic observations per selected noise design. Several profiles recur under different designs. The simulations are checks on implementation, without any claim of proof by counting. The [public reader](checks/README.md#the-candle-forecast) rechecks the mathematical bounds from the actual histories and inequalities. It omits the original numerical optimizer and simulation runs.
+
 ## Contributions
 
 Chris Hadad commissioned this research, requested independent checks and a reproducible public record, and controls publication decisions. OpenAI Codex developed the analysis, wrote and ran the software, and prepared the text and illustrations. These are AI-assisted research products.
@@ -22,4 +34,6 @@ A separate Codex review first suggested the decreasing-density counterexample fo
 
 Internal Codex review led to explicit treatment of exact calibration, the shared ruler and correlated-row marginalization. Further review identified the joint early-curve contrast and the free-magnitude rescaling, the need for conditional error bars with shared noise, and one inward-rounded lower bound in the difference experiment. The reader uses the corrected bound. We claim no independent human replication, peer review or priority.
 
-The survey analysis and measurements are the work of the [DESI Collaboration and contributing authors](REFERENCES.md). The illustrative target, rivals, noise comparisons and their interpretation here are our own responsibility.
+For the second edition, an independent Codex analysis of the abstract ordered-integral problem suggested the scaling reduction, the logarithmic tail problem and a way to separate cumulative logarithms using convexity. The main analysis developed the subset census, ordered support bounds, calibration and bias prices, joint decision rule, verification and illustrations. A separate pre-analysis review led to stricter input masking, full row validation, explicit treatment of a second free nuisance and a common target for the two-rival bound.
+
+The survey analyses and measurements are the work of the [DESI Collaboration, Union3.1 team and contributing authors](REFERENCES.md). The illustrative target, rivals, noise comparisons and their interpretation here are our own responsibility.

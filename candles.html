@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can three distances beat sixteen? · Cosmic distances</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8faf9;--card:#fff;--ink:#143444;--soft:#466372;--rule:#cbdada;--teal:#006b63;--pale:#e3f4f0;--amber:#a7401d;--tint:#fff0e6;--link:#11598c;--focus:#884283}
+@media(prefers-color-scheme:dark){
+:root{--paper:#10222b;--card:#142d37;--ink:#eff6fa;--soft:#b7cdd7;--rule:#45616d;--teal:#80e2cd;--pale:#1b4140;--amber:#ffb38e;--tint:#422f29;--link:#96cfff;--focus:#f9b0f3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:24px clamp(12px,4vw,44px) 44px}
+nav,footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:.89rem}
+nav{padding-bottom:17px;border-bottom:1px solid var(--rule)}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+nav a{font-weight:620}
+header{margin-block:27px 17px}
+h1,h2,p{margin:0}
+h1{font:600 clamp(32px,5vw,49px)/1.08 Georgia,serif;letter-spacing:-.023em;margin:8px 0 12px}
+p{max-width:82ch}
+h2{font-size:1.08rem;line-height:1.33}
+.eyebrow{color:var(--teal);text-transform:uppercase;font-size:12px;font-weight:730;letter-spacing:.11em}
+.mute,small,footer,.detail{color:var(--soft)}
+.detail,small{font-size:.875rem}
+button{background:var(--card);color:var(--ink);border:1px solid var(--rule);font:inherit;font-size:.91rem;min-height:42px;padding:8px 13px;border-radius:8px;cursor:pointer;font-variant-numeric:tabular-nums}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{color:var(--teal);background:var(--pale);border-color:var(--teal);font-weight:670}
+.actions{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 17px}
+.actions button:last-child{margin-left:auto}
+#outcome{--tone:var(--teal);--wash:var(--pale);display:grid;grid-template-columns:1fr 1.08fr;gap:20px;padding:20px 22px;background:var(--wash);border-radius:10px;border-left:4px solid var(--tone)}
+#outcome[data-result=excluded]{--tone:var(--amber);--wash:var(--tint)}
+#answer{font-size:1.21rem;color:var(--tone);margin:0 0 7px}
+#summary{font-size:.94rem}
+#ruler{align-self:center;display:grid;gap:7px;min-width:0}
+.cap{display:flex;justify-content:space-between;align-items:baseline;font-size:.92rem;gap:10px}
+.cap strong{font-variant-numeric:tabular-nums}
+.track{height:46px;position:relative;margin:0 3px}
+.tick{position:absolute;top:26px;font-size:.77rem;font-variant-numeric:tabular-nums;color:var(--soft)}
+#left{left:0}#right{right:0}
+.track::before{content:"";position:absolute;left:0;right:0;top:16px;height:1px;background:var(--soft)}
+#span{position:absolute;top:13px;height:7px;background:var(--tone)}
+.mark{position:absolute;color:var(--tone);font-size:0;top:5px;height:23px;border-left:3px solid;transform:translateX(-1px)}
+#last{border-left:3px dashed}
+.track span[hidden]{display:none}
+.legend{font-size:.83rem;color:var(--soft)}
+#context{margin-top:9px;font-size:.91rem;color:var(--soft)}
+#ruler[hidden]{display:none}
+.band{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:26px 0 10px}
+#total{font-variant-numeric:tabular-nums;color:var(--teal);font-weight:660}
+#picks{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:7px;margin:13px 0 10px}
+#picks button{display:flex;flex-direction:column;align-items:center;padding:6px 1px;font-size:clamp(12px,1.34vw,14px);gap:2px;line-height:1.48}
+#picks span{color:var(--soft);font-size:12px;line-height:1.35;font-weight:530}
+#picks button[aria-pressed=true] span::before{content:"✓ ";font-weight:800;color:var(--teal)}
+#picks button[aria-pressed=true] span{color:var(--teal)}
+.caption{padding:17px 0}
+hr{border:none;border-top:1px solid var(--rule);margin:4px 0 18px}
+#bars{display:grid;align-items:end;grid-template-columns:repeat(22,minmax(0,1fr));gap:5px;margin:8px 0 4px;height:128px}
+.col{display:grid;grid-template-rows:105px 22px;text-align:center;color:var(--soft);font-size:.77rem;gap:2px}
+.meter{display:flex;align-items:end;background:var(--pale);border-radius:3px;overflow:hidden}
+.fill{width:100%;background:var(--teal)}
+.col.active{color:var(--amber);font-weight:750}
+.active .meter{outline:2px solid var(--amber);outline-offset:1px}
+.active .fill{background:var(--amber)}
+#howmany{margin-bottom:15px}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:26px 0 24px}
+.note p{font-size:.933rem;margin-top:6px}
+.note em{font-family:Georgia,serif}
+footer{padding-top:14px;border-top:1px solid var(--rule)}
+[hidden]{display:none!important}
+@media(max-width:830px){#picks{grid-template-columns:repeat(6,minmax(0,1fr))}#picks button{font-size:14px}}
+@media(max-width:670px){#outcome,.note{grid-template-columns:1fr;gap:14px}#outcome{padding:15px 13px}button{padding:7px 9px}#bars{gap:3px}.col{font-size:10px}.active .meter{outline-offset:0}.actions button:last-child{margin-left:0}header{margin-top:20px}}
+@media(max-width:455px){#picks{grid-template-columns:repeat(4,minmax(0,1fr))}.actions{display:grid;grid-template-columns:1fr 1fr}.col:not(.active):nth-child(even)>span{visibility:hidden}.cap{font-size:.87rem}.col{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Research guides">
+  <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmic distances guide</a>
+  <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Switch to Gaia ↗</a>
+</nav>
+<header>
+<p class="eyebrow">Cosmology &nbsp;·&nbsp; Ideal relative distances</p>
+<h1>Can three distances beat sixteen?</h1>
+<p>Imagine a dark energy density that rises, then falls, as we look back in time. Could a density that <strong>only falls or stays flat</strong> give the same relative distances? Choose redshifts below. No brightness measurement is used.</p>
+</header>
+<noscript>This local calculator needs JavaScript. The full census and proof are in the linked guide.</noscript>
+<div class="actions" id="presets" role="group" aria-label="Example selections"></div>
+<section id="outcome" role="status" aria-live="polite" aria-atomic="true">
+  <div><h2 id="answer">Checking the selected distances</h2><p id="summary"></p></div>
+  <div id="ruler">
+    <div class="cap"><span>First two need a scale of at least</span><strong id="low"></strong></div>
+    <div class="track" aria-hidden="true"><span id="span"></span><span class="mark" id="first"></span><span class="mark" id="last"></span><span class="tick" id="left"></span><span class="tick" id="right"></span></div>
+    <div class="cap"><span>Last two allow a scale of at most</span><strong id="high"></strong></div>
+    <span class="legend">Matter coefficient 0.300 · Solid minimum, dashed maximum. The axis zooms to the two rounded limits.</span>
+  </div>
+</section>
+<p id="context"></p>
+<section>
+  <div class="band"><h2 id="choose">Choose any set of redshifts</h2><span id="total"></span></div>
+  <p class="detail">Higher redshift means further back in time. The small number is the position in the list. A scale of 1.20 means every distance is 20% longer than the target’s.</p>
+  <div id="picks" role="group" aria-labelledby="choose"></div>
+</section>
+<section>
+  <div class="band"><h2>How often is a match impossible?</h2></div>
+  <p id="howmany"></p>
+  <div id="bars" aria-hidden="true"></div>
+  <p class="detail">The bars run from zero to 100%, grouped by how many redshifts you choose. All nonempty sets count once. Starting at 17, every selection rules out a match.</p>
+</section>
+<section class="note">
+  <div><h2>Why the endpoints matter</h2>
+  <p>The first two distances show how fast the inverse expansion rate changes on average. The last interval limits how much matter can fit with nonnegative dark energy. Here the first two and last two selections settle every case. With three, the middle distance plays both roles.</p></div>
+  <div><h2>What this can tell us</h2>
+  <p>This is a synthetic target with a turn at redshift ⅓, assuming flat geometry and separately conserved components. <strong>An increasing density can still match every set.</strong> Acoustic distances are needed to test that other direction. Real uncertainty changes the answer again.</p></div>
+</section>
+<footer>
+  <span>Works offline · Redshifts rounded to five decimal places</span>
+  <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/SUBSETS.md">Subset proof</a>
+  <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/FORECAST.md">Power with noise</a>
+  <a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/REFERENCES.md">Sources and credits</a>
+</footer>
+</main>
+<script>
+"use strict";
+const z=[.05,.1,.15,.2,.25,.3,.35,.4,.45,.5,.55,.6,.65,.7,.75,.8,.89814,.99628,1.09441,1.23224,1.39096,2.26226];
+const ruled=[0,0,0,2,897,7938,36544,111889,251231,436157,604777,683769,638342,495151,319357,170500,74611,26334,7315,1540,231,22,1];
+function nCk(n,k){
+  let v=1;
+  for(let j=0;j<k;j++)v=v*(n-j)/(j+1);
+  return Math.round(v);
+}
+const cache=new Map;
+function integral(lo,hi,q,pure){
+  const n=256, h=(hi-lo)/n;
+  let s=0;
+  for(let i=0;i<=n;i++){
+    const x=1+lo+i*h;
+    const d=q===null ? .69991*Math.exp(3.6*(1-1/x)-2.7*Math.log(x)):q;
+    s+=(i===0||i===n?1:i%2?4:2)/Math.sqrt((.30+(pure?0:.00009)*x)*x*x*x+d);
+  }
+  return s*h/3;
+}
+function point(i,j,pure){
+  const key=""+i+"/"+j+"/"+pure;
+  if(cache.has(key))return cache.get(key);
+  const x=z[i-1], y=z[j-1];
+  let low=0, high=4;
+  const T=integral(0,x,null,false), end=integral(0,y,null,false);
+  for(let k=0;k<46;k++){
+    const u=(low+high)/2;
+    if(integral(0,y,u,pure)*T>integral(0,x,u,pure)*end)high=u;
+    else low=u;
+  }
+  const level=integral(0,x,(low+high)/2,pure)/T;
+  const cap=integral(x,y,0,pure)/(end-T);
+  const fourth=(1/(1+x)-1/(1+y))/Math.sqrt(.30)/(end-T);
+  const result={level,cap,fourth};
+  cache.set(key,result);
+  return result;
+}
+function classify(ids){
+  if(ids.length<3)return {status:ids.length?"possible":"empty"};
+  const [i,j]=ids, b=ids.at(-2), c=ids.at(-1);
+  const low=point(i,j,false).level, high=point(b,c,false).cap;
+  const last=point(b,c,true);
+  const max=Math.max(last.cap,Math.sqrt(4*(1+z[j-1])/3)*last.fourth);
+  const min=point(i,j,true).level;
+  const pass=high-low>1e-6, fail=min-max>1e-6;
+  if(pass===fail)throw Error("Ambiguous scale comparison");
+  return {status:pass?"possible":"excluded",low,high,min,max};
+}
+const presets=[
+  ["Three that rule it out",[1,2,22]],
+  ["Three that fit",[1,2,21]],
+  ["Four together",[1,2,6,21]],
+  ["Sixteen that fit",Array.from({length:16},(_,i)=>i+5)],
+  ["All 22",Array.from({length:22},(_,i)=>i+1)],
+  ["Clear",[]]
+];
+const el=id=>document.getElementById(id);
+const selected=new Set(presets[0][1]);
+const knots=[],controls=[],bars=[];
+const label=i=>z[i-1].toFixed(i<=16?2:5);
+const format=n=>n.toLocaleString("en-US");
+function update(){
+  const ids=[...selected].sort((a,b)=>a-b), n=ids.length;
+  const {status,low,high}=classify(ids);
+  knots.forEach((button,i)=>button.setAttribute("aria-pressed",String(selected.has(i+1))));
+  controls.forEach((button,i)=>button.setAttribute("aria-pressed",String(ids.join()===presets[i][1].join())));
+  bars.forEach((bar,i)=>bar.className="col"+(i+1===n?" active":""));
+  el("total").textContent=n+" of 22 selected";
+  el("outcome").dataset.result=status;
+  el("ruler").hidden=n<3;
+  const matched=status==="possible";
+  el("answer").textContent=n===0?"Select a distance to start":matched?"A decreasing history can match":"No decreasing history can match";
+  const examples=["A change in overall brightness can absorb one distance.","A constant density can match this one distance ratio."];
+  el("summary").textContent=n===0?"Try the three-distance example. Then replace the furthest point with its neighbor.":n<3?examples[n-1]:
+    matched?"A single scale works for all "+n+" selected distances. A smooth match exists even with the matter coefficient fixed at 0.300.":
+      "The first two distances require a larger scale than the last two allow. Allowing the matter density to vary cannot close the gap.";
+  if(n>=3){
+    el("low").textContent=low.toFixed(5);
+    el("high").textContent=high.toFixed(5);
+    const digits=Math.ceil(-Math.log10(Math.abs(low-high)/4));
+    const unit=10**(-digits);
+    const x0=(Math.floor(Math.min(low,high)/unit)-1)*unit;
+    const x1=(Math.ceil(Math.max(low,high)/unit)+1)*unit;
+    el("left").textContent=x0.toFixed(digits);el("right").textContent=x1.toFixed(digits);
+    const pct=v=>(v-x0)*100/(x1-x0);
+    el("first").style.left=pct(low)+"%";
+    el("last").style.left=pct(high)+"%";
+    el("span").style.left=Math.min(pct(low),pct(high))+"%";
+    el("span").style.width=Math.abs(pct(low)-pct(high))+"%";
+  }
+  el("context").textContent=n<3?"A relative distance fixes only a ratio. The overall scale is unknown.":"The first pair spans redshifts "+label(ids[0])+" and "+label(ids[1])+". The last spans "+label(ids[n-2])+" and "+label(ids[n-1])+".";
+  if(ids.join()==="1,2,6,21")el("context").textContent+=" Remove any one. All four triples work separately.";
+  const N=nCk(22,n),count=ruled[n];
+  const share=count===0?"0":count===N?"100":(100*count/N).toFixed(count/N>.9995?4:2);
+  el("howmany").textContent=n===0?"Only two of the 1,540 triples rule it out. Every choice of 17 does.":n===22?"The full set rules out every decreasing or flat history.":format(count)+" of "+format(N)+" possible sets of size "+n+" ("+share+"%) rule out every decreasing or flat history.";
+}
+presets.forEach(([name,list])=>{
+  const b=document.createElement("button");
+  b.textContent=name;
+  b.addEventListener("click",()=>{selected.clear();list.forEach(i=>selected.add(i));update();});
+  controls.push(b);el("presets").append(b);
+});
+z.forEach((v,i)=>{
+  const button=document.createElement("button"),index=document.createElement("span");
+  index.textContent=String(i+1).padStart(2,"0");
+  button.setAttribute("aria-label","Position "+(i+1)+", redshift "+label(i+1));
+  button.append(index,label(i+1));
+  button.addEventListener("click",()=>{if(!selected.delete(i+1))selected.add(i+1);update();});
+  knots.push(button);el("picks").append(button);
+  const bar=document.createElement("div"),meter=document.createElement("div"),fill=document.createElement("span"),x=document.createElement("span");
+  x.textContent=i+1;meter.className="meter";fill.className="fill";
+  fill.style.height=100*ruled[i+1]/nCk(22,i+1)+"%";
+  bar.title=format(ruled[i+1])+" of "+format(nCk(22,i+1))+" sets";
+  meter.append(fill);bar.append(meter,x);bars.push(bar);el("bars").append(bar);
+});
+update();
+</script>
+</body>
+</html>

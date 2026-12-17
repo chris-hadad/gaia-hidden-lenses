@@ -64,3 +64,50 @@ git diff --check
 ```
 
 The first check uses Node's built-in modules and Python to compare the calculator with a separately integrated model. It tests controls and SVG coordinates, without simulating a complete browser layout. The plot command uses Matplotlib (reference version 3.10.8) and expects a new output filename. Font rendering and PNG bytes can differ across systems. Node, Matplotlib and Ruff are optional. The numerical replay uses none of them.
+
+## The candle forecast
+
+[Results](../FORECAST.md) · [How to interpret the measurements](../CANDLES.md) · [Proof for all subsets](../SUBSETS.md) · [Credits and limits](../REFERENCES.md#relative-supernova-distances)
+
+Start with the offline computation. Python 3.10 or later and the files in this branch are enough. The numerical code makes no network requests. Run these commands from the root of the cosmology checkout.
+
+```sh
+python3 -BS checks/candle_forecast.py
+python3 -BS checks/test_candles.py
+```
+
+The first command checks all 8,855 patterns of outer indices using [a grid rounded to five decimal places](../proposals/candles/rounded.json). The [verifier](subsets.py) uses interval arithmetic to check the root brackets and classify all 4,194,303 nonempty sets. Expect 327,695 exact matches, 3,866,608 exclusions, only two excluded triples and 860 minimal four-knot exclusions. The two longest matching sets have 16 points. The [between-knot checks](response.py) use model curves only. Add `--json` for the complete census, example inequalities and signed margins.
+
+### Full calculation with the two releases
+
+Use the two original DESI files from [the acoustic replay](#replay-with-the-release-covariance). Add the two unmodified [Union3.1 / UNITY 1.8 files](https://github.com/rubind/union3/tree/850dab25cead339ba6c5355abca96529697b59a2/data_release/union31_unity18_binned_mu) to the same directory. Check the [source conditions](../REFERENCES.md#terms-and-changes) first. Save the files using their original names. The script checks SHA-256 on the exact bytes, including line endings.
+
+| Additional input | SHA-256 |
+|---|---|
+| [mu_binned.ecsv](https://raw.githubusercontent.com/rubind/union3/850dab25cead339ba6c5355abca96529697b59a2/data_release/union31_unity18_binned_mu/mu_binned.ecsv) | `170b6cb9614dfdd0edd44665ce7e72c19c87269263669e46eb796cf43a102b00` |
+| [mu_mat.fits](https://raw.githubusercontent.com/rubind/union3/850dab25cead339ba6c5355abca96529697b59a2/data_release/union31_unity18_binned_mu/mu_mat.fits) | `40932c1734b78d09ec0fd057fd19f1e3e78f53ceeed33e10258e16753a36982f` |
+
+```sh
+python3 -BS checks/candle_forecast.py --inputs raw
+python3 -BS checks/candle_forecast.py --inputs raw --json
+```
+
+Allow a few minutes. The [reader](release_knots.py) skips the measured magnitudes, checks the shared run and verifies that the covariance and precision describe the same design. It uses the actual redshift decimals for this run. It also verifies that the compressed list of excluded triples and quartets agrees exactly with the rounded grid. The full run prints the power brackets as probabilities. The .00225 matter reading and fixed ruler should give **0.778858713 to 0.783007992**. The varying ruler in the two-density experiment should give **0.793895746 to 0.797334527**. The default calculation alone does not verify the noisy results.
+
+The [inputs to the verifier](../proposals/candles) are synthetic histories and chosen test directions. Choosing a suboptimal proposal could widen a bound. The verifier checks the original inequalities without assuming convergence of an optimizer.
+
+* [Single rivals](candles.py) use effective levels for intervals and measured heights in redshift order, including the height inside the volume ratio. No separate height is inserted at a candle-only knot. The `average` sensitivity adds the internal midpoint positions to this order. The measurement threshold, offsets and normalization checks are described in [the measurement note](../CANDLES.md).
+* [Two-rival ceilings](mixture.py) use a common target and any two admissible means. The upper endpoint of `dual` bounds power. Its lower endpoint is a bound on the numerical expression only.
+* [Rising](layers.py) and [falling](falling.py) scores produce upper bounds over entire portions of the two nulls. [The joint check](wedge.py) certifies their application in a single rule, including tails, calibration and step changes. The reported `lower` value is the power guarantee. [Proof](../JOINT-TEST.md).
+* [Changing one block](one_block.py) multiplies one set of standard deviations by the indicated retained fraction. In the main price calculations `f` instead divides the standard deviations. [The systematic limit](bias_limit.py) concerns errors that can change separately at every knot. It differs from a common offset, a free drift or a step.
+
+### Explorer and power figure
+
+Save [candles.html](../candles.html) and open the saved file locally. It uses the rounded grid and computes each selection with Simpson integration and bisection. It carries no survey distance values. For the optional checks run
+
+```sh
+node checks/check_candles.cjs
+python3 -B checks/power_figure.py reproduced-power.png
+```
+
+The Node check compares every pattern with the digest of the decimal classification, verifies the displayed counts and exercises the controls. The Matplotlib script recreates [the chart](../power.png) from the [six forecast bounds](../proposals/candles/figure.json). The full numerical run checks all six chart rows. File bytes can vary with the plotting environment.
