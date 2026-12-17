@@ -38,4 +38,6 @@ Internal Codex review led to explicit treatment of exact calibration, the shared
 
 For the second edition, an independent Codex analysis of the abstract ordered-integral problem suggested the scaling reduction, the logarithmic tail problem and a way to separate cumulative logarithms using convexity. The main analysis developed the subset census, ordered support bounds, calibration and bias prices, joint decision rule, verification and illustrations. A separate pre-analysis review led to stricter input masking, full row validation, explicit treatment of a second free nuisance and a common target for the two-rival bound.
 
+The results review clarified two probability statements. False alarms are bounded above for every allowed history. In a bias sensitivity the ceiling applies to the best worst-case power. The [calibration example](CORRELATION.md) now shows how power at a particular shift can exceed that ceiling.
+
 The survey analyses and measurements are the work of the [DESI Collaboration, Union3.1 team and contributing authors](REFERENCES.md). The illustrative target, rivals, noise comparisons and their interpretation here are our own responsibility.

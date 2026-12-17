@@ -158,9 +158,14 @@ magnitude step through .10. The step may have either
 sign and differ under each hypothesis. The anchor must
 have no part of this error and no shared calibration
 noise. With the stated Gaussian law these are outward
-bounds on the needed precision.
+bounds on the needed precision. For each error allowance
+we maximize the **worst-case power** over permitted
+target biases, subject to at most 5% false alarms for
+every null history and every allowed null bias.
+An upper bound on this guarantee can use a single
+adverse target shift. Other shifts can be easier.
 
-| Maximum absolute step | Sufficient anchor SD | Guaranteed power | SD already too large | Power ceiling there |
+| Maximum absolute step | Sufficient anchor SD | Worst-case power at least | SD too large for the guarantee | Worst-case power at most |
 |---|---:|---:|---:|---:|
 | Zero | 2.70% | 80.02% | 3.50% | 79.95% |
 | .004 mag | 1.25% | 80.37% | 1.90% | 79.65% |
@@ -174,8 +179,10 @@ supply this independent channel.
 
 ## What could overturn the decision?
 
-* **Bias.** With no absolute anchor and a .004 mag step,
-  power is at most 71.43% for the .00225 matter design,
+* **Bias.** All ceilings in this paragraph refer to
+  the best worst-case power over the indicated class.
+  With no absolute anchor and a step of up to .004 mag,
+  that guarantee is at most 71.43% for the .00225 matter design,
   71.65% for the coupled ruler and 71.78% even for
   exact matter. A 5% reduction of candle noise still
   leaves a ceiling of 75.14% in the first design.

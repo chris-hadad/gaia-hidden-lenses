@@ -40,13 +40,26 @@ For comparison, keep the block-independent noise and
 allow a step of either sign through .10 under **both**
 the turn and its rivals, with no added absolute distance.
 These brackets use [the same step convention](SHAPE-TESTS.md#independent-absolute-distance-and-step-stress).
-The lower end protects both endpoint shifts. Each
-upper end uses a single feasible adverse pair.
+These are bounds on **optimal worst-case power**.
+Each test must keep false alarms at or below 5% for
+every permitted null shift. Its power guarantee is the
+minimum over target shifts. The lower bound protects
+the full interval. Each upper bound uses one feasible
+adverse pair.
 
 | Maximum step per side | Fixed ruler, .00225 matter SD | Varying ruler, two densities | Fixed ruler, exact matter |
 |---|---:|---:|---:|
 | .004 mag | 67.88–71.43% | 69.14–71.65% | 69.95–71.78% |
 | .010 mag | 54.71–57.04% | 55.65–57.25% | 56.28–57.37% |
+
+At a particular target bias, power can exceed the
+upper end of a worst-case interval. For example, in
+the first .004 mag case, the same test achieves at
+least **77.00%** at the positive target endpoint.
+Subtract its three charged losses from the second
+endpoint probability in [the full output](checks/README.md#the-candle-forecast)
+under `matter-step-0.004`. At another allowed target
+shift even the best rule is limited to 71.43%.
 
 ## Covariance in the full rule
 

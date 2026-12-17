@@ -33,7 +33,7 @@ We limited false alarms to 5% against **both** directions and asked for an 80% c
 
 ![Guaranteed and maximum power in six assumed experiments. Both uncalibrated designs are below 33 percent. The calibrated designs straddle the 80 percent goal, with only exact knowledge of the matter coefficient clearing it.](power.png)
 
-In that fixed-ruler example a further independent absolute distance at redshift 0.05 with 2.7% uncertainty would suffice. Allow just 0.004 magnitude of calibration error between nearby and more distant supernovae, and the same 2.7% measurement is too noisy. [What accuracy would be enough?](FORECAST.md#what-a-low-redshift-anchor-must-do)
+In that fixed-ruler example a further independent absolute distance at redshift 0.05 with 2.7% uncertainty would suffice. Allow a calibration step of up to 0.004 magnitude between nearby and more distant supernovae, and the same measurement can no longer guarantee 80% power across the allowed biases. [What accuracy would be enough?](FORECAST.md#what-a-low-redshift-anchor-must-do)
 
 These are synthetic predictions at published redshifts, with reported errors used as a hypothetical noise model. **We did not fit the measured distances.** This example cannot say whether dark energy has actually crossed the boundary.
 

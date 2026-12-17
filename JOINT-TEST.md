@@ -10,7 +10,9 @@ A single measurement must pass one rule. Taking the smaller
 of the two simple-rival ceilings can be too optimistic.
 Requiring two individually powerful tests can also waste
 power. We bound the best achievable power from both sides.
-The size is .05 under every admissible non-crossing history.
+False-alarm probability is at most .05 under every
+admissible non-crossing history, including its allowed
+measurement biases.
 The probabilities are conditional on the specified
 measurement model.
 
@@ -169,8 +171,14 @@ the target, the Gaussian likelihood ratio gives power
 at most $`\Phi(d-z_{.95})`$. Whiten after projecting out
 the common candle offset, or equivalently choose that
 rival's closest allowed offset relative to the one fixed
-target. With a bounded bias class each adverse pair must
-use allowed shifts on both sides. For an unconstrained
+target. With a bounded bias class the objective is
+the largest possible **minimum power** over the allowed
+target shifts, among tests satisfying every null constraint.
+Each adverse pair uses an allowed shift on each side.
+The minimum over target shifts cannot exceed power
+at the selected target shift. The same ceiling need
+not hold at every shift.
+For an unconstrained
 trend profile both columns. Only the single-rival ceiling
 is used for these sensitivities.
 
