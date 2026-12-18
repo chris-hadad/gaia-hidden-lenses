@@ -13,8 +13,8 @@ Write $X$ for label indicators. If the brightness score uses row weights $s$, it
 The new early guard and increasing-family score each cancel every label. There are three options for the decreasing-family score. In all cases the weights sum to zero.
 
 1. With free shifts alone require $g=0$.
-2. If an independent reading measures a difference between two weighted averages, put $a=\|g\|_1/2$ and use $v=g/a$ for $a>0$. Subtract $a$ times the reading. This cancels every shift and adds independent variance $a^2\tau^2$. A pair requires that $g$ have exactly two nonzero entries. If $a=0$, no reading is needed.
-3. With extra signed shifts of at most $\epsilon$ on each side, add $\epsilon\|g\|_1$ to the observed score. Its unknown mean addition is now in $[0,2\epsilon\|g\|_1]$. Use the upper endpoint in every affected null bound and check **both endpoints** for target power.
+2. If an independent reading measures a difference between two weighted averages, put $`a=\|g\|_1/2`$ and use $v=g/a$ for $a>0$. Subtract $a$ times the reading. This cancels every shift and adds independent variance $a^2\tau^2$. A pair requires that $g$ have exactly two nonzero entries. If $a=0$, no reading is needed.
+3. With extra signed shifts of at most $\epsilon$ on each side, add $`\epsilon\|g\|_1`$ to the observed score. Its unknown mean addition is now in $`[0,2\epsilon\|g\|_1]`$. Use the upper endpoint in every affected null bound and check **both endpoints** for target power.
 
 The [construction](checks/surveys/directions.py) rounds both score vectors to integers in units of $10^{-9}$ and removes the remaining sums within each needed group. For the paired calibration, merge just that pair for centering, then verify the two original sums. The guard uses integer ratios. The [active constraints](checks/surveys/protect.py) suggest weights. We check signs again on the actual weights. If an optimization stopped early, a surviving statistic is still valid.
 
@@ -50,7 +50,7 @@ Combine the prefix log coefficients including magnitudes. If $M_j$ is the cumula
  a\sum_{i<k\le j} y_k^*\log(y_k/y_k^*).
 ```
 
-Here $*$ denotes the reference. Omit point atoms from integrals. Match each negative log coefficient with available earlier positive coefficients in reverse order, measured in units of reference distance. Unmatched negative terms use the origin, omitting its log. Upper-bound remaining positive logs by their tangents. This bounds the score change by a sum of $A_i(g_i-g_i^*)-B_i\log(g_i/g_i^*)$ with $B_i\ge0$.
+Here $`*`$ denotes the reference. Omit point atoms from integrals. Match each negative log coefficient with available earlier positive coefficients in reverse order, measured in units of reference distance. Unmatched negative terms use the origin, omitting its log. Upper-bound remaining positive logs by their tangents. This bounds the score change by a sum of $`A_i(g_i-g_i^*)-B_i\log(g_i/g_i^*)`$ with $B_i\ge0$.
 
 For $D_i=-g_i'>0$, the derivative is $D_i(B_i/g_i-A_i)$. At each level the atoms above it form a suffix. On a layer interval $[l,r]$ with no reference break, one can add a suffix of the reference-low atoms, or remove a prefix of the reference-high ones. Bound additions by the largest suffix sum of $D_i(l)(B_i/g_i(r)-A_i)$ including zero. For removals take the largest prefix sum of $D_i(r)(A_i-B_i/g_i(l))$ including zero, multiplied by $((0.28+r)/(0.28+l))^2$. Indeed $D_i(u)/D_i(l)$ increases along ordered supports and is at most one for $l\le u\le r$. This follows by averaging $((A+l)/(A+u))^{3/2}$ on each support. The ratio to $D_i(r)$ decreases and is bounded by the displayed factor. Summation by parts allows signed derivatives. Integrate the larger bound by multiplying by width and summing. It is safe to maximize independently at each level.
 
@@ -79,7 +79,7 @@ After the pivot, write $\bar I=I_u+J$. The function $J$ starts at zero and is no
 
 At each $b$ the contributing positions form a suffix. For constant $u$, $I_u(1+z)/z$ decreases because the integrand decreases. Thus $z/(I_u+b)$ increases. Multiply the signed suffix weights $s_i/z_i$ by this factor and apply summation by parts. The suffix contribution is nonpositive. This proves the bound directly, without a slope restriction or a linear approximation of the log.
 
-Multiplying by $z_i$ shows every ordinary late suffix is nonpositive too. Total zero implies all ordinary prefixes are nonnegative. The constant-curve log score $S(u)$ is decreasing and convex. Its derivative uses $-B$. Its second derivative at a position is $(3E[R^2]-E[R]^2)/4$ with $R=1/(A_{0.28}+u)$ under the prefix height weights. Adding a smaller value $v$ changes the numerator at a rate proportional to $3(v^2-E[R^2])-2E[R]\,(v-E[R])\le0$. Thus the second derivative decreases with position. Apply prefix summation again.
+Multiplying by $z_i$ shows every ordinary late suffix is nonpositive too. Total zero implies all ordinary prefixes are nonnegative. The constant-curve log score $S(u)$ is decreasing and convex. Its derivative uses $-B$. Its second derivative at a position is $(3E[R^2]-E[R]^2)/4$ with $R=1/(A_{0.28}+u)$ under the prefix height weights. Adding a smaller value $v$ changes the numerator at a rate proportional to $`3(v^2-E[R^2])-2E[R]\,(v-E[R])\le0`$. Thus the second derivative decreases with position. Apply prefix summation again.
 
 The acoustic coefficients $b$ of the decreasing test are nonpositive and all their positions follow the pivot. Actual barred integrals and heights there are at least those at the constant level. With $G(u)$ the constant acoustic vector, $L(u)=-b^tG(u)$ and $w_m<0$ the matter coefficient, the negative of the centered auxiliary mean is bounded below by
 

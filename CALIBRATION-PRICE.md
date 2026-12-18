@@ -6,7 +6,7 @@
 
 ## One target, two complete sign classes
 
-Write $x=1+z$, $A_m(x)=mx^3+0.00009x^4$, $h(x)=(A_m(x)+q(x))^{-1/2}$ and $I(x)=\int_1^x h(t)\,dt$ on $1\le x\le3.4$. The dimensionless matter coefficient is the physical density in units of 0.49. The illustrative target has $m=0.30$ and
+Write $x=1+z$, $A_m(x)=mx^3+0.00009x^4$, $h(x)=(A_m(x)+q(x))^{-1/2}$ and $`I(x)=\int_1^x h(t)\,dt`$ on $1\le x\le3.4$. The dimensionless matter coefficient is the physical density in units of 0.49. The illustrative target has $m=0.30$ and
 
 ```math
  q_T(x)=0.69991x^{-2.7}\exp(3.6(1-1/x)).
@@ -59,7 +59,7 @@ Suppose a separate source tells us every offset difference inside each repeat co
 
 ## One new comparison
 
-An external device supplies $v^t\beta+\eta$, where $\beta$ is the vector of unknown label offsets and $\eta$ is an independent Gaussian error in magnitudes with standard deviation $\tau$. Require $v^t1=0$ and $\|v\|_1=2$. The positive and negative parts are each probability weights. A pair of labels is the special case with one weight on each side. Fix the comparison in advance of any response. There is no search for a favorable measured outcome.
+An external device supplies $v^t\beta+\eta$, where $\beta$ is the vector of unknown label offsets and $\eta$ is an independent Gaussian error in magnitudes with standard deviation $\tau$. Require $v^t1=0$ and $`\|v\|_1=2`$. The positive and negative parts are each probability weights. A pair of labels is the special case with one weight on each side. Fix the comparison in advance of any response. There is no search for a favorable measured outcome.
 
 Take the full candle design $X$, $H=X^tPX$, and matrix $B$ whose two columns are the freely minimizing group differences for these two rival histories. Let $G_0$ be the resulting Gram matrix including the other measurements. The enhanced experiment after refitting all the offsets has
 
@@ -92,7 +92,7 @@ For any direction $a$ in this two-dimensional plane and any group vector $b$,
 
 Use $u=b-Ba$ in the minimization and the difference-of-averages condition. Each trial $b$ gives a valid support bound even if an optimizer stops early. We choose trial vectors by minimizing a quadratic with a penalty on their range. Only this inequality is needed.
 
-Cover directions of $z$ modulo sign by equal cells with center $e$, half-width $\delta$ in radians and perpendicular $f$. If $|a^tz|\le h_a$ for a unit vector $a$, then $\|z\|\le h_a/(|a^te|-\delta)$ whenever the denominator is positive. Take the smallest such bound $R$. On the entire cell,
+Cover directions of $z$ modulo sign by equal cells with center $e$, half-width $\delta$ in radians and perpendicular $f$. If $|a^tz|\le h_a$ for a unit vector $a$, then $`\|z\|\le h_a/(|a^te|-\delta)`$ whenever the denominator is positive. Take the smallest such bound $R$. On the entire cell,
 
 ```math
  zz^t\preceq R^2(1+\delta)(ee^t+\delta ff^t).

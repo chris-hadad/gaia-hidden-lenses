@@ -2,7 +2,7 @@
 
 **Branch `cosmology`** · **[Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)**
 
-[Survey explorer](#what-can-one-survey-comparison-buy) · [Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Try the redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
+[Angle explorer](#does-the-angle-see-the-turn) · [Survey explorer](#what-can-one-survey-comparison-buy) · [Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
 
 **When can different explanations fit the same measurements?**
 
@@ -10,6 +10,26 @@
 - **Gaia observations.** [Two models of one event](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/SENSITIVITY.md) fit closely with lenses weighing **5.23 and 8.00 times the Sun’s mass**. Both assume an unseen companion to the background star. Neither confirms one.
 
 On GitHub, open the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/cosmology). Choose `main` for Gaia or `cosmology` for distances.
+
+## Does the angle see the turn?
+
+**Fifth edition · 18 December 2026**
+
+Sound waves in the early Universe left a pattern in the microwave background. Its apparent size tells us about the distance the light has traveled. In our example, **more than half that distance lies beyond the part of cosmic history we want to test**.
+
+Imagine that dark energy density rises, peaks and then falls as we look further back. Could we recognize this turn by redshift 2.4? We want at least an 80% chance of success and at most 5% false alarms against every rival that only rises or only falls.
+
+![In a hypothetical model with integrated sound horizons and released acoustic errors, the best guaranteed power is 79.71 to 79.96 percent with or without the angle when both sides can change direction beyond redshift 2.4. With the target specified it reaches 80.13 to 80.38 percent. With persistent signs it reaches 81.64 to 81.88 percent.](angle.png)
+
+**Let both sides change direction beyond redshift 2.4.** The unseen stretch can compensate for differences nearby. We show [how to reproduce the angular reading](HIDDEN-DISTANCE.md) using the other measurements and random noise, with a negligible loss in guaranteed power. This result applies to any test in the specified experiment.
+
+**Specify the entire turning history instead.** The angle now improves the test under all four sets of assumptions we tried. In the illustrated case it carries us across 80%. Even here, allowing the distance to last scattering to vary by just 13 Mpc out of about 13,619 Mpc can undo that result. If we require the rivals to keep their directions forever, the angle helps much more.
+
+**Try it.** Save [the angle explorer](angle.html) with **Download raw file**, or [download the branch ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/cosmology.zip) and open `angle.html`. Choose the ruler calculation and error table. In the second panel, move the slope control to see when three different histories can produce a common angular signal. Everything runs locally.
+
+These are **forecasts**, using 13 acoustic ratios and the measurement design of 2,884 unanchored supernova observations with a free brightness shift in each of 20 survey groups. We use a [published posterior](RULERS.md#what-was-compressed) to set the scale of a hypothetical measurement. We have not established that error law for the sky or fitted any observed distances.
+
+[All 16 results](ANGLE.md) · [What the rulers measure](RULERS.md) · [The close case](SHARPENING.md) · [Physical limits](TRANSFER.md) · [Reproduce the study](checks/README.md#checking-the-angle)
 
 ## What can one survey comparison buy?
 
@@ -124,7 +144,7 @@ This is a **forecast of what a specified experiment can distinguish**. The targe
 
 ## Reproduce the forecast
 
-For the latest result see [checking the survey comparison](checks/README.md#checking-the-survey-comparison). The [third edition](checks/README.md#checking-the-unbinned-forecast) uses the same four input files. From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
+For the latest result see [checking the angle](checks/README.md#checking-the-angle). The [third](checks/README.md#checking-the-unbinned-forecast), [fourth](checks/README.md#checking-the-survey-comparison) and fifth editions use the same four input files for full verification. From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
 
 ```sh
 python3 -BS checks/replay.py

@@ -13,6 +13,43 @@ python3 -BS checks/replay.py
 python3 -BS checks/test_reader.py
 ```
 
+## Checking the angle
+
+[Results](../ANGLE.md) · [Model and source limits](../RULERS.md) · [Proof for free continuations](../HIDDEN-DISTANCE.md) · [Complete test](../SIGN-TESTS.md) · [Sharper test](../SHARPENING.md) · [Numerical limits](../ANGLE-PRECISION.md)
+
+Start at the top of the `cosmology` checkout. **No survey files needed** for the first command. Use Python 3.10 or newer.
+
+```sh
+python3 -BS checks/angle/replay.py
+```
+
+This checks the rational distance enclosures and Gaussian tail inequalities behind the simulation result. It verifies the required covariance bounds with the paper uncertainties. Look for `tail` and `noise` both true. In both ruler calculations both margins should exceed 0.5 in drag units. The standard-library command alone does not check the released error matrix or establish a power bracket.
+
+For **full verification** supply the same four original files as the [unbinned study](#checking-the-unbinned-forecast), with their original names, in a separate directory called `raw` here. Check [the source terms](../REFERENCES.md#the-microwave-background-angle) first. No program downloads them. Use Python with NumPy and SciPy. The reference run used Python 3.14.8, NumPy 2.4.3 and SciPy 1.17.1. Allow several minutes and at least 3 GiB free memory. Run in fresh processes as shown so the reader modules remain separate.
+
+```sh
+python3 -B -W error -m unittest discover -s checks/angle -p 'test_*.py'
+python3 -B -W error checks/angle/replay.py --inputs raw
+python3 -B -W error checks/angle/replay.py --inputs raw --json > angle-results.json
+```
+
+Use a new output name. The last two commands do the same calculation. The last gives the full aggregate output. The public verifier starts from [synthetic proposals](../proposals/angle) and the earlier [synthetic histories](../proposals/surveys/polished.json). It checks their implications, with no assumption that the original search converged. Numerical library differences can change the last digits. A failed bound, sign or rank check requires investigation.
+
+* [Readers](surveys/loading.py) validate original inputs. [Survey geometry](angle/survey.py) checks axes, masks, groups and nuisance cancellation. [The model](angle/horizons.py) keeps both horizons. [Reintegration](angle/independent.py) uses a different integration variable, file order and whitening. [Upper bounds](angle/upper.py) include both searches and [bounded continuations](angle/bounded.py).
+* [The first tests](angle/lower.py) and [the tighter comparison](angle/confirm.py) regenerate the contrasts from the design. Both have to cover every permitted rival. [Numerical checks](angle/accuracy.py), [stress cases](angle/stress.py) and [direct integration](angle/integrate_rule.py) test the implementation. Neither the sliders nor simulated frequencies certify the result.
+* [Decision checks](angle/decision.py) enforce all 16 displayed ranges. Within each model, `none` omits the angle, `local` keeps the analytic target against local rivals, `global` keeps that target against global rivals, and `global-last` allows the target to keep falling in any way. The first comparison also bounds the free local case by the simulation argument, with an additional probability allowance below 3 times 10 to the minus 57. The printed rounding covers it. `sharper` replaces the first guarantee of 0.79863 in the `scaled-paper-local` case with a verified value above 0.80007. The ceiling is below 0.8013. For `integrated-release` the ceiling without the angle is below 0.7996 and the local guarantee with the specified target is above 0.8013.
+* [Distance allowances](angle/distance_price.py) are about the target's permissible continuation. `bands` reports two positive bands and two adverse examples. The effects of scale, covariance and conditional angle errors appear under `upper`, including `prices` and `cross`.
+
+Open [angle.html](../angle.html) offline. It displays the power ranges and integrates the permitted distances for the slope example. Node and Matplotlib are optional. The following checks use NumPy and SciPy for the independent interval calculation. The second Node command also compares to the full report. The figure command needs a fresh destination.
+
+```sh
+node checks/check_angle.cjs
+node checks/check_angle.cjs angle-results.json
+python3 -B checks/angle/figure.py reproduced-angle.png
+```
+
+The calculator checks cover 648 combinations of the two ruler laws, two uncertainty definitions, two choices of rivals and 81 slope settings. Each adjustment interpolates the two proposed nearer histories in density levels and parameters and recomputes their nearer contributions in [the example builder](angle/example.py). Those constants are embedded in the page. The browser integrates the unseen stretch at each selected slope.
+
 ## What runs without downloads
 
 The independent solver should match all thirteen synthetic ratios to within 0.000000002. Inspect them side by side with `python3 -BS checks/independent.py`. In the first row only the volume combination is required to agree. In each of the next six rows both radial and transverse ratios must agree. The final collection in its JSON compares the gentler alternative.
