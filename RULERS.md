@@ -51,8 +51,8 @@ two-coordinate design. Compare [the two orders](checks/angle/early.py),
 the transform to $`(m,b)`$, exact rational pivots and regression
 against full whitening. Perturb axis order, sign, the factor of 100,
 the use of a conditional precision slice, the independent-angle
-shortcut and a wrong horizon. Under $`V=\operatorname{cov}(d)`$,
-$`c=\operatorname{cov}(d,t)`$, $`a=c^tV^{-1}`$ and
+shortcut and a wrong horizon. Under $`V=\mathrm{cov}(d)`$,
+$`c=\mathrm{cov}(d,t)`$, $`a=c^tV^{-1}`$ and
 $`\sigma^2=C_{tt}-ac`$, the additional whitened difference is
 
 ```math
@@ -134,9 +134,7 @@ $`\omega_b`$, $`\omega_{bc}`$ the entries are
 
 ```math
 10^{-9}\begin{pmatrix}
- 44.434&4.1749&-79.866\\
- 4.1749&9.8960&-42.219\\
- -79.866&-42.219&1221.7
+ 44.434&4.1749&-79.866\\ 4.1749&9.8960&-42.219\\ -79.866&-42.219&1221.7
  \end{pmatrix}.
 ```
 

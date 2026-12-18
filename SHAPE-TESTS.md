@@ -116,7 +116,7 @@ of minus log gives
 ```math
 -hM_j^*\log\frac{M_j}{M_j^*}
 \le -hM_i^*\log\frac{M_i}{M_i^*}
--\sum_{i<k\le j}hy_k^*\log\frac{y_k}{y_k^*}.
+-\sum_{k=i+1}^jhy_k^*\log\frac{y_k}{y_k^*}.
 ```
 
 Only interval atoms participate in this sum. Its weights

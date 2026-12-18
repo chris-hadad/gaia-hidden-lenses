@@ -20,7 +20,7 @@ For the coupled alternative use baryon coefficient $b$ in [0.020, 0.025], target
 
 ```math
  10^{-9}D\begin{pmatrix}1221.7&-42.219\\-42.219&9.896\end{pmatrix}D,
- \quad D=\operatorname{diag}(1/0.49,1),
+ \quad D=\mathrm{diag}(1/0.49,1),
  \quad 147/r_d=(m/0.30)^{0.23}(b/0.02244)^{0.13}.
 ```
 

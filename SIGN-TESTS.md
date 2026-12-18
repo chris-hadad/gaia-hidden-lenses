@@ -173,7 +173,7 @@ of interval values, any $`i<j`$ and $`a>0`$, Jensen gives
 ```math
 -a M_j^*\log(M_j/M_j^*)\le
  -a M_i^*\log(M_i/M_i^*)-
- a\sum_{i<l\le j}g_l^*\log(g_l/g_l^*).
+ a\sum_{l=i+1}^jg_l^*\log(g_l/g_l^*).
 ```
 
 Omit point heights from every prefix. Pay each negative

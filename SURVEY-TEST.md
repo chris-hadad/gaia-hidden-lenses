@@ -47,7 +47,7 @@ Combine the prefix log coefficients including magnitudes. If $M_j$ is the cumula
 ```math
  -aM_j^*\log(M_j/M_j^*)\le
  -aM_i^*\log(M_i/M_i^*)-
- a\sum_{i<k\le j} y_k^*\log(y_k/y_k^*).
+ a\sum_{k=i+1}^j y_k^*\log(y_k/y_k^*).
 ```
 
 Here $`*`$ denotes the reference. Omit point atoms from integrals. Match each negative log coefficient with available earlier positive coefficients in reverse order, measured in units of reference distance. Unmatched negative terms use the origin, omitting its log. Upper-bound remaining positive logs by their tangents. This bounds the score change by a sum of $`A_i(g_i-g_i^*)-B_i\log(g_i/g_i^*)`$ with $B_i\ge0$.

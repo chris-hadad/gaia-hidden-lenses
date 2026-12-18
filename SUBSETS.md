@@ -42,8 +42,7 @@ $`B`$ is a convex combination of $`L x^3`$ and $`Lx^4/d`$.
 Since $`u^{-1/2}`$ is convex and $`p\ge0`$,
 
 ```math
-\sqrt{L}\ T(b,c)\ \le\
-\max\left\{2(b^{-1/2}-c^{-1/2}),\sqrt d(1/b-1/c)\right\}.
+\sqrt{L}\ T(b,c)\ \le\ \max\left\{2(b^{-1/2}-c^{-1/2}),\sqrt d(1/b-1/c)\right\}.
 ```
 
 This also holds if $`L=0`$. It applies even if the residual

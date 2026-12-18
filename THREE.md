@@ -51,7 +51,7 @@ Combine the cumulative log terms, including their $5/\log 10$ conversion. For a 
 ```math
  -a M_j^* \log (M_j/M_j^*)\le
  -a M_i^* \log (M_i/M_i^*)-
- a\sum_{i<k\le j} y_k^*\log(y_k/y_k^*).
+ a\sum_{k=i+1}^j y_k^*\log(y_k/y_k^*).
 ```
 
 This is Jensen with the reference shares, omitting point atoms. It cancels $`a M_i^*`$ of positive coefficient. Unmatched negative coefficients use the origin. Bound remaining positive logs by their upper tangents. The resulting upper bound on the change is a sum of functions $`f_i=A_i(g_i-g_i^*)-B_i\log(g_i/g_i^*)`$ with $B_i\ge0$.
