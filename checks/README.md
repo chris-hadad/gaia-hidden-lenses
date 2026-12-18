@@ -50,6 +50,8 @@ python3 -B checks/angle/figure.py reproduced-angle.png
 
 The calculator checks cover 648 combinations of the two ruler laws, two uncertainty definitions, two choices of rivals and 81 slope settings. Each adjustment interpolates the two proposed nearer histories in density levels and parameters and recomputes their nearer contributions in [the example builder](angle/example.py). Those constants are embedded in the page. The browser integrates the unseen stretch at each selected slope.
 
+When given the JSON report the Node check also recounts the [diagnostic batches](../PROVENANCE.md#fifth-cosmology-edition-18-december-2026). It treats each endpoint of a continued decline separately and compares each target frequency with the guarantee for the rule that generated it, including the first and tightened versions of the close case. The count checks reproduce the reference random streams. The power bounds do not depend on those frequencies.
+
 ## What runs without downloads
 
 The independent solver should match all thirteen synthetic ratios to within 0.000000002. Inspect them side by side with `python3 -BS checks/independent.py`. In the first row only the volume combination is required to agree. In each of the next six rows both radial and transverse ratios must agree. The final collection in its JSON compares the gentler alternative.

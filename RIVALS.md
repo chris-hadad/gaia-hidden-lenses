@@ -64,7 +64,9 @@ are given in [the model](RULERS.md#new-coordinates-and-two-rulers).
 In the integrated version both horizons depend on the same
 history, even if the angle is omitted.
 
-Take a proposed history with endpoint level $`p`$ at $`L`$.
+Take a staircase rival smoothed to be constant near its last
+endpoint, with level $`p`$ at $`L`$. The table also works for a
+smooth prefix with all derivatives of positive order zero at $`L`$.
 Fix $`e>0`$ with $`e\le2`$ and use $`q=e`$ from $`B`$ onward.
 With $`F(v)=\int_L^B(A_m+v)^{-1/2}`$ the attainable interval of
 the missing integral in closure is as follows.
@@ -75,7 +77,11 @@ the missing integral in closure is as follows.
 | Globally rising | $`p\le e`$ | $`F(e)`$ | $`F(p)`$ |
 | Globally falling | $`p\ge e`$ | $`F(p)`$ | $`F(e)`$ |
 
-An incompatible ordering is empty. The bounds are pointwise,
+An incompatible ordering is empty. In either global case
+$`p=e`$ forces a constant extension. A fixed prefix with a
+nonzero derivative of any positive order at the join cannot
+have such an extension, even in the closure taken at fixed
+prefix and fixed $`e`$. The bounds are pointwise,
 and a long constant plateau with increasingly short transitions
 approaches either extreme. With no sign condition use positive
 levels approaching zero or infinity. The angle is
@@ -94,10 +100,12 @@ redshift. Smooth each transition within a shrinking neighborhood.
 At a measured point use two ordered transitions on either side
 holding its prescribed value. Constant endpoint levels have
 flat derivatives. Keep any change needed to meet the cap on
-the correct side of its boundary. For the target staying flat
-at its final level, retain the analytic germ just beyond $`L`$
-and taper its derivative smoothly to zero. This approaches
-the stated plateau from below. A decreasing extension that is
+the correct side of its boundary. The analytic target is
+different. To approach its limiting plateau, retain its germ
+just beyond $`L`$ and taper its derivative smoothly to zero.
+Each continuation then stays at a level $`e_n<p`$ with $`e_n`$
+tending to $`p`$ from below as the transition shrinks. Recompute
+both horizons with that tail. A decreasing extension that is
 literally constant from $`L`$ would not have the prescribed
 derivative. Likewise a zero density in the construction stands
 for a positive limiting sequence. All integrands are bounded
@@ -109,9 +117,10 @@ why we may use a limiting rival or target for a power bound.
 
 ## Why refitting matters
 
-Against the analytic turn in the scaled model, the old
-rising example would need **15.15 Mpc more** than is available
-even with zero residual everywhere beyond the last local point.
+Against the analytic turn with scaled rulers and the release
+covariance, the old rising example needs **15.15 Mpc more**
+than is available even with zero residual everywhere beyond
+the last local point.
 Its conditional angular mismatch is at least 5.96 SD. The
 global sign makes that at least 21.14 SD. For the old falling
 example a constant continuation near 0.178 matches the

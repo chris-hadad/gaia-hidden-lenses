@@ -82,6 +82,34 @@ assert.equal(records.length,seen.size);
 assert.ok(matches>0&&matches<seen.size);
 if(process.argv[2]){
   const detail=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
+  // Recount the diagnostic batches separately from the power calculation.
+  const totals={target:0,underBound:0,aboveGoal:0,underGoal:0,rival:0,overSize:0};
+  const missed=[];
+  for(const [name,{count,draws}] of Object.entries(detail.exercises.cases)){
+    const lo=(name==="tightened"?detail.sharper:detail.lower[name]).rule.lower;
+    assert.equal(draws,32768);
+    assert.equal(count.length,name.endsWith("-global-last")?4:3);
+    const [first,up,down,...other]=count;
+    for(const n of [first,...other]){
+      totals.target++;
+      if(n/draws<lo)totals.underBound++;
+      if(lo>.8){
+        totals.aboveGoal++;
+        if(n/draws<.8){totals.underGoal++;missed.push(name);}
+      }
+    }
+    for(const n of [up,down]){
+      totals.rival++;
+      if(n/draws>.05)totals.overSize++;
+    }
+  }
+  console.log("Diagnostic batches",totals,missed);
+  assert.deepEqual(totals,{target:21,underBound:10,aboveGoal:16,underGoal:2,rival:34,overSize:7});
+  assert.deepEqual(missed.sort(),["integrated-paper-none","tightened"]);
+  const old=detail.upper.extension["scaled-release"].up;
+  const updated=detail.upper.refits.refined["scaled-release-local"];
+  assert.ok(old.local[0]>5.96 && old.global_outer[0]>21.14);
+  assert.ok(Math.abs(updated.innovation[0]-.0603)<.00005 && updated.upper.dual<.7984);
   for(const [key,value] of Object.entries(context.data.models)){
     for(const [i,col] of ["none","local","global","global-last"].entries()){
       const name=key+"-"+col;

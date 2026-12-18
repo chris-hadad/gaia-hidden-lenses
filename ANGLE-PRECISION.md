@@ -172,9 +172,11 @@ upper interpolation cost is at most
  <.000081 .
 ```
 
-The falling minimum at fixed $`u`$ needs only matter interpolation
-with $`L<200`$. The same argument gives error below .000001
-inside the .00002 charge. The .001 spacing of the pivot
+The falling minimum at fixed $`u`$ needs only matter interpolation.
+Here $`L<200`$ and the rescaled $`f`$ is below 1.06. The linear
+density terms contribute no curvature. The error is at most
+$`2.5(1.06)(200)(.00005/.28)^2/8<.000003`$, inside the
+existing .00002 charge. The .001 spacing of the pivot
 integral level has its own chord correction. Extra allowances
 on the resulting falling mean are .00003 in the basic rule,
 .00004 in the sharper one.

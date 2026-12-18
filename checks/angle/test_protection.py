@@ -31,6 +31,21 @@ class Protection(unittest.TestCase):
         with patch.object(Path, "open", return_value=io.BytesIO(altered)):
             self.assertRaisesRegex(ValueError, "unrecognized input", regular, path)
 
+    def test_matter_interpolation(self):
+        from fractions import Fraction
+        from scale import MBAND, HIGH, surfaces
+
+        low, high = (Fraction(str(v)) for v in MBAND)
+        for law in ("scaled", "integrated"):
+            m = surfaces(law)[0]
+            self.assertEqual((m[0], m[-1]), MBAND)
+            self.assertLess(np.max(abs(np.diff(m) - 0.00005)), 1e-15)
+            step = (high - low) / (len(m) - 1)
+            error = Fraction(5, 2) * Fraction(str(HIGH)) * 200 * (step / low) ** 2 / 8
+            self.assertGreater(error, Fraction(1, 10**6))
+            self.assertLess(error, Fraction(3, 10**6))
+            self.assertLess(error, Fraction(2, 10**5))
+
     def test_display(self):
         bounds(0.8000837, 0.8012917, (80.007, 80.13))
         for a, b in (
