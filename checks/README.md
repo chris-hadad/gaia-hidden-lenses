@@ -13,6 +13,43 @@ python3 -BS checks/replay.py
 python3 -BS checks/test_reader.py
 ```
 
+## Checking shared errors
+
+[Overview](../NOISE.md) · [Held prediction](../MATRIX.md) · [Smallest shared fraction](../MINIMUM.md) · [Rotation](../ROTATION.md) · [Redshift response](../REDSHIFT.md) · [Numerical limits](../NOISE-PRECISION.md) · [Sources](../REFERENCES.md#shared-errors)
+
+For a four-measurement example with **no survey input**, run this from the root of the `cosmology` checkout. It uses only the Python standard library.
+
+```sh
+python3 -BS checks/noise/replay.py
+```
+
+The comparison starts with variance 1/2. Its minimum shared fraction is 1/2. Two equally precise readings leave variance 2/5 and 1/2 respectively. [Why this works](../ROTATION.md#a-small-example). This example alone does not verify a number from the surveys.
+
+For **the full calculation** put the four original files from [the unbinned instructions](#checking-the-unbinned-forecast) together in a separate directory, here called `raw`. Keep them out of version control. Check [the terms and credits](../REFERENCES.md#shared-errors) first. There are no automatic downloads. Run the commands in fresh processes with NumPy and SciPy. The reference environment was Python 3.14.8, NumPy 2.4.3 and SciPy 1.17.1 on Apple Silicon. Allow at least 4 GiB of free memory and several minutes, potentially much longer on other machines. The large optimization is single-threaded in the reference calculation.
+
+```sh
+python3 -B -W error -m unittest discover -s checks/noise -p 'test_*.py'
+python3 -B -W error checks/noise/replay.py --inputs raw
+python3 -B -W error checks/noise/replay.py --inputs raw --json > noise-results.json
+```
+
+The last two commands do the same computation. Run either. The final one saves detailed aggregate checks in a new file. The program authenticates the original survey summaries. It uses two redshift fields, equality of two opaque tokens, the error matrix and the acoustic design. No measured central value, individual contribution, group assignment, response row or fitted direction is reported.
+
+1. [Prediction](noise/blocks.py) uses only the permitted cross rectangles in covariance space. Expect 83,220 tested entries, rank 40 and a failed .01% goal, with relative error near .002369 as a fraction. [Both inverse representations](noise/model.py) and [a lower bound on the best possible fit](noise/obstruction.py) are separate checks.
+2. [The joint certificate](noise/certificate.py) works without a rank assumption on the shared covariance. [The optimized variance bound](noise/minimum.py) regenerates witnesses in memory. [A second check](noise/independent_bound.py) uses the supplied precision and exact small-block pivots. Both must place the minimum inside 12.608–12.612%. A search that stops at a different point must still pass both inequalities.
+3. [Forecast](noise/comparison.py) reuses [the earlier numerical definitions](angle), [angle proposals](../proposals/angle) and [baseline checks](../proposals/noise/reference.json). It keeps both directions, the same turning target and the full nuisance space. At reliability .40 expect a lower bound above .8017 without the angle and .8052 with it. The adverse orientation keeps the original ceilings. [Response tolerance](noise/tolerance.py) checks bias and correlation errors.
+4. [Four response models](noise/specific.py), [synthetic rivals](../proposals/noise/redshift.json) and [bounds after refitting](noise/price.py) check the extra redshift measurement. At reliability .90, [one test for the convex hull](noise/hull.py) must give a guarantee of at least .80004 with the angle, while the upper bound without it must be at most .79989. [Joint requirements](noise/joint_gain.py) and [direct integration](noise/diagnostic.py) check that narrow distinction.
+
+[The verifier](noise/verdict.py) checks these directions of rounding. Last digits and the path of the optimization can vary across numerical libraries. Investigate a failed condition before using a result. No code here tests the physical calibration of an instrument.
+
+Open [noise.html](../noise.html) offline. Optional checks use Node and Matplotlib. The first checks 1,092 combinations on the dial. The second also checks all the plotted guarantees against the full report. The last rebuilds the figure at a new path. Rendering may vary with fonts.
+
+```sh
+node checks/check_noise.cjs
+node checks/check_noise.cjs noise-results.json
+python3 -B checks/noise/figure.py reproduced-noise.png
+```
+
 ## Checking the angle
 
 [Results](../ANGLE.md) · [Model and source limits](../RULERS.md) · [Proof for free continuations](../HIDDEN-DISTANCE.md) · [Complete test](../SIGN-TESTS.md) · [Sharper test](../SHARPENING.md) · [Numerical limits](../ANGLE-PRECISION.md)

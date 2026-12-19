@@ -2,7 +2,7 @@
 
 **Branch `cosmology`** · **[Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)**
 
-[Angle explorer](#does-the-angle-see-the-turn) · [Survey explorer](#what-can-one-survey-comparison-buy) · [Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
+[Calibration dial](#which-error-would-you-measure) · [Angle explorer](#does-the-angle-see-the-turn) · [Survey explorer](#what-can-one-survey-comparison-buy) · [Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
 
 **When can different explanations fit the same measurements?**
 
@@ -10,6 +10,24 @@
 - **Gaia observations.** [Two models of one event](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/SENSITIVITY.md) fit closely with lenses weighing **5.23 and 8.00 times the Sun’s mass**. Both assume an unseen companion to the background star. Neither confirms one.
 
 On GitHub, open the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/cosmology). Choose `main` for Gaia or `cosmology` for distances.
+
+## Which error would you measure?
+
+**Sixth edition · 19 December 2026**
+
+Suppose a calibration program could measure one source of uncertainty in supernova brightness. **Which one would help us recognize a turn in dark energy?**
+
+We tried to predict 83,220 entries of the [Unite uncertainty matrix](MATRIX.md) using 40 shared components. The relative error was only 0.237%. Yet the approximation gave a misleading answer for a comparison of brightnesses at different redshifts. It put the shared fraction of that comparison’s variance at 8.09%. Using the full matrix, we can [put the minimum near 12.61%](MINIMUM.md). That allows any correlation between repeated measurements of the same candidate.
+
+![For one brightness comparison the 40-component fit gives 8.09% shared variance, below the 12.61% minimum. At the same calibration reliability, one reading caps power below 80% and another raises the guarantee above 80%, with or without the microwave background angle.](noise.png)
+
+**Try it.** Save [the calibration dial](noise.html) with **Download raw file**, or [download the branch ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/cosmology.zip) and open `noise.html`. Keep the reliability at 40%. Switch between **Aligned** and **Other**. The supernova uncertainties are identical. The instrument is equally precise. Changing which error it measures changes whether the 80% goal is reachable.
+
+Our goal is to recognize one turning history of dark energy at least 80% of the time, with at most 5% false alarms for every rival that only rises or only falls through redshift 2.4. We allow each survey its own brightness offset. In [a second example](REDSHIFT.md), measuring a particular kind of redshift error and adding the microwave background angle work together. Neither suffices alone. The margin is very small.
+
+These are **conditional forecasts**. The error matrix alone cannot tell us which disturbance comes from an instrument, or whether a real calibration would have the required response. We did not fit measured distances.
+
+[Results](NOISE.md) · [Matrix check](MATRIX.md) · [Variance proof](MINIMUM.md) · [Why direction matters](ROTATION.md) · [Numerical limits](NOISE-PRECISION.md) · [Reproduce the study](checks/README.md#checking-shared-errors)
 
 ## Does the angle see the turn?
 
@@ -144,7 +162,7 @@ This is a **forecast of what a specified experiment can distinguish**. The targe
 
 ## Reproduce the forecast
 
-For the latest result see [checking the angle](checks/README.md#checking-the-angle). The [third](checks/README.md#checking-the-unbinned-forecast), [fourth](checks/README.md#checking-the-survey-comparison) and fifth editions use the same four input files for full verification. From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
+For the latest result see [checking shared errors](checks/README.md#checking-shared-errors). The [third](checks/README.md#checking-the-unbinned-forecast), [fourth](checks/README.md#checking-the-survey-comparison), [fifth](checks/README.md#checking-the-angle) and sixth editions use the same four input files for full verification. From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
 
 ```sh
 python3 -BS checks/replay.py

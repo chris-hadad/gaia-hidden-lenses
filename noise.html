@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which error would you measure? · Cosmic distances</title>
+<style>
+:root{color-scheme:light dark;--paper:#fbfaf5;--card:#fff;--ink:#142f3d;--soft:#445f6c;--rule:#bfceca;--light:#eaf1ee;--accent:#006850;--quiet:#d3ece3;--blue:#245a87;--rust:#993f20;--focus:#355ae0;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--paper:#101d25;--card:#152a34;--ink:#f4f7f6;--soft:#b8cdd1;--rule:#486370;--light:#203a43;--accent:#78e4c0;--quiet:#254c49;--blue:#a4caf7;--rust:#ffb18b;--focus:#99c5ff;--on:#10202a}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1080px;margin:auto;padding:1.3rem clamp(1rem,4vw,3.4rem) 3rem}
+nav,footer{display:flex;gap:.45rem 1.35rem;flex-wrap:wrap;font-size:.93rem}nav{padding-bottom:1rem;border-bottom:1px solid var(--rule)}footer{margin-top:2rem;border-top:1px solid var(--rule);padding-top:1rem}a{color:var(--accent);font-weight:680;text-underline-offset:.18em}
+h1,h2,h3,p{margin:0 0 .85rem}h1,h2,h3{line-height:1.09;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(2.3rem,5.1vw,4rem)}h2{font-size:clamp(1.8rem,3vw,2.45rem)}h3{font-size:1.15rem}p{max-width:72ch;text-wrap:pretty}
+.tag{letter-spacing:.14em;font-size:.78rem;font-weight:790;color:var(--accent);margin:1.8rem 0 .65rem}.intro{font-size:1.14rem;max-width:70ch}.note{font-size:.9rem;color:var(--soft)}
+.panel{display:grid;grid-template-columns:1fr 1.11fr;background:var(--card);border:1px solid var(--rule);border-radius:18px;margin:1.3rem 0;overflow:hidden}
+.drawing{display:flex;flex-flow:column;justify-content:center;background:var(--light);padding:1.4rem clamp(.8rem,3vw,1.7rem)}
+svg{display:block;width:100%;max-width:410px;height:auto;margin:auto;overflow:visible;font:600 14px system-ui,sans-serif}
+svg text{fill:var(--ink)}.quiet{stroke:var(--rule)}.direction{stroke:var(--blue)}.tip{fill:var(--blue)}.shadow{stroke:var(--accent)}
+fieldset{border:0;padding:0;margin:0 0 1.15rem;min-width:0}legend,label{font-weight:690}legend{padding:0;margin-bottom:.45rem;font-size:.98rem}.options{display:flex;gap:.36rem;flex-wrap:wrap}
+button{font:inherit;font-size:.93rem;cursor:pointer;flex:1 0 auto;border:1px solid var(--rule);color:var(--ink);background:var(--paper);padding:.38rem .54rem;border-radius:8px;min-height:44px;font-weight:620}
+button:hover{border-color:var(--accent)}button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sliderHead{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.5rem}output{font-weight:800;font-size:1.35rem;color:var(--blue)}
+input{display:block;width:100%;min-height:42px;margin:0 0 .25rem;accent-color:var(--blue);cursor:pointer}
+.instrument{padding:clamp(1rem,3vw,1.8rem);min-width:0;align-self:center}.instrument p:last-child,.drawing p:last-child{margin-bottom:0}
+.result{padding-top:1rem;border-top:1px solid var(--rule);line-height:1.35}
+#verdict{font-weight:760;font-size:1.36rem;letter-spacing:-.03em;margin:0 0 .2rem}
+#chance{font-weight:790;line-height:1.17;font-size:clamp(1.75rem,3.4vw,2.48rem);margin:.25rem 0 .8rem;letter-spacing:-.035em}
+.ok{color:var(--accent)}.stop{color:var(--rust)}.open{color:var(--blue)}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.87rem;color:var(--soft)}
+.numbers b{display:block;font-size:1.24rem;color:var(--ink)}
+details{border-bottom:1px solid var(--rule);padding:0 0 1.15rem;margin-bottom:1.45rem}summary{font-weight:690;color:var(--blue);cursor:pointer}details p{margin-top:.8rem}
+.findings{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}.findings article{border-top:3px solid var(--accent);padding:1rem .2rem .1rem 0}.findings article:first-child{border-color:var(--rust)}
+.big{font-size:clamp(1.8rem,3.2vw,2.28rem);font-weight:800;letter-spacing:-.035em}
+@media(max-width:790px){body{font-size:16px}.panel,.findings{grid-template-columns:minmax(0,1fr)}svg{max-width:325px}.drawing{padding:1rem}.intro{font-size:1.06rem}.instrument{width:100%}.findings{gap:.25rem}.tag{letter-spacing:.09em}}
+@media(max-width:400px){.options button{padding:.35rem .42rem}#levels button{flex-basis:28%}.numbers{gap:.5rem}.drawing,.instrument{padding:.9rem}h1{font-size:2.12rem}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px double Highlight}.direction,.shadow,.quiet{stroke:CanvasText}.tip{fill:CanvasText}svg text{fill:CanvasText}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmic distances</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Switch to Gaia</a></nav>
+<div class="tag">COSMIC DISTANCES &nbsp; / &nbsp; 06</div>
+<h1>Which error would you measure?</h1>
+<p class="intro">Two instruments can be equally precise and still tell us very different things. Turn the arrow to change which shared error a new reading measures. The original supernova uncertainties stay exactly the same.</p>
+<p>We want an <strong>80% chance of recognizing a turn</strong> in the density of dark energy, with at most 5% false alarms against every rising or falling rival in the model. This is a forecast.</p>
+<noscript>Enable JavaScript to use the controls. At 40% reliability, without the microwave angle, the aligned case guarantees at least 80.17%. The other endpoint is capped at 79.52%.</noscript>
+<section class="panel" aria-label="Change the calibration">
+<div class="drawing">
+<svg viewBox="0 0 360 308" role="img" aria-labelledby="diagramTitle diagramDesc">
+<title id="diagramTitle">Direction of the new calibration reading</title>
+<desc id="diagramDesc">The horizontal projection is how much of the helpful error the instrument measures.</desc>
+<path d="M45 261H316M45 261V23" class="quiet" fill="none" stroke-width="2"/>
+<path d="M45 47A214 214 0 0 1 259 261" class="quiet" fill="none" stroke-width="1.8"/>
+<path d="M45 154A107 107 0 0 1 152 261M45 261L196.32 109.68" class="quiet" stroke-dasharray="4 5" fill="none" stroke-width="1.4"/>
+<text x="36" y="17">Other error</text><text x="196" y="300">Helpful error</text>
+<text x="210" y="108" style="fill:var(--soft);font-size:13px">45°</text>
+<path id="drop" d="M259 261V261" class="direction" stroke-dasharray="4 4" fill="none" stroke-width="1.6"/>
+<path id="shadow" d="M45 272H259" class="shadow" stroke-width="6" stroke-linecap="round"/>
+<g id="needle" transform="rotate(0 45 261)"><path d="M45 261H246" class="direction" stroke-width="4.5"/><path d="M259 261L242 253V269Z" class="tip"/></g>
+<circle cx="45" cy="261" r="6" fill="var(--ink)"/>
+</svg>
+<div class="sliderHead"><label for="turn">Turn the reading</label><output for="turn" id="degrees">0°</output></div>
+<input id="turn" type="range" min="0" max="90" step="1" value="0" aria-describedby="axes">
+<div class="options" id="presets"><button data-value="0">Aligned</button><button data-value="45">Halfway</button><button data-value="90">Other</button></div>
+<p class="note" id="axes" style="margin-top:.8rem">The blue arrow lives in a diagram of errors. Its horizontal projection, shown below it, sets the useful part of the reading.</p>
+</div>
+<div class="instrument">
+<fieldset><legend>Reliability of the new reading</legend><div class="options" id="levels">
+<button data-value="10">10%</button><button data-value="20">20%</button><button data-value="40" aria-pressed="true">40%</button><button data-value="60">60%</button><button data-value="80">80%</button><button data-value="100">100%</button>
+</div></fieldset>
+<fieldset><legend>Include the microwave background angle?</legend><div class="options" id="cmb"><button data-value="0" aria-pressed="true">Without angle</button><button data-value="1">With angle</button></div></fieldset>
+<div class="result" role="status" aria-live="polite" aria-atomic="true">
+<div id="verdict" class="ok">The goal is reachable</div>
+<div id="chance">At least 80.17%</div>
+<p id="why">One test clears the goal for the specified turning history and every group offset.</p>
+</div>
+<div class="numbers"><div>Effective reliability<b id="effective">40.00%</b></div><div>Test used<b id="tested">40% case</b></div></div>
+</div>
+</section>
+<details><summary>Where the steps and bounds come from</summary>
+<p>Reliability is the fraction of the new reading’s variance explained by the error it measures. The rest is independent noise. The microwave angle is a separate observation. The dial above has no physical angle on the sky.</p>
+<p>At a rotation of φ, the two brightness comparisons see an effective reliability of <strong>reliability × cos² φ</strong>. At 45°, they see half as much. We can always add independent noise to use the next weaker verified test. The guarantee can therefore move in steps. An inconclusive bound leaves the question open.</p>
+<p>At 90° the reading misses all four adverse directions in two pairs of rival histories. Near 90° a separate bound can also rule out the goal when the remaining overlap is small enough. A ceiling applies to every test. A guarantee describes one test.</p>
+</details>
+<h2>What stays fixed?</h2>
+<p>We used the uncertainty matrix of 2,884 supernova measurements. We allowed a separate, unknown brightness level in each of 20 survey groups. The same matrix is compatible with both ends of the dial.</p>
+<div class="findings">
+<article><h3>A simple model misses</h3><div class="big stop">0.237% error</div><p>Forty shared components predicted a withheld part of the matrix closely, but missed our 0.01% target. Even a fit that could see that entire rectangle would miss by at least 0.169%.</p></article>
+<article><h3>A minimum we can bound</h3><div class="big ok">12.608–12.612%</div><p>The smallest possible shared fraction of the variance of one brightness comparison lies in this interval. The actual fraction could be much higher. Local errors here can connect only measurements of the same candidate.</p></article>
+</div>
+<p class="note">We assumed scaled sound horizons, release errors for the acoustic ratios and, when using the microwave angle, a specified continuation of the turn. We have no evidence that an actual instrument measures the helpful error. We did not fit the observed distances. All calculations on this page run locally.</p>
+<footer><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/NOISE.md">Read the results</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/ROTATION.md">Check the argument</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/checks/README.md#checking-shared-errors">Reproduce it</a></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+// Conservative lower endpoints, in percent. Columns omit and include the microwave angle.
+const table=[
+ [0,79.22,79.55],[1,79.24,79.58],[2.5,79.28,79.61],[5,79.34,79.67],
+ [10,79.46,79.79],[15,79.58,79.91],[20,79.69,80.03],[25,79.81,80.15],
+ [40,80.17,80.52],[60,80.65,81.00],[80,81.12,81.48],[100,81.60,81.96]
+];
+function bounds(level,angle,microwave){
+ const square=({0:1,30:.75,45:.5,60:.25,90:0})[angle]??Math.cos(Math.PI*angle/180)**2;
+ const effective=level*square;
+ const exact=[0,30,45,60,90].includes(angle);
+ const use=table.filter(row=>row[0]<=effective-(exact?0:1e-10)).at(-1)||table[0];
+ const lower=use[1+microwave];
+ const k=microwave ? .15 : .25;
+ const orthogonal=angle===90;
+ const weak=level<100&&6.5*effective<(100-level)*k*k-1e-10;
+ const upper=orthogonal?[79.52,79.84][microwave]:weak?[79.86,79.96][microwave]:null;
+ const state=lower>=80?"ok":upper===null?"open":"stop";
+ return {effective,lower,upper,step:use[0],state};
+}
+let strength=40,mode=0;
+function draw(){
+ const angle=Number(el("turn").value);
+ const rad=Math.PI*angle/180;
+ const point=[45+214*Math.cos(rad),261-214*Math.sin(rad)];
+ el("needle").setAttribute("transform","rotate("+(-angle)+" 45 261)");
+ el("shadow").setAttribute("d","M45 272H"+point[0]);
+ el("drop").setAttribute("d","M"+point.join(" ")+"V261");
+ el("degrees").textContent=angle+"°";
+ el("turn").setAttribute("aria-valuetext",angle+" degrees from the helpful direction");
+ for(const [name,value] of [["levels",strength],["cmb",mode],["presets",angle]]){
+  for(const b of el(name).children)b.setAttribute("aria-pressed",String(Number(b.dataset.value)===value));
+ }
+ const row=bounds(strength,angle,mode);
+ el("effective").textContent=row.effective.toFixed(2)+"%";
+ el("tested").textContent=row.upper===null?(row.step?row.step+"% case":"Original"):"Ceiling";
+ el("verdict").className=row.state;
+ el("verdict").textContent={ok:"The goal is reachable",open:"The bounds leave it open",stop:"The goal is out of reach"}[row.state];
+ el("chance").textContent=row.upper===null?"At least "+row.lower.toFixed(2)+"%":"At most "+row.upper.toFixed(2)+"%";
+ el("why").textContent=row.state==="ok"?"One test clears the goal for the specified turning history and every group offset.":row.state==="stop"?"Even the best test cannot guarantee 80% while protecting both kinds of rivals.":"The verified test falls short of a guarantee. A different test might still succeed.";
+ el("diagramDesc").textContent="The arrow is "+angle+" degrees from the helpful direction. The two comparisons see "+row.effective.toFixed(2)+" percent effective reliability.";
+}
+for(const b of el("levels").children)b.addEventListener("click",()=>{strength=Number(b.dataset.value);draw()});
+for(const b of el("cmb").children)b.addEventListener("click",()=>{mode=Number(b.dataset.value);draw()});
+for(const b of el("presets").children)b.addEventListener("click",()=>{el("turn").value=b.dataset.value;draw()});
+el("turn").addEventListener("input",draw);
+draw();
+</script>
+</body>
+</html>
