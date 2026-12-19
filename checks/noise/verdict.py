@@ -74,6 +74,24 @@ def whole(response):
     )
 
 
+def smooth_endpoints(power):
+    # For a noiseless reading the extra four orthogonalities on actual
+    # admissible rivals must hold in addition to the limiting ones.
+    require(power["certified_rank_floor"] >= 13, "rotation dimension")
+    for key, upper, goal in zip(
+        NAMES, (0.795116, 0.798358), (0.7952, 0.7984), strict=True
+    ):
+        rec = power[key]["ceiling"]
+        require(
+            len(rec["weights"]) == 2
+            and min(rec["weights"]) > 0
+            and sum(rec["weights"]) < 3
+            and rec["dual"] < upper
+            and upper + 3 * 0.000004 < goal,
+            "smooth endpoint allowance",
+        )
+
+
 def check(groups):
     require(
         set(groups)
@@ -125,6 +143,7 @@ def check(groups):
         "profile arithmetic",
     )
     power = groups["power"]
+    smooth_endpoints(power)
     require(
         power["status"] == "common orientation"
         and power["certified_rank_floor"] >= 161

@@ -54,7 +54,13 @@ if(process.argv[2]){
   assert(input.tolerance[name].weak.maximum<6.5);
   assert(v.calibrated["0.4"].lower*100>=[80.17,80.52][j]);
  }
- assert(input.power.certified_rank_floor>=9);
+ assert(input.power.certified_rank_floor>=13);
+ assert(input.obstruction.auxiliary.singletons.ranks["40"].relative_floor>=.002190);
+ for(const [j,name] of ["scaled-release-none","scaled-release-local"].entries()){
+  const c=input.power[name].ceiling;
+  const bump=.000004*(c.weights[0]+c.weights[1]);
+  assert(bump<.000012 && c.dual+bump<[.7952,.7984][j]);
+ }
  assert.equal(input.prediction.n_entries,83220);
  assert.equal((input.prediction.frames[2].errors["40"].relative*100).toFixed(3),"0.237");
  assert(input.obstruction.held.c.ranks["40"].relative_floor>=.00169);

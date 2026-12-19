@@ -147,7 +147,7 @@ No inference about the exact number of nonzero directions
 above that lower bound.
 
 The discrepancy persists for singleton keys alone. The split
-there has 1,318 by 1,313 entries with a .2191% lower bound
+there has 1,318 by 1,313 entries with a .2190% lower bound
 at rank 40. Above redshift .10 the lower bound is .0765%,
 at or below it .1748%. We resolve at least 44 and 215
 directions respectively. Across that redshift boundary,

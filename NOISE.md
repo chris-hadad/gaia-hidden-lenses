@@ -48,9 +48,10 @@ in relative error. This looks small, but the target was .01%.
 
 Could better fitting fix it? Even seeing the missing entries
 would leave at least .169% error for any such 40-component
-model. And the approximation fails in a direction that matters.
-It assigns just 8.09% of a particular brightness comparison’s
-variance to shared errors.
+model. After checking the predictions, we made a separate
+40-component reconstruction using the **entire matrix**.
+This full fit assigns just 8.09% of a particular brightness
+comparison’s variance to shared errors.
 
 [Two bounds](MINIMUM.md) put the **minimum possible** fraction
 between 12.608% and 12.612%. One is a mathematical restriction

@@ -17,7 +17,7 @@ On GitHub, open the branch menu above the [file list](https://github.com/chris-h
 
 Suppose a calibration program could measure one source of uncertainty in supernova brightness. **Which one would help us recognize a turn in dark energy?**
 
-We tried to predict 83,220 entries of the [Unite uncertainty matrix](MATRIX.md) using 40 shared components. The relative error was only 0.237%. Yet the approximation gave a misleading answer for a comparison of brightnesses at different redshifts. It put the shared fraction of that comparison’s variance at 8.09%. Using the full matrix, we can [put the minimum near 12.61%](MINIMUM.md). That allows any correlation between repeated measurements of the same candidate.
+We used 40 shared components to predict 83,220 withheld entries of the [Unite uncertainty matrix](MATRIX.md). The relative error was only 0.237%, though it missed our accuracy goal. After scoring the prediction, we fitted a separate 40-component model to the entire matrix. That full fit assigned 8.09% of one brightness comparison’s variance to shared errors. Without limiting the number of components, we can [put the minimum near 12.61%](MINIMUM.md). That allows any correlation between repeated measurements of the same candidate.
 
 ![For one brightness comparison the 40-component fit gives 8.09% shared variance, below the 12.61% minimum. At the same calibration reliability, one reading caps power below 80% and another raises the guarantee above 80%, with or without the microwave background angle.](noise.png)
 

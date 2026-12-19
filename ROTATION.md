@@ -152,26 +152,47 @@ establish impossibility. For a known direction a stronger
 reading can simulate any weaker one by adding fresh noise.
 
 **Alignment that cannot suffice.** Use the same $`D,G,X`$ and
-the same reliability. Choose $`a`$ orthogonal to the three score
-responses and to $`X^tP d_j`$ for the four original brightness
-differences $`d_j`$ from the two pairs of rivals, including
-their chosen group offsets. At most seven constraints. The
-precision minor certifies at least 161 latent dimensions.
+the same reliability. First choose **admissible smooth rivals**
+in addition to the two pairs of limiting histories. Before
+adding the reading, use [smooth approximation of the complete
+predictions](RIVALS.md#what-counts-as-a-continuation)
+to come within .00001 in whitened norm for each of the four
+mean vectors. Keep their chosen offsets and the same target.
+Each original Gaussian law changes by at most .000004 in
+total variation. The integral of the positive part is the
+supremum over all tests with values in $`[0,1]`$ of target
+power minus the two weighted rival probabilities. It increases
+by at most .000004 times the sum of its two likelihood weights.
+Both sums are below three. Even adding .000012 to .795116
+and .798358 respectively still gives less than the displayed
+.7952 and .7984.
+
+Choose a unit direction $`b`$ orthogonal to the helpful $`a`$,
+to the three score responses and to $`X^tP d_j`$ for **all eight**
+brightness differences, four limiting and four smooth. These
+are at most twelve constraints in at least 161 dimensions,
+by the precision minor. Use $`b`$ in the new measurement.
 Consider the full likelihood of the original observations
 and the new reading. Its extra standardized coordinate is the
 innovation of $`Z`$ after regressing on the original observations.
 For a brightness displacement $`d`$ its mean shift up to sign is
 
 ```math
-\frac{\sqrt{t}\, a^t X^tP d}
- {\sqrt{1-t\,a^tX^tP X a}} .
+\frac{\sqrt{t}\, b^t X^tP d}
+ {\sqrt{1-t\,b^tX^tP X b}}
 ```
 
-For $`t<1`$ this vanishes on both pairs. At $`t=1`$ if a
-denominator vanishes, the reading on the three relevant
-means is a common deterministic linear image of the original
-data, since the numerator is zero. The same two upper bounds
-remain valid even for a rule using **all** the observations.
+whenever the denominator is positive. This vanishes on
+all chosen rivals. If the denominator vanishes at $`t=1`$,
+then on the target and the two **actual smooth rivals** in
+each experiment the reading is the very same deterministic
+linear function of the target-centered observations. This
+follows from the zero numerator on those means. Its addition
+cannot change the three-law comparison. We use continuity
+only before adding the reading. With a noiseless relation,
+distinct nearby means could otherwise have disjoint supports.
+The same two displayed upper bounds therefore remain valid
+even for a rule using **all** the observations.
 The old test can always ignore this reading. This establishes
 the unchanged verdict, without asserting unchanged optimal power
 between the two bounds.
@@ -228,9 +249,8 @@ an unknown fixed offset** is different, as in the
 
 ### Turning the direction between the two examples
 
-Choose the second direction $`b`$ perpendicular also to $`a`$.
-The extra constraint is harmless at rank at least 161.
-Measure $`a\cos\phi+b\sin\phi`$. The two main brightness
+With the same $`a,b`$, measure $`a\cos\phi+b\sin\phi`$.
+The two main brightness
 comparisons in either experiment see the covariances of an
 aligned reading with effective reliability $`t\cos^2\phi`$.
 The guards still use their original law and the union bound.

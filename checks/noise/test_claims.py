@@ -3,10 +3,30 @@
 import unittest
 
 import shared  # noqa: F401
-from verdict import envelope, whole
+from verdict import envelope, whole, smooth_endpoints, NAMES
 
 
 class Claims(unittest.TestCase):
+    def test_smooth_before_augmenting(self):
+        # For an exact monitor Z=Y-mu, Y-Z detects every nonzero shift
+        # in mean. Continuity of the old data does not help in this law.
+        from fractions import Fraction
+
+        delta = Fraction(1, 10**18)
+        for observation in (Fraction(-1), Fraction(0), Fraction(8, 3)):
+            self.assertEqual(observation - (observation - delta), delta)
+            self.assertNotEqual(observation - (observation - delta), 0)
+        pair = dict(ceiling=dict(dual=0.7951159, weights=[0.6, 2.3]))
+        proof = {name: pair for name in NAMES}
+        proof["certified_rank_floor"] = 13
+        smooth_endpoints(proof)
+        self.assertRaises(
+            ValueError, smooth_endpoints, dict(proof, certified_rank_floor=12)
+        )
+        for change in (dict(dual=0.7951161), dict(weights=[1.0, 2.1])):
+            bad = proof | {NAMES[0]: dict(ceiling=pair["ceiling"] | change)}
+            self.assertRaises(ValueError, smooth_endpoints, bad)
+
     def test_precision(self):
         a = dict(
             certificate=dict(lower=0.126085, upper=0.126117, objective=0.87),
