@@ -121,7 +121,7 @@ def draw(dest):
     text(
         47,
         624,
-        "Draw until 2,815 values are kept. Each test protects against every screen allowed at that point.",
+        "Centered normal draws before screening. Each test protects against every screen allowed at that point.",
         11,
         soft,
     )

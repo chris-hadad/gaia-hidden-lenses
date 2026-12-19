@@ -7,6 +7,14 @@ const vm = require("node:vm");
 const page = fs.readFileSync(path.join(__dirname,"..","scatter.html"),"utf8");
 const raw = page.match(/<script type="application\/json" id="results">(.+?)<\/script>/s)[1];
 const data = JSON.parse(raw);
+const guide = fs.readFileSync(path.join(__dirname,"..","README.md"),"utf8");
+const label = guide.match(/!\[([^\]]+)\]\(scatter\.png\)/)[1];
+const chart = fs.readFileSync(path.join(__dirname,"scatter","figure.py"),"utf8");
+for(const text of [label, chart, page]){
+ assert(text.includes("Centered normal draws before screening"));
+ assert(text.includes("2,815 retained"));
+ assert(/rejection probability per (draw|attempt)/i.test(text));
+}
 const ctx={document:{getElementById:id=>{assert.equal(id,"results");return {textContent:raw};}}};
 vm.runInNewContext(page.split("<script>")[1].split("let mode=")[0]+"\nthis.show=read;",ctx,{timeout:1500});
 assert.equal(data.rank,2815);

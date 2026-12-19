@@ -88,7 +88,7 @@ footer{justify-content:flex-start;border:0;border-top:1px solid var(--line);padd
 <nav aria-label="Studies"><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmic distances</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Switch to Gaia</a></nav>
 <div class="tag">Experiment 07 &nbsp; / &nbsp; Supernova uncertainties</div>
 <h1>What can screening hide?</h1>
-<p class="small sample"><strong>2,815 retained draws</strong> · Each new draw has a chance of being screened out.</p>
+<p class="small sample"><strong>2,815 retained draws</strong> · Centered normal draws before screening.</p>
 <p class="top">Imagine a sample with less scatter than expected. Could we tell whether the original errors were smaller, or whether the screening process removed unusual readings?</p>
 <div class="options">
  <section>
@@ -108,7 +108,7 @@ footer{justify-content:flex-start;border:0;border-top:1px solid var(--line);padd
   <h2 id="plotTitle">Best guaranteed chance of detection</h2>
   <div class="legend"><strong class="green"><span class="dot"></span>Outliers first</strong><strong class="red"><span class="square"></span>Any pattern</strong></div>
   <svg viewBox="0 0 580 365" role="img" aria-labelledby="plotTitle chartDesc">
-   <desc id="chartDesc">For 2,815 retained draws, power falls as the permitted rejection probability per draw increases. A screen that favors small deviations allows stronger detection. Current numbers follow the chart.</desc>
+   <desc id="chartDesc">With centered normal draws before screening and 2,815 retained values, power falls as the permitted rejection probability per draw increases. A screen that favors small deviations allows stronger detection. Current numbers follow the chart.</desc>
    <g id="axes"></g>
    <path id="mono" class="teal line"></path>
    <path id="free" class="rust line" stroke-dasharray="9 8"></path>
