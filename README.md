@@ -2,7 +2,7 @@
 
 **Branch `cosmology`** · **[Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)**
 
-[Calibration dial](#which-error-would-you-measure) · [Angle explorer](#does-the-angle-see-the-turn) · [Survey explorer](#what-can-one-survey-comparison-buy) · [Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
+[Screening explorer](#what-if-the-sample-is-too-quiet) · [Calibration dial](#which-error-would-you-measure) · [Angle explorer](#does-the-angle-see-the-turn) · [Survey explorer](#what-can-one-survey-comparison-buy) · [Brightness calculator](#can-a-smooth-summary-hide-the-turn) · [Redshift explorer](#which-three-distances-matter) · [Power forecast](FORECAST.md) · [Acoustic calculator](#try-the-two-histories) · [Checks](checks/README.md)
 
 **When can different explanations fit the same measurements?**
 
@@ -10,6 +10,22 @@
 - **Gaia observations.** [Two models of one event](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/SENSITIVITY.md) fit closely with lenses weighing **5.23 and 8.00 times the Sun’s mass**. Both assume an unseen companion to the background star. Neither confirms one.
 
 On GitHub, open the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/cosmology). Choose `main` for Gaia or `cosmology` for distances.
+
+## What if the sample is too quiet?
+
+**Seventh edition · 19 December 2026**
+
+Suppose a set of supernova measurements clusters unusually close to a smooth curve. Are the quoted errors too large? Did the analysis remove unusual measurements? And would reducing those errors help us recognize a turn in dark energy?
+
+In a [Gaussian experiment](SCATTER.md) using the **uncertainty matrix** for 2,884 measurements, one test can detect a 7% drop in all the standard deviations more than 99.99% of the time. If only the errors shared across candidates shrink, the same test can have just **8.64%** power. In that example even the best test, given the exact error components and the true brightness curve, gets [about 18%](SHARED-TEST.md).
+
+![A 7% drop in the standard deviation of 2,815 independent normal draws. With up to 2% screened out, the best guaranteed detection probability is about 85.9% when larger deviations are preferentially removed and 60.3% under arbitrary screening.](scatter.png)
+
+**Try a different screen.** Save [the interactive chart](scatter.html) with **Download raw file**, or [download the branch ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/cosmology.zip) and open `scatter.html`. Start with 2% loss. The two lines give the best guaranteed chance of detection under different restrictions on which draws can be rejected. Change what “7%” means. Even that small difference changes which cases reach 80%.
+
+The chart is a hypothetical experiment. Screening a survey is more complicated than removing independent draws. We studied the measurement design and uncertainty matrix. **We did not test any observed brightnesses or fit any measured distance.** A low scatter result alone could not tell us which uncertainties to reduce in a cosmological forecast.
+
+[Results](SCATTER.md) · [Why a wrong curve can be safe](SCATTER-TEST.md) · [Selection and rounding](SCREENING-RESULTS.md) · [Shared errors](SHARED-TEST.md) · [Sources](SCATTER-SOURCES.md) · [Reproduce the study](checks/README.md#checking-scatter)
 
 ## Which error would you measure?
 
@@ -162,7 +178,7 @@ This is a **forecast of what a specified experiment can distinguish**. The targe
 
 ## Reproduce the forecast
 
-For the latest result see [checking shared errors](checks/README.md#checking-shared-errors). The [third](checks/README.md#checking-the-unbinned-forecast), [fourth](checks/README.md#checking-the-survey-comparison), [fifth](checks/README.md#checking-the-angle) and sixth editions use the same four input files for full verification. From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
+For the latest result see [checking scatter](checks/README.md#checking-scatter). The [third](checks/README.md#checking-the-unbinned-forecast), [fourth](checks/README.md#checking-the-survey-comparison), [fifth](checks/README.md#checking-the-angle), [sixth](checks/README.md#checking-shared-errors) and seventh editions use the same four input files for full verification. From the root of the `cosmology` branch, run the two earlier examples offline with Python 3.10 or later.
 
 ```sh
 python3 -BS checks/replay.py

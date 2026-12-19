@@ -13,6 +13,43 @@ python3 -BS checks/replay.py
 python3 -BS checks/test_reader.py
 ```
 
+## Checking scatter
+
+[Overview](../SCATTER.md) · [Power](../SCATTER-POWER.md) · [Selection](../SCREENING.md) · [Known and unknown components](../SHARED-TEST.md) · [Sources and credits](../SCATTER-SOURCES.md)
+
+Start with **two ideal normal distributions**, without data files. From the root of the `cosmology` branch, run
+
+```sh
+python3 -BS checks/scatter/replay.py
+```
+
+This uses only the Python standard library. It checks the point where the two densities cross and computes how much screening can make them identical. For a true standard deviation 93% of the quoted one the loss is about .03510456 under arbitrary screening and .07 under the outlier restriction.
+
+For **the screening chart alone**, use Python with NumPy and SciPy. The reference run used Python 3.14.8, NumPy 2.4.3 and SciPy 1.17.1 on Apple Silicon. No survey files needed. Use a fresh output path. Node and Matplotlib are optional for the last two commands.
+
+```sh
+python3 -B -W error -m unittest discover -s checks/scatter -p 'test_*.py'
+python3 -B -W error checks/scatter/replay.py --screening > screening-grid.json
+node checks/check_scatter.cjs screening-grid.json
+python3 -B checks/scatter/figure.py reproduced-scatter.png
+```
+
+The [chart calculation](scatter/dial.py) assumes the reported rank of 2,815. It evaluates 41 loss limits under both SD conventions, each with two screening assumptions. The [Node check](check_scatter.cjs) verifies the numerical bounds and displayed results. The [figure builder](scatter/figure.py) uses the embedded grid in [the offline chart](../scatter.html). Save the chart to disk to explore all the settings. Font and platform changes can affect the reproduced PNG.
+
+For **full verification**, use the same four unmodified files and names as in [the unbinned instructions](#checking-the-unbinned-forecast). Follow [the source terms](../SCATTER-SOURCES.md#statistical-context-and-rights). Keep the input directory, called `raw` here, separate from the published files. No program downloads data. Use at least 4 GiB of available memory. Allow several minutes. Run each command in a fresh process.
+
+```sh
+python3 -B -W error checks/scatter/replay.py --inputs raw --json > scatter-results.json
+node checks/check_scatter.cjs scatter-results.json
+```
+
+Omit `--json` and the redirection for the same numerical calculation with a short summary. The [verifier](scatter/reproduce.py) computes 14 groups using the earlier [authenticated readers](surveys/loading.py) and [geometry check](angle/survey.py). The acoustic pair checks consistency with the earlier study. Its error scale has no role in calculating dispersion. The supernova projection uses just two redshift coordinates, equality of two opaque fields in file order, and the supplied total precision. Neither an observed distance nor an individual measurement difference enters the calculations.
+
+1. [Rank](scatter/contrast.py) and [sensitivity](scatter/profiles.py) should give 131, 221 and 2,815 dimensions after eliminating the stated unknowns. [Probabilities](scatter/tails.py) and [independent checks](scatter/precision_check.py) verify the critical counts. The 7% SD reduction needs at least 597 centered normal contrasts. With an unknown common scale in the specified reference experiment, the 2,815 contrasts need at least 734 independent reference coordinates.
+2. [Two screening games](scatter/selection.py), [positive probability sums](scatter/independent.py) and [joint shift and rounding allowances](scatter/rounded.py) compare power at a fixed 5% false-alarm limit. Look for about 60.3% and 85.9% at 2% loss for the .93 ratio. The rounded, bounded-mean check gives a lower bound above 81.5% under the outlier restriction.
+3. [The variance split](scatter/paired_solver.py) is regenerated in memory. [Both inequalities](scatter/trace_bound.py) must place the minimum shared contribution inside 157.76–157.81 standardized units. [Component checks](scatter/partial.py), [unknown variance losses](scatter/loss.py) and the [full-information comparison](scatter/oracle.py) test different questions. For the chosen split, the full-table ceiling from the independent inequality must be below 23.61% for a change restricted to the shared component.
+4. [The result checks](scatter/verdict.py) concern calculations in the proposed experiments. The [history](../PROVENANCE.md#seventh-cosmology-edition-19-december-2026) describes failed and refined calculations. The path of the optimizer and the last digits can vary. Investigate any failure before relying on a reported bound. No passing computation validates a sampling model for the sky.
+
 ## Checking shared errors
 
 [Overview](../NOISE.md) · [Held prediction](../MATRIX.md) · [Smallest shared fraction](../MINIMUM.md) · [Rotation](../ROTATION.md) · [Redshift response](../REDSHIFT.md) · [Numerical limits](../NOISE-PRECISION.md) · [Sources](../REFERENCES.md#shared-errors)

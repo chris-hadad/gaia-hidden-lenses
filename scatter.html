@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What can screening hide? · Cosmic distances</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf9f3;--card:#fffefa;--ink:#132f3e;--soft:#405b67;--line:#c2cfca;--sea:#006851;--rust:#9e3e1e;--mint:#e1f3e9;--focus:#3364c2;--mist:#edf1ef}
+@media(prefers-color-scheme:dark){:root{--paper:#0d1f27;--card:#132c36;--ink:#f3f5ec;--soft:#c3d2d3;--line:#47626c;--sea:#7de0bf;--rust:#ffab87;--mint:#18473e;--focus:#ffce81;--mist:#203b46}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-rendering:optimizeLegibility}
+main{width:min(1040px,94%);margin:auto;padding:18px 8px 52px}
+nav,footer,.spread,.legend,.level{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;align-items:center;justify-content:space-between}
+nav,footer{font-size:.91rem;border-bottom:1px solid var(--line);padding:4px 0 15px}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(2.3rem,5.4vw,4.35rem)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.044em;margin:.4rem 0 1.1rem}
+h2{font-size:1.26rem;line-height:1.3;letter-spacing:-.02em}
+h3{font-size:1.03rem;line-height:1.35}
+.top{max-width:54rem;color:var(--soft);font-size:1.1rem}
+.tag{text-transform:uppercase;letter-spacing:.15em;font-weight:740;font-size:.76rem;color:var(--sea);margin:2.1rem 0 .76rem}
+.options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start;padding:1.3rem 0;margin:1.6rem 0 .2rem;border-top:1px solid var(--line)}
+.controls{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.92rem}
+button{font:inherit;font-weight:630;font-size:.92rem;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.7rem .85rem;min-height:45px;border-radius:.4rem}
+button:hover{border-color:var(--sea)}
+button[aria-pressed=true]{background:var(--mint);border:2px solid var(--sea);color:var(--sea);padding:calc(.7rem - 1px) calc(.85rem - 1px)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.small{font-size:.91rem;line-height:1.48;color:var(--soft)}
+#explain{margin-top:.66rem}
+output,.num,.number{font-variant-numeric:tabular-nums}
+output{font-size:1.45rem;font-weight:750;line-height:1.15}
+input[type=range]{margin:4px 0 0;display:block;width:100%;height:44px;accent-color:var(--sea);cursor:pointer}
+.level{margin-top:-.4rem;color:var(--soft);font-size:.83rem}
+#presets{margin-top:.66rem}
+#presets button{flex:1 1 18%;min-width:3rem;padding:.44rem;font-size:.88rem}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px}
+.study{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(225px,1fr);gap:1.5rem;padding:1.75rem;margin-top:.7rem}
+.plot{align-self:center}
+.legend{justify-content:flex-start;font-size:.94rem;margin:.6rem 0 0;gap:.5rem 1.1rem}
+.green{color:var(--sea)}.red{color:var(--rust)}
+.dot,.square{display:inline-block;width:.7em;height:.7em;margin-right:.47em;background:currentColor;vertical-align:.04em}
+.dot{border-radius:50%}
+svg{display:block;overflow:visible;width:100%;height:auto;margin-bottom:.65rem}
+svg text{fill:var(--soft);font-size:17px;font-weight:550}
+svg .goal{fill:var(--ink);font-weight:720}
+svg .rust{stroke:var(--rust);fill:var(--rust)}
+svg .teal{stroke:var(--sea);fill:var(--sea)}
+svg .line{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+svg .mark{stroke:var(--card);stroke-width:3}
+aside{display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line);padding-left:1.75rem}
+.score{padding:.9rem 0}
+.score+.score{border-top:1px solid var(--line)}
+.num{font-weight:740;font-size:clamp(2.05rem,4.2vw,3.25rem);line-height:1.08;letter-spacing:-.045em;display:block;margin:.42rem 0}
+#summary{grid-column:1/-1;padding:1rem 1.18rem;background:var(--mist);border-radius:9px;font-weight:580}
+.caution{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem 2rem;border-bottom:1px solid var(--line);padding:1.6rem .25rem}
+.caution p{margin-top:.53rem;max-width:42rem}
+.fa{color:var(--rust);text-align:right;font-weight:650}
+.fa .number{display:block;font-size:2.2rem;line-height:1.05;letter-spacing:-.04em}
+details{margin:1.3rem 0 1.5rem}
+summary{font-weight:650;cursor:pointer;min-height:44px;padding:.38rem 0}
+details p{margin:.65rem 0;max-width:49rem}
+footer{justify-content:flex-start;border:0;border-top:1px solid var(--line);padding-top:1rem}
+@media(max-width:820px){
+ .options,.study{grid-template-columns:1fr;gap:1.25rem}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;border:0;border-top:1px solid var(--line);padding:1rem 0 0}
+ .score{padding:0}.score+.score{border:0}
+ .caution{grid-template-columns:1fr}.fa{text-align:left}
+}
+@media(max-width:530px){
+ body{font-size:16px} main{padding:12px 5px 30px;width:94%}
+ .tag{font-size:.69rem;margin-top:1.55rem}.top{font-size:1rem}
+ .study{padding:1rem;gap:.92rem}h2{font-size:1.13rem}h3{font-size:.96rem}
+ .small,.legend{font-size:.87rem}.legend{gap:.33rem .87rem}
+ svg text{font-size:22px}
+ aside{gap:1rem}
+ .score .num{font-size:clamp(1.55rem,7.8vw,2.3rem)}
+ #summary{padding:.88rem;font-size:.96rem}
+ .controls button{padding:.62rem}.controls button[aria-pressed=true]{padding:calc(.62rem - 1px)}
+ .spread{gap:.35rem}output{font-size:1.19rem}
+}
+@media(max-width:370px){aside{grid-template-columns:1fr}.score+.score{border-top:1px solid var(--line);padding-top:.9rem}#kind button{width:100%}.score .num{font-size:2rem}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Studies"><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmic distances</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Switch to Gaia</a></nav>
+<div class="tag">Experiment 07 &nbsp; / &nbsp; Supernova uncertainties</div>
+<h1>What can screening hide?</h1>
+<p class="top">Imagine a sample with less scatter than expected. Could we tell whether the original errors were smaller, or whether the screening process removed unusual readings?</p>
+<div class="options">
+ <section>
+  <h2 id="meaning">What does 7% mean?</h2>
+  <div class="controls" id="kind" role="group" aria-labelledby="meaning"><button type="button" aria-pressed="true">7% less scatter</button><button type="button" aria-pressed="false">7% overstatement</button></div>
+  <p id="explain" class="small"></p>
+ </section>
+ <section>
+  <div class="spread"><h2><label for="lost">Maximum loss to screening</label></h2><output for="lost" id="shown">2.0%</output></div>
+  <input type="range" id="lost" min="0" max="40" step="1" value="20" aria-label="Maximum loss per independent draw, in percent">
+  <div class="level" aria-hidden="true"><span>0%</span><span>4%</span></div>
+  <div class="controls" id="presets" role="group" aria-label="Try a screening limit"><button type="button" data-i="0">None</button><button type="button" data-i="10">1%</button><button type="button" data-i="20">2%</button><button type="button" data-i="40">4%</button></div>
+ </section>
+</div>
+<div class="card study">
+ <section class="plot">
+  <h2 id="plotTitle">Best guaranteed chance of detection</h2>
+  <div class="legend"><strong class="green"><span class="dot"></span>Outliers first</strong><strong class="red"><span class="square"></span>Any pattern</strong></div>
+  <svg viewBox="0 0 580 365" role="img" aria-labelledby="plotTitle chartDesc">
+   <desc id="chartDesc">Power falls as more measurements can be screened out. A screen that favors small deviations allows stronger detection at a given loss. Current numbers follow the chart.</desc>
+   <g id="axes"></g>
+   <path id="mono" class="teal line"></path>
+   <path id="free" class="rust line" stroke-dasharray="9 8"></path>
+   <path id="pointer" stroke="var(--ink)" stroke-width="1.6" fill="none"></path>
+   <circle id="tealSpot" class="teal mark" r="8"></circle>
+   <rect id="redSpot" class="rust mark" width="14" height="14"></rect>
+  </svg>
+  <p class="small">One hypothetical test at each setting, with at most 5% false alarms. The chart uses 2,815 noise comparisons and no observed brightnesses.</p>
+ </section>
+ <aside aria-label="Power by screening assumption">
+  <section class="score">
+   <h3 class="green"><span class="dot"></span>Outliers first</h3>
+   <span class="num" id="good"></span>
+   <p class="small">Smaller absolute deviations are at least as likely to be kept as larger ones.</p>
+  </section>
+  <section class="score">
+   <h3 class="red"><span class="square"></span>Any pattern</h3>
+   <span class="num" id="any"></span>
+   <p class="small">The screen can favor small, large or intermediate deviations.</p>
+  </section>
+ </aside>
+ <div id="summary" role="status" aria-atomic="true"></div>
+</div>
+<section class="caution">
+ <div><h2>What if we ignored the screen?</h2>
+ <p class="small">Suppose the original scatter is exactly right. Set a fixed cutoff on absolute deviations so each draw has the selected chance of being dropped. Apply the ordinary 5% test to the retained draws. This is how often it gives a false alarm.</p></div>
+ <div class="fa"><span class="number" id="naive"></span>false alarms</div>
+</section>
+<details>
+ <summary>How to read this experiment</summary>
+ <p>The horizontal axis bounds the chance that an individual noise draw is removed. On the vertical axis, power is the chance of detecting a real drop in standard deviation. Each rule protects against every allowed screen, which can differ between explanations. Power assumes centered normal draws before screening. The false-alarm limit allows any original mean under the stated noise model.</p>
+ <p>These are numerical bounds on the best possible worst-case probability, displayed approximately. We use a different rule at each setting. The connected points are spaced 0.1 percentage point apart. A 5% result can mean the two explanations give identical observations. Guessing at random would do just as well.</p>
+ <p>We used the number of contrasts in the unanchored Unite design. Actual selection acts earlier and can involve many readings together. The percentage of supernova rows removed does not tell us the screening probability for independent noise draws. There is no measurement here of how often the survey makes a mistake.</p>
+</details>
+<footer><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/SCATTER.md">Results and limits</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/SCREENING.md">Proof and assumptions</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/checks/README.md#checking-scatter">Reproduction</a></footer>
+<noscript>This offline chart needs JavaScript. The text and numerical tables are in SCATTER.md.</noscript>
+</main>
+<script type="application/json" id="results">{"grid":[{"cases":[[0.9999415523333874,0.9999415523333874],[0.9999415523333874,0.9999415523333874],[0.9997416330250974,0.9997416330250974],[0.9997416330250974,0.9997416330250974]],"lost":0,"naive":0.05},{"cases":[[0.9997811383503475,0.9997839311655313],[0.9998087847901582,0.9998116611431581],[0.9991584342888528,0.9991629022396484],[0.9992561591859672,0.9992609474619563]],"lost":1,"naive":0.10783919462816},{"cases":[[0.9994439441657219,0.9994471626426857],[0.9995699548259038,0.999573278383384],[0.9980677079554403,0.9980730845167654],[0.9984699647483636,0.99847577489071]],"lost":2,"naive":0.1849179806024679},{"cases":[[0.9987857205297254,0.9987895734704854],[0.9991591733352452,0.9991631336601619],[0.9961427558229166,0.996149393376893],[0.9972331816983093,0.9972403620697652]],"lost":3,"naive":0.28157426195965785},{"cases":[[0.9976047256982699,0.9976094323587773],[0.9984996270587307,0.9985044247076055],[0.9929880718228651,0.9929962571916445],[0.9953979732783058,0.9954068204999237]],"lost":4,"naive":0.39226413547839606},{"cases":[[0.9956262846695281,0.9956320800921059],[0.9974980222260266,0.9975038719907535],[0.9881260012340933,0.9881359594541527],[0.9928035279192833,0.9928143085077477]],"lost":5,"naive":0.5086025219573681},{"cases":[[0.9924973361334395,0.9925044497581355],[0.9960452103666181,0.9960523356473601],[0.9810120229475144,0.9810239270578552],[0.9892806305403908,0.9892935884384755]],"lost":6,"naive":0.6213981717909407},{"cases":[[0.9877885380924567,0.987797177287219],[0.9940180744842034,0.9940267002264577],[0.9710619883605307,0.9710759070271882],[0.9846579081767274,0.9846732376065792]],"lost":7,"naive":0.7226990050522972},{"cases":[[0.981005519221218,0.9810158520320229],[0.991282499279902,0.9912928442251148],[0.9576893443786504,0.9577052728102531],[0.9787686198813721,0.9787864753954707]],"lost":8,"naive":0.8072491669570778},{"cases":[[0.9716100495771751,0.9716221763733022],[0.9876972641120008,0.9877095268796799],[0.9403493676914884,0.9403671785801219],[0.9714575692082771,0.9714780473909488]],"lost":9,"naive":0.8730064256394319},{"cases":[[0.9590505332911388,0.9590644848199377],[0.9831186369061755,0.9831329846358438],[0.9185860747831175,0.9186055389369123],[0.9625875730874165,0.9626107077893965]],"lost":10,"naive":0.9207630208800008},{"cases":[[0.9427999361967638,0.9428156463470398],[0.9774053928295776,0.9774219696877566],[0.8920769806509052,0.8920978106834633],[0.9520452210723316,0.9520709892113624]],"lost":11,"naive":0.9532082529489101},{"cases":[[0.9223978934447757,0.9224152226651737],[0.9704240388347907,0.9704429357637839],[0.8606708196803408,0.8606926428470991],[0.9397455220957328,0.9397738328050599]],"lost":12,"naive":0.973858934611127},{"cases":[[0.897493109382002,0.8975118303578946],[0.9620538304473183,0.9620751058392207],[0.8244137313918131,0.8244361438720431],[0.9256353231676689,0.9256660495463196]],"lost":13,"naive":0.9861876774837828},{"cases":[[0.8678813424662595,0.8679011610387202],[0.9521914802394869,0.9522151330355945],[0.7835610414251928,0.7835836151303113],[0.9096954190696764,0.9097283492252831]],"lost":14,"naive":0.9930989071715518},{"cases":[[0.8335349453879238,0.8335555221472805],[0.9407551301511297,0.9407811151464451],[0.7385730413208281,0.7385953590851939],[0.8919411050419048,0.891976028670644]],"lost":15,"naive":0.9967399545649782},{"cases":[[0.7946203968496596,0.7946413398669473],[0.9276876059683272,0.9277158292253169],[0.6900950235861433,0.6901167424236718],[0.8724216570253626,0.8724582854347646]],"lost":16,"naive":0.9985440382875388},{"cases":[[0.7515016294737341,0.7515226003498162],[0.912958644545456,0.9129889680903798],[0.6389238130749832,0.6389445945298345],[0.8512183927612279,0.8512564301120412]],"lost":17,"naive":0.999385283782465},{"cases":[[0.7047286164779296,0.7047492428000255],[0.8965661640520873,0.8965984147537375],[0.5859636437155927,0.5859832663294241],[0.8284418059411737,0.8284809644271269]],"lost":18,"naive":0.9997546519541212},{"cases":[[0.6550118512428589,0.6550318337679234],[0.8785364975677442,0.8785704708821567],[0.5321761634762763,0.532194429627041],[0.8042279612991109,0.8042679117204291]],"lost":19,"naive":0.9999074318141619},{"cases":[[0.6031854919097577,0.6032045425474861],[0.8589236865200843,0.858959133683539],[0.478528525824909,0.4785453304865416],[0.7787341835331046,0.7787746241703876]],"lost":20,"naive":0.9999669858105321},{"cases":[[0.5501622466798821,0.5501801778764729],[0.8378078157865912,0.8378444881619661],[0.4259443782993488,0.42595968873188006],[0.7521344611520407,0.7521750611327583]],"lost":21,"naive":0.9999888702252514},{"cases":[[0.4968844636637526,0.4969011426072403],[0.8152927318180578,0.8153303589168936],[0.3752612381358369,0.37527504744320656],[0.7246146380300743,0.7246551323812568]],"lost":22,"naive":0.9999964534723985},{"cases":[[0.4442754083028718,0.44429072699361033],[0.791502991596856,0.7915413007508033],[0.3271968929567837,0.3272092587946991],[0.6963678030563258,0.6964079136053376]],"lost":23,"naive":0.9999989318500575},{"cases":[[0.39319468677539715,0.39320864119481286],[0.7665805120004514,0.7666192327137873],[0.282326617012979,0.28233763273383483],[0.6675896893306107,0.6676291650927563]],"lost":24,"naive":0.9999996959471588},{"cases":[[0.3444011242802585,0.34441371499493],[0.7406808426995194,0.7407197008446462],[0.24107154378384416,0.2410813108172927],[0.6384745563923764,0.6385131735573747]],"lost":25,"naive":0.9999999182054529},{"cases":[[0.29852502510735424,0.298536318821245],[0.7139693318649004,0.7140080707285055],[0.20369750131107447,0.20370614568442777],[0.6092114479083289,0.6092490175123048]],"lost":26,"naive":0.99999997920624},{"cases":[[0.25605114471223156,0.2560612200250169],[0.6866173227472085,0.6866557146649109],[0.1703231361796288,0.17033077861944662],[0.5799810180702106,0.5800173969888476]],"lost":27,"naive":0.9999999950050595},{"cases":[[0.21731215977529822,0.21732111298683915],[0.6587985144894215,0.6588363373630831],[0.14093514379527244,0.14094190791744032],[0.5509528850378507,0.5509879311168535]],"lost":28,"naive":0.9999999988664134},{"cases":[[0.1824919165872485,0.18249986250211495],[0.6306855214439626,0.6307225686167314],[0.11540854878129479,0.11541454898608214],[0.5222834904965751,0.5223170975129038]],"lost":29,"naive":0.9999999997569349},{"cases":[[0.1516367722498423,0.15164381939653473],[0.6024467686680584,0.6024828802904683],[0.09352974367140396,0.09353508607690968],[0.49411457778694345,0.49414667494710873]],"lost":30,"naive":0.9999999999507305},{"cases":[[0.12467301969185361,0.12467927754929566],[0.574243794265394,0.5742788234176841],[0.07502025060593259,0.07502503089918246],[0.4665721730168836,0.4666027128930235]],"lost":31,"naive":0.999999999990353},{"cases":[[0.10142823659990892,0.10143380766197539],[0.5462290202152148,0.5462628333167088],[0.05955953514352774,0.05956383729911254],[0.43976607082053515,0.43979501773061785]],"lost":32,"naive":0.9999999999982789},{"cases":[[0.08165444446518356,0.08165942363458076],[0.5185438319598445,0.518576344530256],[0.05,0.05],[0.41378963611985226,0.41381699782275605]],"lost":33,"naive":0.9999999999997642},{"cases":[[0.06505119983614636,0.06505567217057501],[0.49131722651294346,0.49134835508813723],[0.05,0.05],[0.388720139934143,0.38874591463625885]],"lost":34,"naive":0.9999999999999274},{"cases":[[0.05128713484680304,0.05129117596565642],[0.4646648270912185,0.46469452641474795],[0.05,0.05],[0.3646192696323461,0.3646434820319461]],"lost":35,"naive":0.9999999999998022},{"cases":[[0.05,0.05],[0.43868830026326844,0.4387165380767257],[0.05,0.05],[0.341533917650483,0.3415566099936523]],"lost":36,"naive":1},{"cases":[[0.05,0.05],[0.41347513225508997,0.4135018920004659],[0.05,0.05],[0.3194972091573664,0.3195184421067179]],"lost":37,"naive":1},{"cases":[[0.05,0.05],[0.3890986814249122,0.38912396648683717],[0.05,0.05],[0.2985296345946866,0.29854945692181595]],"lost":38,"naive":0.9999999999999016},{"cases":[[0.05,0.05],[0.36561860034516347,0.36564243873368235],[0.05,0.05],[0.27864022978347885,0.27865870294398626]],"lost":39,"naive":0.9999999999998619},{"cases":[[0.05,0.05],[0.3430813935208684,0.3431038013198401],[0.05,0.05],[0.25982784444590157,0.25984504890946064]],"lost":40,"naive":0.9999999999998721}],"rank":2815}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("results").textContent).grid;
+const x=i=>73+i*12.1, y=p=>299-258*p;
+const center=p=>(p[0]+p[1])/2;
+const chance=p=>p>.999?">99.9%":(100*p).toFixed(1)+"%";
+const select=(i,m)=>[data[i].cases[m*2],data[i].cases[m*2+1]];
+const meets=row=>row[0]>=.8?"yes":row[1]<.8?"no":"open";
+function read(i,m){
+ const [a,b]=select(i,m),any=chance(center(a)),good=chance(center(b)),naive=chance(data[i].naive);
+ let text="Neither screen allows an 80% guarantee.";
+ if(meets(a)==="yes")text="Both screening assumptions allow at least 80% power.";
+ else if(meets(b)==="yes")text="Only the outlier restriction allows at least 80% power.";
+ if([a,b].some(v=>meets(v)==="open"))text="A numerical interval overlaps the 80% goal.";
+ if(a[1]===.05)text+=" Under arbitrary screening the two explanations can match exactly.";
+ return {any,good,naive,text};
+}
+let mode=0;
+function draw(){
+ const i=+el("lost").value,value=(i/10).toFixed(1)+"%";
+ el("shown").textContent=value;
+ el("lost").setAttribute("aria-valuetext",value);
+ el("explain").textContent=mode===0?"The true standard deviation is 93% of the stated one.":"The stated standard deviation is 107% of the true one. The true value is about 93.46% of the stated one.";
+ [...el("kind").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(mode===j)));
+ [...el("presets").children].forEach(b=>b.setAttribute("aria-pressed",String(i===+b.dataset.i)));
+ const message=read(i,mode);
+ for(const key of ["any","good","naive"])el(key).textContent=message[key];
+ el("summary").textContent=message.text+" With up to "+value+" loss, the chances are "+message.good+" with outliers first and "+message.any+" with any pattern.";
+ const [a,b]=select(i,mode);
+ ["free","mono"].forEach((id,k)=>el(id).setAttribute("d",data.map((v,j)=>(j?"L":"M")+x(j)+" "+y(center(v.cases[mode*2+k]))).join(" ")));
+ el("pointer").setAttribute("d","M"+x(i)+" "+y(1)+"V"+y(0));
+ el("redSpot").setAttribute("x",x(i)-7);el("redSpot").setAttribute("y",y(center(a))-7);
+ el("tealSpot").setAttribute("cx",x(i));el("tealSpot").setAttribute("cy",y(center(b)));
+}
+function start(){
+ const axes=el("axes");
+ for(let j=0;j<=100;j+=20){
+  const pos=y(j/100),goal=j===80;
+  axes.insertAdjacentHTML("beforeend",'<path d="M73 '+pos+'H557" stroke="var(--'+(goal?'ink':'line')+')" stroke-dasharray="'+(goal?'5 5':'none')+'"/><text x="63" y="'+(pos+6)+'" text-anchor="end" class="'+(goal?'goal':'')+'">'+j+'%</text>');
+ }
+ for(let j=0;j<=4;j++)axes.insertAdjacentHTML("beforeend",'<text text-anchor="middle" x="'+x(10*j)+'" y="329">'+j+'%</text>');
+ axes.insertAdjacentHTML("beforeend",'<text text-anchor="middle" x="315" y="359">Maximum loss to screening</text>');
+ [...el("kind").children].forEach((b,j)=>b.addEventListener("click",()=>{mode=j;draw();}));
+ [...el("presets").children].forEach(b=>b.addEventListener("click",()=>{el("lost").value=b.dataset.i;draw();}));
+ el("lost").addEventListener("input",draw);
+ draw();
+}
+start();
+</script>
+</body>
+</html>
