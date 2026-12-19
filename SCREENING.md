@@ -60,7 +60,12 @@ a parent law with unspecified selection.
 
 ## The optimal comparison when more must survive
 
-Specify $`r`$ ordered innovations. Use the lower retention
+Specify $`r`$ ordered **retained** innovations. For each one,
+repeat fresh attempts until accepted. Bound the probability of
+rejecting each attempt before its value is seen. The number
+of attempts is random. We do not start with a fixed number
+and remove a set fraction. The comparison uses the accepted
+values alone. Use the lower retention
 limit $`p`$ on **both** sides and the same limit on every
 coordinate. Assume independent draws, or allow any sequential
 law where at each step conditional on the preceding retained

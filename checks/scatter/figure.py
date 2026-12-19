@@ -59,7 +59,15 @@ def draw(dest):
         return 504 - 282 * prob
 
     text(47, 38, "COSMIC DISTANCES     /     SCREENING", 10, green, True)
-    text(1102, 38, "Hypothetical noise   ·   2,815 contrasts", 11, soft, False, "right")
+    text(
+        1102,
+        38,
+        "Hypothetical noise   ·   2,815 retained draws",
+        11,
+        soft,
+        False,
+        "right",
+    )
     text(45, 91, "What can 2% screening hide?", 25, ink, True)
     text(
         47,
@@ -75,7 +83,7 @@ def draw(dest):
         text(87, v, str(t) + "%", 11, soft, False, "right")
     for j in [0, 10, 20, 30, 40]:
         text(x(j), 530, str(j // 10) + "%", 12, ink, j == 20, "center")
-    text(x(20), 566, "Maximum fraction screened out", 12, ink, True, "center")
+    text(x(20), 566, "Maximum rejection probability per draw", 12, ink, True, "center")
     rule(x(20), y(1), x(20), y(0), ink, 1.1)
     for idx, color, stroke, shape in [
         (1, green, "-", "o"),
@@ -113,7 +121,7 @@ def draw(dest):
     text(
         47,
         624,
-        "Centered normal draws before selection. Each point allows a test designed for that loss limit and rule.",
+        "Draw until 2,815 values are kept. Each test protects against every screen allowed at that point.",
         11,
         soft,
     )

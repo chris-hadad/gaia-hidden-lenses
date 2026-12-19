@@ -161,7 +161,11 @@ a miscalibrated noise law.
   continuous rule guarantees 80.26%. At 206 even the
   upper bound is 79.86%. For the reciprocal the last
   budgets are 183 and 180. The [annulus proof](COMPONENTS.md#a-converse-for-every-decision-rule)
-  treats unrestricted loss directions. The release alone
+  requires arbitrary loss directions **and** every target
+  miss direction on the bounding sphere. The smooth class
+  inherits the sufficient rule. It need not include the
+  adverse sphere, so the converse cannot be transferred
+  to that class. The release alone
   does not establish a suitable maximum deficit.
 * **Fixed shared errors.** The nominal test can warn most
   of the time with no change at all in the local noise.

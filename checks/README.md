@@ -34,7 +34,7 @@ node checks/check_scatter.cjs screening-grid.json
 python3 -B checks/scatter/figure.py reproduced-scatter.png
 ```
 
-The [chart calculation](scatter/dial.py) assumes the reported rank of 2,815. It evaluates 41 loss limits under both SD conventions, each with two screening assumptions. The [Node check](check_scatter.cjs) verifies the numerical bounds and displayed results. The [figure builder](scatter/figure.py) uses the embedded grid in [the offline chart](../scatter.html). Save the chart to disk to explore all the settings. Font and platform changes can affect the reproduced PNG.
+The [chart calculation](scatter/dial.py) assumes the reported rank of 2,815. It fixes 2,815 retained draws and evaluates 41 rejection probability limits per draw under both SD conventions, each with two screening assumptions. The [Node check](check_scatter.cjs) verifies the numerical bounds and displayed results. The [figure builder](scatter/figure.py) uses the embedded grid in [the offline chart](../scatter.html). Save the chart to disk to explore all the settings. Font and platform changes can affect the reproduced PNG.
 
 For **full verification**, use the same four unmodified files and names as in [the unbinned instructions](#checking-the-unbinned-forecast). Follow [the source terms](../SCATTER-SOURCES.md#statistical-context-and-rights). Keep the input directory, called `raw` here, separate from the published files. No program downloads data. Use at least 4 GiB of available memory. Allow several minutes. Run each command in a fresh process.
 

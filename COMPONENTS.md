@@ -138,16 +138,20 @@ blocks dominate the corresponding blocks of $`R`$,
 ```
 
 Take the exact same partition and total law for the two bounds.
-Search by adding log determinants of $`D`$ and $`C-D`$ to the linear
+**The initial search failed.** We tried adding log determinants of $`D`$ and $`C-D`$ to the linear
 objective in correlation units, with positive coefficients
 from .5 to .000008. The restricted curvature of the negative
 barrier uses $`H\mapsto AHA+EHE`$ for inverses $`A=D^{-1}`$
-and $`E=(C-D)^{-1}`$. Use a scaled Newton proposal with a
-decreasing step. Propose the Gram factor of the scaled second
-inverse as the dual. This adapts [the earlier scalar
+and $`E=(C-D)^{-1}`$. We used a scaled Newton step and proposed the Gram factor
+of the scaled second inverse as the dual. This adapts [the earlier scalar
 method](MINIMUM.md) to the precision of an entire
-contrast space. Neither optimization convergence nor duality
-equality is needed. Check both witnesses in the original units.
+contrast space. Those proposals stalled or failed our checks.
+
+For the results use the [paired solver](checks/scatter/paired_solver.py)
+and [its derivation](SHARED-TRACE.md#two-coupled-steps). It searches
+for the two matrices together. We check both witnesses in the
+original units without relying on optimization convergence or
+duality equality.
 
 ### Arithmetic safeguards
 

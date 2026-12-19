@@ -2,9 +2,10 @@
 
 [Distance guide](README.md) (`cosmology`) · [Switch to Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
 
-**At 2% possible loss, the selection rule changes the
-answer.** Start with 2,815 independent, centered normal
-noise coordinates. Could we still detect a 7% reduction
+**At a 2% limit on rejection probability per draw, the
+selection rule changes the answer.** Draw independent,
+centered normal innovations until **2,815 have been
+retained**. Could we still detect a 7% reduction
 in their parent standard deviations, requiring at most
 5% false alarms? If a screen can use the deviations
 arbitrarily, **no rule can guarantee even 61%**. If the
@@ -18,6 +19,13 @@ brackets](checks/scatter/study.py) · [Joint rounding checks](checks/scatter/rou
 · [What was selected](SCATTER-SOURCES.md).
 
 ## Why the fractions matter
+
+The 2,815 are the values entering the test. The number
+of attempts and how many actually fail are random. A
+fixed initial sample followed by deletion of a prescribed
+number of values would give a different experiment.
+Throughout, a loss limit bounds rejection probability
+per draw before seeing its value.
 
 The two experiments allow loss on both hypotheses, with
 potentially different screens. For each scalar innovation the
@@ -44,7 +52,7 @@ two numerical methods. Arbitrary means are permitted on
 the null sides. Every entry concerns a **separate** rule
 chosen for its declared maximum loss and SD ratio.
 
-| Maximum loss per innovation | Arbitrary, .93 | Favors small deviations, .93 | Arbitrary, 1/1.07 | Favors small deviations, 1/1.07 |
+| Maximum rejection probability per draw | Arbitrary, .93 | Favors small deviations, .93 | Arbitrary, 1/1.07 | Favors small deviations, 1/1.07 |
 |---|---:|---:|---:|---:|
 | 0 | 99.994–99.995% | 99.994–99.995% | 99.974–99.975% | 99.974–99.975% |
 | .1% | 99.97–99.98% | 99.98–99.99% | 99.91–99.92% | 99.92–99.93% |

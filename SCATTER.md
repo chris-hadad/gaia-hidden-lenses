@@ -66,12 +66,14 @@ oscillation [takes power down to 27%](SCATTER-POWER.md).
 
 ## What if the sample has been screened?
 
-![Best guaranteed power for a 7% drop in scatter in 2,815 centered normal comparisons. With up to 2% screening, preferential removal of outliers permits 85.9% power. Arbitrary screening limits it to about 60.3%.](scatter.png)
+![With 2,815 retained draws and at most 2% rejection probability on each attempt to sample a centered normal population with 7% less scatter, preferential removal of outliers permits 85.9% power. Arbitrary screening limits it to about 60.3%.](scatter.png)
 
 Consider a different question. Could we detect a reduction
 in the original scatter **before** some readings were lost?
-Suppose each independent noise draw has at most a 2% chance
-of being screened out. We want one test that works for
+Draw until **2,815 values have been retained**. Suppose
+each new attempt has at most a 2% chance of being screened
+out. The number attempted and the fraction actually lost
+can vary. We want one test that works for
 every permitted screen, including different screens under
 the different explanations.
 

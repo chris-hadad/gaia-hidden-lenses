@@ -19,7 +19,7 @@ h1,h2,h3,p{margin:0}
 h1{font:normal clamp(2.3rem,5.4vw,4.35rem)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-.044em;margin:.4rem 0 1.1rem}
 h2{font-size:1.26rem;line-height:1.3;letter-spacing:-.02em}
 h3{font-size:1.03rem;line-height:1.35}
-.top{max-width:54rem;color:var(--soft);font-size:1.1rem}
+.sample{margin-bottom:.65rem}.top{max-width:54rem;color:var(--soft);font-size:1.1rem}
 .tag{text-transform:uppercase;letter-spacing:.15em;font-weight:740;font-size:.76rem;color:var(--sea);margin:2.1rem 0 .76rem}
 .options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start;padding:1.3rem 0;margin:1.6rem 0 .2rem;border-top:1px solid var(--line)}
 .controls{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.92rem}
@@ -88,6 +88,7 @@ footer{justify-content:flex-start;border:0;border-top:1px solid var(--line);padd
 <nav aria-label="Studies"><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmic distances</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Switch to Gaia</a></nav>
 <div class="tag">Experiment 07 &nbsp; / &nbsp; Supernova uncertainties</div>
 <h1>What can screening hide?</h1>
+<p class="small sample"><strong>2,815 retained draws</strong> · Each new draw has a chance of being screened out.</p>
 <p class="top">Imagine a sample with less scatter than expected. Could we tell whether the original errors were smaller, or whether the screening process removed unusual readings?</p>
 <div class="options">
  <section>
@@ -96,8 +97,8 @@ footer{justify-content:flex-start;border:0;border-top:1px solid var(--line);padd
   <p id="explain" class="small"></p>
  </section>
  <section>
-  <div class="spread"><h2><label for="lost">Maximum loss to screening</label></h2><output for="lost" id="shown">2.0%</output></div>
-  <input type="range" id="lost" min="0" max="40" step="1" value="20" aria-label="Maximum loss per independent draw, in percent">
+  <div class="spread"><h2><label for="lost">Rejection limit per draw</label></h2><output for="lost" id="shown">2.0%</output></div>
+  <input type="range" id="lost" min="0" max="40" step="1" value="20" aria-label="Maximum rejection probability per draw, in percent">
   <div class="level" aria-hidden="true"><span>0%</span><span>4%</span></div>
   <div class="controls" id="presets" role="group" aria-label="Try a screening limit"><button type="button" data-i="0">None</button><button type="button" data-i="10">1%</button><button type="button" data-i="20">2%</button><button type="button" data-i="40">4%</button></div>
  </section>
@@ -107,7 +108,7 @@ footer{justify-content:flex-start;border:0;border-top:1px solid var(--line);padd
   <h2 id="plotTitle">Best guaranteed chance of detection</h2>
   <div class="legend"><strong class="green"><span class="dot"></span>Outliers first</strong><strong class="red"><span class="square"></span>Any pattern</strong></div>
   <svg viewBox="0 0 580 365" role="img" aria-labelledby="plotTitle chartDesc">
-   <desc id="chartDesc">Power falls as more measurements can be screened out. A screen that favors small deviations allows stronger detection at a given loss. Current numbers follow the chart.</desc>
+   <desc id="chartDesc">For 2,815 retained draws, power falls as the permitted rejection probability per draw increases. A screen that favors small deviations allows stronger detection. Current numbers follow the chart.</desc>
    <g id="axes"></g>
    <path id="mono" class="teal line"></path>
    <path id="free" class="rust line" stroke-dasharray="9 8"></path>
@@ -115,7 +116,7 @@ footer{justify-content:flex-start;border:0;border-top:1px solid var(--line);padd
    <circle id="tealSpot" class="teal mark" r="8"></circle>
    <rect id="redSpot" class="rust mark" width="14" height="14"></rect>
   </svg>
-  <p class="small">One hypothetical test at each setting, with at most 5% false alarms. The chart uses 2,815 noise comparisons and no observed brightnesses.</p>
+  <p class="small">Draw until 2,815 values have been retained. Each setting gets one test with at most 5% false alarms. No observed brightnesses enter the chart.</p>
  </section>
  <aside aria-label="Power by screening assumption">
   <section class="score">
@@ -138,7 +139,7 @@ footer{justify-content:flex-start;border:0;border-top:1px solid var(--line);padd
 </section>
 <details>
  <summary>How to read this experiment</summary>
- <p>The horizontal axis bounds the chance that an individual noise draw is removed. On the vertical axis, power is the chance of detecting a real drop in standard deviation. Each rule protects against every allowed screen, which can differ between explanations. Power assumes centered normal draws before screening. The false-alarm limit allows any original mean under the stated noise model.</p>
+ <p>The horizontal axis bounds the chance that each new attempt is rejected. The number of attempts is random. Every test uses 2,815 retained draws. On the vertical axis, power is the chance of detecting a real drop in standard deviation. Each rule protects against every allowed screen, which can differ between explanations. Power assumes centered normal draws before screening. The false-alarm limit allows any original mean under the stated noise model.</p>
  <p>These are numerical bounds on the best possible worst-case probability, displayed approximately. We use a different rule at each setting. The connected points are spaced 0.1 percentage point apart. A 5% result can mean the two explanations give identical observations. Guessing at random would do just as well.</p>
  <p>We used the number of contrasts in the unanchored Unite design. Actual selection acts earlier and can involve many readings together. The percentage of supernova rows removed does not tell us the screening probability for independent noise draws. There is no measurement here of how often the survey makes a mistake.</p>
 </details>
@@ -174,7 +175,7 @@ function draw(){
  [...el("presets").children].forEach(b=>b.setAttribute("aria-pressed",String(i===+b.dataset.i)));
  const message=read(i,mode);
  for(const key of ["any","good","naive"])el(key).textContent=message[key];
- el("summary").textContent=message.text+" With up to "+value+" loss, the chances are "+message.good+" with outliers first and "+message.any+" with any pattern.";
+ el("summary").textContent=message.text+" At a "+value+" rejection limit per draw, the chances are "+message.good+" with outliers first and "+message.any+" with any pattern.";
  const [a,b]=select(i,mode);
  ["free","mono"].forEach((id,k)=>el(id).setAttribute("d",data.map((v,j)=>(j?"L":"M")+x(j)+" "+y(center(v.cases[mode*2+k]))).join(" ")));
  el("pointer").setAttribute("d","M"+x(i)+" "+y(1)+"V"+y(0));
@@ -188,7 +189,7 @@ function start(){
   axes.insertAdjacentHTML("beforeend",'<path d="M73 '+pos+'H557" stroke="var(--'+(goal?'ink':'line')+')" stroke-dasharray="'+(goal?'5 5':'none')+'"/><text x="63" y="'+(pos+6)+'" text-anchor="end" class="'+(goal?'goal':'')+'">'+j+'%</text>');
  }
  for(let j=0;j<=4;j++)axes.insertAdjacentHTML("beforeend",'<text text-anchor="middle" x="'+x(10*j)+'" y="329">'+j+'%</text>');
- axes.insertAdjacentHTML("beforeend",'<text text-anchor="middle" x="315" y="359">Maximum loss to screening</text>');
+ axes.insertAdjacentHTML("beforeend",'<text text-anchor="middle" x="315" y="359">Maximum rejection probability per draw</text>');
  [...el("kind").children].forEach((b,j)=>b.addEventListener("click",()=>{mode=j;draw();}));
  [...el("presets").children].forEach(b=>b.addEventListener("click",()=>{el("lost").value=b.dataset.i;draw();}));
  el("lost").addEventListener("input",draw);
