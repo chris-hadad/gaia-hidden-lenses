@@ -91,9 +91,12 @@ def table():
 
 
 def verify():
-    require(diagram() == (ROOT / "geometry.svg").read_text(), "changed illustration")
+    require(
+        diagram() == (ROOT / "geometry.svg").read_text(encoding="utf-8"),
+        "changed illustration",
+    )
     t = table()
-    s = (ROOT / "motion.html").read_text()
+    s = (ROOT / "motion.html").read_text(encoding="utf-8")
     require(
         "const means=" + json.dumps(t, separators=(",", ":")) + ";" in s,
         "changed table",

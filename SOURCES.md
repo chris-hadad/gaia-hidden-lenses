@@ -19,6 +19,8 @@ We credit the European Space Agency, Gaia and the Gaia Data Processing and Analy
 
 ## How the study developed
 
+The first review of the complete study led to an explicit safeguard for out-of-model records near the mask threshold and an encoding fix for the standalone illustration check. The numerical results for the stated physical population are unchanged.
+
 We began with equal-frequency cosine averages in two directions. They can cancel a common independent circular error before selection. After a cut the same calculation can fail. We then studied a difference of velocity squares, constructed equal speed laws and tested an independent longer measurement. Adding the price of rejected velocities, keeping corrupted reports separate from actual companions and protecting against an incorrectly timed inner orbit changed the interpretation.
 
 The refined power calculation, the 500-record design, its three-dimensional counterexample, the speed-only test and the correction for period variation were developed after the initial synthetic comparison. They are separate conditional arguments, not multiple opportunities to make a discovery at a common 1% error rate. The correction itself changed after a failed test on ordinary pairs. The [reproduction guide](checks/README.md) describes what is checked and where the guarantees end.
