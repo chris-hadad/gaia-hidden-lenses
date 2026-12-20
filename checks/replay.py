@@ -123,6 +123,9 @@ def verify_assets(folder, rows):
 
 
 def main():
+    from flash import verify
+
+    verify()
     print("Rebuilding 28 artificial experiments")
     rows = json.loads((ROOT / "bounds.json").read_text(encoding="utf-8"))["rows"]
     equality()

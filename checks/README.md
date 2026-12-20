@@ -2,6 +2,44 @@
 
 [Guide](../README.md) · [Experiment](../EXPERIMENT.md) · [Proof of the bounds](../CALIBRATION.md)
 
+## Run both studies
+
+Use Python 3.11 or later with the standard library. From the root of the unzipped branch run
+
+```sh
+python3 -BS checks/replay.py
+python3 -BS -m unittest discover -s checks -p 'test_*.py'
+```
+
+No network or installation is needed. The replay checks the pulse results and the 28 earlier image comparisons. For the pulse bounds alone run `python3 -BS checks/check_pulse.py`. Use `python3 -BS checks/flash.py svg` for the new SVG and `python3 -BS checks/flash.py data` for its calculator's table.
+
+## Pulse evidence
+
+[Experiment](../FLASH.md) · [Proof](../LIMB.md) · [Grazing limit](../GRAZING.md) · [Credits](../SOURCES.md)
+
+[The evidence](witness.json) gives two band records per case. Divide the `direction` integers by a billion. These even contrasts sum to zero per band. Compute the mean response, variance and nuisance cost. [The checker](check_pulse.py) propagates sine and cosine integrals backward through the exposure windows, allowing for interpolation error. It needs no optimizer.
+
+For the ceiling, start with the quiet level one. Add half the following background differences to the first world and subtract half from the second. Add the pulse to the second world.
+
+* `strips` describes the first half of 3,072 equal longitude sectors from −π to π. Each entry gives a run length and a coefficient in billionths. Reflect the first half to get the second. Multiply coefficients by the band's span. Both worlds are equator-on with a two-hour rotation, isotropic emission and no latitude dependence. Integrating latitude gives half the positive part of the cosine of the longitude offset. The checker integrates over each sector and exposure with an elementary primitive.
+* `response` contains coefficients in billionths. Multiply by **twice** the detector allowance. `offset` gives a constant difference in trillionths of reference flux. The two baseline slopes are zero in these examples.
+* For weather, `slopes` gives the first world's rate in billionths of the maximum. Integrate over 256 equal intervals between 0 and 795 seconds. Subtract the midpoint of the range and reflect in time. The other world uses the opposite history. Check both rate and amplitude.
+
+We used bounded least squares at several resolutions to suggest opposing maps. Some largest fits hit iteration limits. A feasible pair suffices for an upper bound. The direction for the lower bound may come from a different fit.
+
+[Outward arithmetic](intervals.py) uses integer endpoints scaled by 10 to the power 45. It brackets π by arctangent sums, uses finite series with remainder allowances, and checks normal quantiles by integrating the Gaussian density. A floating-point solve proposes a vector v. For mean difference d and covariance S the exact squared distance is
+
+```math
+ 2v^\mathsf{T}d-v^\mathsf{T}Sv+
+ (d-Sv)^\mathsf{T}S^{-1}(d-Sv).
+```
+
+Bound the last term between zero and the squared residual norm divided by the independent white component of the variance. No reliance on accuracy of the solve. Two extra checks reuse the 500 ppm coefficients, rescaling the detector terms to 501.18 and 501.24 ppm. The permitted families are nested. A passing test and a failing opposing pair thus bracket the transition.
+
+The two power columns are the single-test and search-slot cases in that order. The lower distance comes from the separating score, the upper from two model worlds. The result is conditional on the proof and model. These calculations are not a formal verification of every step. [The visual and geometry checks](flash.py) cover the calculator, figure and both grazing exponents.
+
+## Earlier image comparison
+
 Use Python 3.11 or later. From the root of the unzipped branch run
 
 ```sh

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One flash, two clocks · Infrared</title>
+<style>
+:root{color-scheme:light;--paper:#f6f4ec;--card:#fffef8;--ink:#142f37;--subtle:#526268;--line:#cad1cb;--warm:#b0441d;--cool:#006c75;--slate:#15363d;--accent:#b4e3d8;--pale:#e4efea;--focus:#216aa9;--graph:#315f6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main,header,footer{max-width:1120px;width:92%;margin:auto}
+header,footer,.spread{display:flex;flex-wrap:wrap;gap:10px 25px;align-items:center;justify-content:space-between}
+header,footer{padding:22px 0;border-bottom:1px solid var(--line)}
+header div,.kicker{letter-spacing:.16em;font-weight:700;font-size:.75rem;text-transform:uppercase}
+.brand{display:inline-block;position:relative;top:1px;height:14px;width:14px;border:2px solid var(--warm);border-radius:50%;margin-right:9px;background:linear-gradient(90deg,transparent 50%,var(--warm) 50%)}
+a{color:var(--cool);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,p{margin:0}
+.intro{padding:36px 0 26px}
+h1,h2{font:normal clamp(2.55rem,6.6vw,5.2rem)/1.03 Georgia,serif;letter-spacing:-.044em}
+h2{font-size:clamp(2rem,4.7vw,3.5rem)}
+h3{font-size:1.18rem;letter-spacing:-.02em}
+.intro p,.sectionhead p{max-width:790px;margin-top:14px;font-size:1.13rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 305px}
+.figure{padding:24px 22px 18px;min-width:0}
+.legend{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:.9rem;font-weight:650}
+.legend span:first-child{color:var(--warm)}
+.legend span+span{color:var(--cool)}
+.explain,small,figcaption,.note,footer{font-size:.91rem;color:var(--subtle)}
+figcaption{padding:0 7px}
+svg{width:100%;height:auto;display:block}
+.axis{font:15px system-ui,sans-serif;fill:var(--subtle)}
+.side{background:var(--slate);padding:24px;color:#fcfbf5;display:flex;flex-direction:column;gap:20px}
+.side .kicker{color:var(--accent)}
+.side .note{color:#cee1e1}
+.big{font-size:2.9rem;letter-spacing:-.04em;font-weight:520;line-height:1.17;margin:4px 0}
+button,input,select{font:inherit;min-height:44px;max-width:100%;cursor:pointer;accent-color:var(--warm)}
+button,select{border-radius:8px;border:1px solid var(--line);background:var(--card);padding:5px 10px;color:var(--ink)}
+button:hover,select:hover{border-color:currentColor}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.side :focus-visible{outline-color:#ffd09d}
+.side input{width:100%;margin:2px 0;accent-color:#ffb18b}
+.side button{color:white;border:1px solid #7e9b9e;background:transparent;padding:4px 11px;font-size:.9rem}
+.side button:hover{background:#315962}
+output{font-weight:700}
+label,.label{font-weight:620}
+.pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.controls{margin-top:auto}
+details{border-top:1px solid var(--line);padding:15px 24px}
+summary{color:var(--cool);font-weight:650;cursor:pointer}
+table{width:100%;border-collapse:collapse;max-width:690px;text-align:right;font-size:.93rem;margin:14px auto}
+td,th{padding:6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.sectionhead{padding:52px 0 24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;padding:28px}
+.form{display:flex;flex-direction:column;align-items:flex-start;gap:15px}
+.form label{width:100%}
+select{display:block;margin-top:6px;width:100%;height:46px;font-weight:500}
+.readout{background:var(--pale);padding:22px;border-radius:14px;min-width:0}
+.readout .big{font-size:clamp(1.7rem,3.1vw,2.35rem);margin:7px 0}
+.track{height:14px;background:var(--card);position:relative;margin:18px 0 3px;border:1px solid var(--line);border-radius:4px}
+#reach,#uncertain,#mark{height:100%;position:absolute;display:block;background:var(--cool)}
+#uncertain{background:var(--warm);min-width:1px}
+#mark{width:2px;height:26px;left:80%;top:-7px;background:var(--ink)}
+.scale{position:relative;font-size:.82rem;margin-bottom:16px}
+.scale span:nth-child(2){position:absolute;left:80%;transform:translateX(-50%)}
+.scale span:last-child{float:right}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:14px 38px;margin:24px 0 36px;padding:0 10px}
+aside p,.explain{margin-top:7px}
+footer{border-top:1px solid var(--line);border-bottom:none}
+@media(max-width:860px){.layout,.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.side>div:nth-child(1){grid-column:1/-1}.big{font-size:2.3rem}.controls{grid-column:1/-1}.grid{gap:18px}}
+@media(max-width:570px){.side,aside{grid-template-columns:1fr}.figure,.grid{padding:16px 12px}.side,details,.readout{padding:16px}.intro{padding-top:26px}.intro p,.sectionhead p{font-size:1rem}h1{font-size:clamp(2.1rem,11vw,3.6rem)}.sectionhead{padding:34px 0 18px}table{font-size:.82rem}td,th{padding:4px 1px}aside{padding:0}header,footer{font-size:.87rem}.legend{gap:4px 16px}.axis{font-size:14px}.form label{font-size:.93rem}.grid>*{min-width:0}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#10242b;--card:#162f37;--ink:#f3f4ed;--subtle:#b7c8ca;--line:#416067;--warm:#ffad82;--cool:#80decd;--slate:#0d222a;--pale:#21434a;--graph:#a7d7db;--focus:#ffc083}}
+</style>
+</head>
+<body>
+<header><div><span class="brand" aria-hidden="true"></span>Infrared · 02</div><a href="blend.html">Earlier experiment · Hidden stars</a></header>
+<main>
+<section class="intro">
+<h1>One flash, two clocks</h1>
+<p>A smooth pulse and a rectangular plateau each add 4% to the light at their peak. They emit the same total extra light. Can you tell which one the camera saw?</p>
+</section>
+<noscript>Enable JavaScript for the controls, or see the static comparison in the accompanying pulse.svg.</noscript>
+<section class="panel" aria-label="Sample two artificial signals">
+<div class="layout">
+<div class="figure">
+<div class="spread"><h3>Light above the quiet level</h3><div class="legend"><span>● Smooth pulse</span><span>□ Plateau</span></div></div>
+<svg id="plot" role="img" aria-labelledby="plottitle plotdesc"><title id="plottitle">Exposure-averaged light</title><desc id="plotdesc"></desc><g id="lines"></g></svg>
+<figcaption>Lines show continuous light. Symbols show the average during each shaded exposure. The camera starts a new reading every 64 seconds. No random noise is drawn.</figcaption>
+</div>
+<div class="side">
+<div aria-live="polite"><div class="kicker">Largest sampled gap</div><div class="big" id="gap"></div><div class="note" id="units"></div></div>
+<div><div class="spread"><label for="clock">Shift the clock</label><output for="clock" id="when"></output></div><input id="clock" type="range" min="0" max="32" step="1" value="0"><div class="pair"><button id="zero">Centered</button><button id="half">Half a step</button></div></div>
+<div><div class="spread"><label for="duration">Exposure length</label><output for="duration" id="live"></output></div><input id="duration" type="range" min="8" max="64" step="2" value="54"><div id="blind" class="note"></div></div>
+<div class="controls pair"><button id="reset">Reset clock</button><span class="note">1.62 μm band</span></div>
+</div>
+</div>
+<details><summary>Read the seven samples</summary>
+<table><thead><tr><th>Time (s)</th><th>Pulse (%)</th><th>Plateau (%)</th><th>Gap (pp)</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note">Time is the midpoint. Gaps are absolute differences in percentage points (pp). The last samples outside the plot are included. Individual readings have 0.5 percentage point noise SD in the design. Shortening an exposure could change this noise in a real camera.</p>
+</details>
+</section>
+<p class="explain"><strong>Try this.</strong> Keep the clock centered and shorten each exposure to eight seconds. The camera loses almost all the difference. Now shift it by half a step. The two processes have not changed.</p>
+<section class="sectionhead">
+<h2>Could a rotating surface do it?</h2>
+<p>Now fix the camera at its original setting and use 25 simultaneous readings in each of two bands. Compare a pulse on a rotating world with a different rotating world that has no pulse. Either surface can have as many bright or dark regions as it likes.</p>
+</section>
+<section class="panel grid" aria-label="Power bounds with fixed measurements">
+<div class="form">
+<label for="scenario">What can imitate the pulse?
+<select id="scenario">
+<option value="rigid">Rigid rotation</option>
+<option value="500ppm">Rotation + 500 ppm</option>
+<option value="502ppm">Rotation + 502 ppm</option>
+<option value="weather">Rotation + weather</option>
+<option value="both" selected>All three · 500 ppm</option>
+<option value="gap">All three · central gap</option>
+</select></label>
+<label for="risk">Where must the test work?
+<select id="risk"><option value="1">One search slot</option><option value="0">One test in advance</option></select></label>
+<p class="note">The first plot's plateau is a separate challenge. All three means rotation, weather and a 500 ppm detector error. The gap removes the central pair. The bounds here concern only the models listed. A part per million (ppm) is a millionth of the quiet flux.</p>
+</div>
+<div class="readout" aria-live="polite">
+<div class="kicker">Best guaranteed detection probability</div>
+<div class="big" id="power"></div>
+<div class="track" aria-hidden="true"><span id="reach"></span><span id="uncertain"></span><span id="mark"></span></div>
+<div class="scale" aria-hidden="true"><span>0</span><span>80%</span><span>100%</span></div>
+<h3 id="verdict"></h3>
+<p id="statement" class="explain"></p>
+</div>
+</section>
+<aside><div><h3>How to read the bounds</h3><p>Teal reaches the probability guaranteed by a particular test. A pair of actual model surfaces limits how well <em>any</em> test could do. Orange shows the gap, with a minimum width of one pixel. Use the numbers for close calls.</p></div>
+<div><h3>Why the threshold moves</h3><p>One fixed test can use a 5% false-alarm allowance. The illustrative search divides that allowance across 3,225,600 opportunities. Its result is for one matching slot. Another search rule could spend the allowance differently.</p></div>
+<div><h3>Conditions matter</h3><p>The peak is centered, the spin period is at least two hours, and the local intensities and noise are bounded or modeled as specified in the study. Weather can change by 750 ppm per minute up to 3,000 ppm either way. Both sides can have their own unknown level and drift.</p></div>
+<div><h3>What remains open</h3><p>The two detector-only settings deliberately straddle 80%. A difference that small has no practical interpretation without much better calibration. Two colors alone cannot establish that a brightening is a flare.</p></div></aside>
+</main>
+<footer><span>Artificial light only · No observations or downloads</span><span>See FLASH.md and LIMB.md in the branch for assumptions and proofs.</span></footer>
+<script type="application/json" id="certificates">{"500ppm":{"distance":["6.378651497","6.378702609"],"fails":false,"passes":true,"power":[["0.999998898","0.999998899"],["0.800377284","0.800391577"]]},"501.18ppm":{"distance":["6.377314021","6.377360765"],"fails":false,"passes":true,"power":[["0.999998890","0.999998892"],["0.800003056","0.800016143"]]},"501.24ppm":{"distance":["6.377245772","6.377292556"],"fails":true,"passes":false,"power":[["0.999998890","0.999998891"],["0.799983948","0.799997047"]]},"502ppm":{"distance":["6.376376422","6.376427986"],"fails":true,"passes":false,"power":[["0.999998885","0.999998887"],["0.799740463","0.799754910"]]},"both":{"distance":["5.397056239","5.481478482"],"fails":true,"passes":false,"power":[["0.999912356","0.999937632"],["0.444872993","0.478386561"]]},"gap":{"distance":["2.890324549","2.955674504"],"fails":true,"passes":false,"power":[["0.893520651","0.905040857"],["0.004080234","0.004939911"]]},"rigid":{"distance":["6.970822360","6.970852144"],"fails":false,"passes":true,"power":[["0.999999949","0.999999950"],["0.924376466","0.924380709"]]},"weather":{"distance":["5.874732406","6.022506167"],"fails":true,"passes":false,"power":[["0.999988309","0.999994002"],["0.632714169","0.686808575"]]}}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), data=JSON.parse(el("certificates").textContent);
+const pulse=t=>Math.abs(t)<128?2*(1+Math.cos(Math.PI*t/128)):0;
+function area(t){const x=Math.min(128,Math.max(-128,t));return 2*(128+x+128/Math.PI*Math.sin(Math.PI*x/128))}
+function samples(c,d){
+ return Array.from({length:7},(_,j)=>{
+  const t=64*(j-3)+c,l=t-d/2,r=t+d/2;
+  const a=(area(r)-area(l))/d,b=4*Math.max(0,Math.min(64,r)-Math.max(-64,l))/d;
+  return [t,a,b,Math.abs(a-b)];
+ });
+}
+function draw(){
+ const c=Number(el("clock").value), d=Number(el("duration").value), rows=samples(c,d);
+ const gap=Math.max(...rows.map(r=>r[3]));
+ el("when").value=c+" s";el("live").value=d+" s";
+ for(const id of ["clock","duration"])el(id).setAttribute("aria-valuetext",el(id).value+" seconds");
+ el("gap").textContent=gap.toFixed(4);
+ el("units").textContent="percentage points · "+(gap/.5).toFixed(3)+" × one reading’s noise SD";
+ el("blind").textContent=(64-d)+" s between exposures";
+ el("rows").innerHTML=rows.map(r=>"<tr>"+r.map((v,i)=>"<td>"+(i?v.toFixed(4):v)+"</td>").join("")+"</tr>").join("");
+ el("plotdesc").textContent="Offset "+c+" seconds. Exposure "+d+" seconds. The largest gap is "+gap.toFixed(4)+" percentage points. See the table below.";
+ const box=Math.max(285,el("plot").clientWidth), h=box<480?268:316, left=44,right=box-10, top=25,bottom=h-39;
+ el("plot").setAttribute("viewBox","0 0 "+box+" "+h);
+ const X=t=>left+(t+176)*(right-left)/352, Y=v=>bottom-(bottom-top)*v/4.4;
+ let g="";
+ for(const y of [0,1,2,3,4]){
+  g+='<line x1="'+left+'" x2="'+right+'" y1="'+Y(y)+'" y2="'+Y(y)+'" stroke="var(--line)"/><text class="axis" x="1" y="'+(Y(y)+5)+'">'+y+'%</text>';
+ }
+ for(const t of [-128,0,128])g+='<text class="axis" x="'+X(t)+'" y="'+(bottom+28)+'" text-anchor="middle">'+t+' s</text>';
+ for(const [t] of rows){
+  const a=Math.max(-176,t-d/2),b=Math.min(176,t+d/2);
+  if(b>a)g+='<rect fill="var(--graph)" opacity=".095" x="'+X(a)+'" y="'+top+'" width="'+(X(b)-X(a))+'" height="'+(bottom-top)+'"/>';
+ }
+ g+='<path fill="none" stroke="var(--cool)" stroke-dasharray="6 4" stroke-width="2.4" d="M'+X(-176)+' '+bottom+'H'+X(-64)+'V'+Y(4)+'H'+X(64)+'V'+bottom+'H'+X(176)+'"/>';
+ let path="";
+ for(let t=-176;t<=176;t++)path+=(path?" L":"M")+X(t)+" "+Y(pulse(t));
+ g+='<path fill="none" stroke="var(--warm)" stroke-width="2.4" d="'+path+'"/>';
+ for(const [t,a,b] of rows){
+  if(Math.abs(t)>167)continue;
+  g+='<rect x="'+(X(t)-6)+'" y="'+(Y(b)-6)+'" width="12" height="12" fill="var(--card)" stroke="var(--cool)" stroke-width="2.4"/><circle cx="'+X(t)+'" cy="'+Y(a)+'" r="4.1" fill="var(--warm)" stroke="var(--card)" stroke-width=".8"/>';
+ }
+ el("lines").innerHTML=g;
+}
+function show(){
+ const k=el("scenario").value,i=Number(el("risk").value),r=data[k],bounds=r.power[i].map(Number);
+ const [lo,hi]=bounds,dp=(lo>.999||lo<.01||hi-lo<.0001)?4:2,scale=10**dp;
+ const down=(Math.floor(lo*100*scale)/scale).toFixed(dp),up=(Math.ceil(hi*100*scale)/scale).toFixed(dp);
+ el("power").textContent=lo>.99999?">99.999%":down+"–"+up+"%";
+ el("reach").style.width=lo*100+"%";el("uncertain").style.left="min(calc(100% - 1px),"+lo*100+"%)";
+ el("uncertain").style.width=(hi-lo)*100+"%";
+ el("verdict").textContent=lo>=.8?"Clears 80%":hi<.8?"Below 80%":"Unresolved at 80%";
+ el("statement").textContent=(k==="gap"?"Both cameras lose the reading centered on the peak.":"The peak is centered in an exposure.")+" "+(i?"The search pays for every slot.":"Only one test uses the full 5% allowance.");
+}
+for(const id of ["clock","duration"])el(id).addEventListener("input",draw);
+for(const id of ["scenario","risk"])el(id).addEventListener("change",show);
+el("zero").onclick=()=>{el("clock").value=0;draw()};
+el("half").onclick=()=>{el("clock").value=32;draw()};
+el("reset").onclick=()=>{el("clock").value=0;el("duration").value=54;draw()};
+window.addEventListener("resize",draw);draw();show();
+</script>
+</body>
+</html>

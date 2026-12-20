@@ -2,6 +2,23 @@
 
 [Guide](README.md) · [Experiment](EXPERIMENT.md) · [Checks](checks/README.md)
 
+## Second edition · 20 December 2026
+
+[Pulse experiment](FLASH.md) · [Rotating surfaces](LIMB.md) · [A grazing region](GRAZING.md)
+
+This edition adds the speed limit for a rotating surface, the cost of a grazing flash, six two-color comparisons, a sensitive detector threshold, a [new calculator](pulse.html) and [a separate numerical check](checks/check_pulse.py). The [earlier guide](BLEND.md) and both its experiments remain available. The clock demonstration compares equal-height, equal-area shapes. The rotating-surface comparison has different alternatives.
+
+Our first test paid for arbitrary curvature changes at the maximum rate. The sharper proof keeps track of the same material in two terms at the limb. A design correction put a hypothetical slower confirmation channel on a single clock across all trigger times. No confirmation-channel samples enter this table. We chose the detector settings on opposite sides of 80% after investigating the model. No trial on real data or claim of priority.
+
+* [Limbach and colleagues](https://doi.org/10.3847/2041-8213/aec003) and [Ju and colleagues](https://doi.org/10.3847/2041-8213/aec1d9) describe a young population with infrared variations and candidate flares. The [survey methods](https://arxiv.org/html/2612.13877v1) motivate the approximate sampling and noise scales. The [companion study](https://arxiv.org/html/2612.15026v1) uses visual checks, detrending and flare models. The papers concern overlapping observations. We did not reanalyze those events or transfer their rate to older objects.
+* [L and T dwarfs](https://arxiv.org/abs/1411.3051), [Y dwarfs](https://arxiv.org/abs/2606.26411) and [rapid rotators](https://arxiv.org/abs/2103.01990) motivate the competing signals. Some reported periods are near an hour. Two hours is a hypothetical subgroup limit. [Patchy atmosphere models](https://arxiv.org/abs/1406.0863) and [contribution functions](https://arxiv.org/abs/2609.19339) motivate different maps in the two bands. They supply no guarantee of the intensity or rate limits.
+* [Longitudinal mapping](https://arxiv.org/abs/0803.3622), [harmonic visibility](https://arxiv.org/abs/1304.6398) and [stellar surface degeneracies](https://arxiv.org/abs/2102.00007) give background. We ask which measurements are possible over a class of maps, without claiming to recover a unique one.
+* [STScI's NIRCam time-series guide](https://jwst-docs.stsci.edu/jwst-near-infrared-camera/nircam-observing-modes/nircam-time-series-observations), [noise guide](https://jwst-docs.stsci.edu/methods-and-roadmaps/jwst-time-series-observations/jwst-time-series-observations-noise-sources) and [ramp fitting](https://jwst-pipeline.readthedocs.io/en/stable/jwst/ramp_fitting/description.html) explain the distinction between simultaneous measurements, individual reads and fitted rates. We credit the JWST documentation and pipeline teams. Box averages and response limits are hypothetical. We make no performance claim for JWST.
+
+Chris Hadad commissioned this research and controls publication. OpenAI Codex designed and implemented the comparisons, derived the bounds, checked the results and wrote the reader. A separate Codex agent contributed a mathematical approach to grazing visibility. Additional Codex agents challenged the design and results. These are checks within one AI-assisted project, without external peer review. No mission data, archive software or third-party artwork was used.
+
+## First edition · Finding a faint source
+
 **First edition, 20 December 2026.** This is a synthetic methods study motivated by the search for cold brown dwarfs. The new material includes an exact optical example, numerical limits for a different experiment with known optics, the independent checker and an offline calculator. No sky search, additional instrument measurement or empirical confirmation is reported.
 
 ## The astronomical question

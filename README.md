@@ -1,36 +1,31 @@
-# Can two stars hide a third?
+# Can rotation fake a flash?
 
-**Infrared · First edition · 20 December 2026**
+**Infrared · Second edition · 20 December 2026**
 
-[Gaia observations](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Offline calculator](blend.html) · [Reproduce the results](checks/README.md)
+[Gaia observations](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Earlier study of hidden stars](BLEND.md) · [Reproduce both studies](checks/README.md)
 
-Imagine looking for a very cold brown dwarf in the crowded Milky Way. It moves so slowly that you can't pick it out by watching it cross the sky. Its spectrum looks distinctive. **Can you tell which star the light came from?**
+Imagine that a cold brown dwarf brightens by 4% for a few minutes. Did something release energy, did a bright region rotate into view, or did the camera change?
 
-Put a faint source halfway between two bright stars. Give the observer the exact positions, the neighbors' spectra, the background and the shape of a point of light in the camera. Leave one uncertainty. At each wavelength, the camera's sensitivity, or *gain*, may be off by as much as **0.5%**. The same error repeats on every pass.
+**The speed of the change can rule out some explanations. Two colors cannot settle the cause.** We built an artificial experiment that lets the surface have as many bright or dark regions as it likes. In one set of conditions the best test can guarantee about **92.44%** detection against rigid rotation. Allow modest changes in the weather and a small error in the detector response and that guarantee falls to **44.48–47.84%**.
 
-In one synthetic example, each neighbor lies **one arcsecond** from the middle source and shines 50 times as brightly as its peak. Even with all four passes, the best test that keeps the false-alarm probability at or below 5% can guarantee only **about 56.6%** probability of detecting that source at a prespecified position. A single repeat gives **22.8%**. Move the neighbors out to two arcseconds and the repeat alone reaches **98.2%**.
+Those numbers are for a particular pulse, timing, brightness range, noise model and false-alarm allowance. They are mathematically bounded probabilities in a model. We used no brown dwarf observations for this calculation. We have no measurement of the frequency of flares or of these competing effects.
 
-![Best guaranteed detection probability for a synthetic Y-like source, at 5% false alarm for one location. At half an arcsecond on either side it is 7.6% for one repeat and 11.3% for all four passes. At one arcsecond it is 22.8% and 56.6%. At two arcseconds it is 98.2% and over 99.9%.](power.svg)
+## Try moving the clock
 
-These are **limits of a specified measurement model**. The camera borrows its sampling scale and wavelength bands from SPHEREx. The stars, gain errors, noise and observing patterns are artificial. No sky images, catalogue entries or measured spectra were used. The calculation cannot estimate how often this configuration occurs, identify a brown dwarf or establish a limit on how many remain undiscovered.
+Here is a second problem. Both signals below have the same peak and the same total extra light. One rises and fades smoothly. The other could be a sudden change in camera response, followed by a return to normal.
 
-## Try changing the evidence
+![The smooth pulse and rectangular plateau are nearly indistinguishable when the central exposure contains the peak. The largest sampled gap rises from 0.143 to 0.687 percentage points after shifting the clock by 32 seconds.](pulse.svg)
 
-On GitHub, open [the calculator](blend.html), choose **Download raw file** and open the saved file in a browser. Or [download the branch ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/infrared.zip) and open `blend.html`. Everything works offline.
+[Download the infrared ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/infrared.zip), unzip it and open **[pulse.html](pulse.html)** in a browser. No service or installation is needed. Shorten the exposures without moving the clock. Then try a shift of half a step. The second panel lets you change the competing explanations and the number of opportunities for a false alarm.
 
-* **Start with detection.** Try the T-like spectrum. Its stronger short-wave peaks help. Switch from one specified location to the wide search. The same 5% budget now covers many chances to be fooled.
-* **Choose calibration mismatch and wide search.** A calibration star 20 times as bright as the middle peak can rescue this particular test. Allow its response to differ from the local one by 0.03% and power is about **83.8%**. At 0.04% it drops to **78.3%**. More light helps only if we know what that star can tell us about this patch.
-* **Switch to light profiles.** This is a different experiment. Allow a little uncertainty in how the camera blurs a point. Under explicit conditions, the two skies can now give **exactly the same image**. The lower curve shows the difference. Turn the extra blur off to see what survives.
+## What holds up?
 
-## What makes the limit credible?
+* **Brightness matters.** A bright patch grazing the visible edge of a tilted sphere can briefly appear and disappear. Assume isotropic emission, a known physical brightness floor and zero excess in both adjoining exposures. Halving the sampling interval at fixed duty cycle then reduces the largest possible rotational flash by a factor approaching **32** as the interval gets short. [How the geometry works](GRAZING.md).
+* **The search matters.** With the pulse time and shape specified in advance, the model with weather and detector uncertainty still gives more than 99.99% detection at 5% false alarm. The much lower 44.48–47.84% range above uses one slot's share of that allowance across 3,225,600 opportunities. [What the two numbers mean](FLASH.md).
+* **The alternative matters.** An evolving mixture of cooler and warmer regions can match the two entire light curves exactly if allowed to change fast enough. Even perfect measurements in the same two bands would then leave the ambiguity. A separate measurement would need a prediction that the competing mechanism cannot share.
 
-A close imitation alone sets an upper bound. We also built a test that works against every gain function in the stated range. The two answers differ by less than **0.00036 noise units** in all 28 numerical comparisons. A separate program checks both sides directly from the pixel model. No optimizer or survey download is needed for that check.
+[A proof for all viewing angles](LIMB.md) explains the lower bounds. Explicit pairs of physical model surfaces give the upper bounds. [A standalone checker](checks/README.md) verifies both without rerunning an optimizer. [Sources and contributions](SOURCES.md) give the observational motivation, credits and limits.
 
-1. [The experiment](EXPERIMENT.md) defines the spectra, camera, noise, repetitions, sky coverage and trial count.
-2. [The calibration limit](CALIBRATION.md) explains how to test a whole family of gain curves and how much an independent reference could buy.
-3. [The exact optical match](OPTICS.md) gives a construction and sharp conditions for continuous profiles. It also shows why reversing the detector can leave an ambiguity intact.
-4. [Sources, limits and contributions](SOURCES.md) distinguish the astronomical motivation from the experiment. [Checks](checks/README.md) include the numerical witnesses, an independent Python calculation and the figure.
+## Earlier experiment
 
-**What would change the decision?** A measured bound on how well a reference transfers to a crowded location, plus independent higher-resolution evidence over enough sky. The example puts a price on those measurements. It provides no assurance that a survey can meet it.
-
-This branch is `infrared`. The [Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/tree/main) and [cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/tree/cosmology) branches study different ways that two explanations can agree with the available measurements.
+[Can two stars hide a third?](BLEND.md) The first edition asked how a small calibration uncertainty can hide a cold source between two brighter neighbors. [Its calculator](blend.html), [optical construction](OPTICS.md) and [calibration proof](CALIBRATION.md) remain available. These are separate experiments on synthetic light.
