@@ -15,6 +15,8 @@ No network or installation is needed. The replay checks the pulse results and th
 
 ## Pulse evidence
 
+[The plateau check](plateau.py) verifies all 50 readings of each construction. It uses the sweep of a rectangular interval and analytic averages of the pulse, with the peak brightness also checked against the integer interval calculation. The extra reader test repeats the comparison for every exposure length in the calculator.
+
 [Experiment](../FLASH.md) · [Proof](../LIMB.md) · [Grazing limit](../GRAZING.md) · [Credits](../SOURCES.md)
 
 [The evidence](witness.json) gives two band records per case. Divide the `direction` integers by a billion. These even contrasts sum to zero per band. Compute the mean response, variance and nuisance cost. [The checker](check_pulse.py) propagates sine and cosine integrals backward through the exposure windows, allowing for interpolation error. It needs no optimizer.

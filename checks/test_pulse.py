@@ -21,6 +21,21 @@ from flash import bins, grazing, reading, pulse
 
 
 class Pulse(unittest.TestCase):
+    def test_two_step_constructions(self):
+        from plateau import matches, verify
+
+        first = verify()
+        self.assertTrue(0.000358 < first["flank"] / 2 < 0.00035801)
+        self.assertAlmostEqual(first["full_duration"], 160.3971693163)
+        for width in range(8, 65, 2):
+            r = matches(width)
+            for row in r["complete"]:
+                self.assertAlmostEqual(row["shifted_pulse"], row["shifted_plateau"], 13)
+                if abs(row["time"]) > 64:
+                    self.assertLess(abs(row["pulse"]) / 2, 0.00051)
+            if width == 64:
+                self.assertAlmostEqual(r["shifted_area"], 5.12, 12)
+
     def test_arithmetic(self):
         for a in (-29, -2, 0, 1, 17):
             for n in (3, 7, 100):

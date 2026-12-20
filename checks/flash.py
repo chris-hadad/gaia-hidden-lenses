@@ -7,6 +7,7 @@ import re
 
 from check_pulse import SPANS, run
 from intervals import checked
+from plateau import verify as check_plateau
 
 ROOT = Path(__file__).resolve().parent.parent
 COLOR = (SPANS[1] / SPANS[0]).middle()
@@ -136,6 +137,7 @@ def graphic():
 
 def verify(folder=ROOT):
     results = run()
+    check_plateau()
     source = (folder / "pulse.html").read_text(encoding="utf-8")
     info = re.findall(
         r'<script type="application/json" id="certificates">(.*?)</script>',

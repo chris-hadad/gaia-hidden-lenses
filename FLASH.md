@@ -32,7 +32,7 @@ A sphere rotates rigidly with a period of at least two hours. Within each band t
 Depending on the experiment, we also allow the following on **both** sides.
 
 * Weather can add or subtract up to 0.003 local intensity units, with rate at most 0.00075 per minute at each co-rotating position. The total intensity remains positive. No probability distribution on maps or weather is needed.
-* Detector response can introduce an additive error of up to the stated fraction of the quiet flux in **each** reading. Any pattern of signs is allowed. A tolerance of 500 parts per million (ppm) is 0.0005 in reference units. The error may be coherent. No averaging it away.
+* Detector response can introduce an additive error of up to the stated fraction of the **fixed external reference in that band** for each reading. A tolerance of 500 parts per million (ppm) is 0.0005 in those units, independent of any fitted or instantaneous brightness. Any pattern of signs is allowed. The error can be coherent. No averaging it away.
 
 The noise is a separate, known Gaussian law. For every reading the standard deviation is 0.005. Independent white noise supplies 70% of the variance. The other 30% comes from a process shared across the bands with correlation 0.6 per cadence step. For reading indices j and k and band labels a and b use
 
@@ -76,6 +76,26 @@ For two particular means that differ by d the most powerful Gaussian test projec
 ```
 
 The opponents used for this ceiling are equator-on, rotate in exactly two hours and emit isotropically. Choose piecewise constant intensities in longitude, uniform in latitude. Choose opposite departures from the reference on the two sides, including any weather, offsets and detector terms. The weather histories here are spatially uniform and piecewise linear in time. The search for such pairs used bounded least squares. The [independent checker](checks/README.md) integrates their fluxes directly and checks feasibility. An optimizer stopping early can leave a wider gap. Its stopping status cannot prove that all possible surfaces were covered.
+
+## Two ways a plateau can disappear
+
+This is a **separate challenge**. Give the no-pulse world a single positive rectangular change in addition to any small detector errors. Keep both underlying surfaces flat. The table above does not allow this large step.
+
+**Clock centered.** In the short band call the peak exposure average F. The readings at ±64 s are 0.02, and those at ±128 s are e = (0.04 − F)/2. All others are zero. Here F is about 0.038568 and e about 0.000716004. Give the rectangle height F and duration 128 s. It copies the middle reading, gives half of F at either shoulder, and vanishes elsewhere. The four discrepancies are all e. Split them equally with opposite signs between the two worlds. An allowance of **358.002 ppm** per reading suffices for identical measurements. In the second band scale both curves and the corrections by the color ratio, requiring less than 235 ppm. No weather, level change or slope is needed.
+
+With fixed levels the price e/2 per side is sharp among positive single rectangles. A smaller allowance would require light in both outer exposures at ±128 s, forcing the central three to be entirely on the plateau. Their required heights differ by far too much. With free levels or slopes the sharp price falls to e/4, about 179 ppm. Add e/2 to the rectangle world's baseline, halving the maximum discrepancy. Conversely, to beat that residual a fitted affine difference must be below e/2 at both distant ends where the pulse is zero, and hence everywhere in between. The rectangle must again reach both outer exposures. A linear trend on the central three cannot reproduce their curvature. These minimum costs apply to flat surfaces and the stated rectangle class only.
+
+Remove the three middle pairs instead. Only the two small readings e survive in the first band, with correspondingly smaller ones in the other band. The same split now works **without a rectangle**. Thus with those three pairs lost even the rotating-surface model with 500 ppm detector errors permits identical laws.
+
+**Shifted by 32 seconds.** The [figure](pulse.svg) shows the gap widening when the original 4% plateau stays fixed. Allow a different height and duration, and the gap can disappear completely. The only illuminated integrations now have centers at ±32 and ±96 s. Call their respective averages H and J. Make the plateau height H and its half-width
+
+```math
+ d=96-b/2+b\,J/H,
+```
+
+where b is the live time in seconds. The inner pair is fully covered and the outer pair sees just the fraction J/H. At b = 54 this is a **3.313% plateau lasting 160.397 seconds**, rounded. Every reading agrees exactly using unrounded parameters, with **zero** detector error. The other band needs only the same change in units. The plateau's total area is now allowed to differ. This fits the shifted grid alone. A single rectangle would have to meet both sets of constraints to fool two clocks operating together.
+
+Try **Match at +32 s** in [the calculator](pulse.html). These examples make no claim that the physical instrument can generate the particular error or step.
 
 ## When even noiseless measurements agree
 

@@ -18,6 +18,8 @@ Here is a second problem. Both signals below have the same peak and the same tot
 
 [Download the infrared ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/infrared.zip), unzip it and open **[pulse.html](pulse.html)** in a browser. No service or installation is needed. Shorten the exposures without moving the clock. Then try a shift of half a step. The second panel lets you change the competing explanations and the number of opportunities for a false alarm.
 
+**There is a catch.** The clock shift separates those two fixed curves. If the plateau can change its height and duration, a 3.313% plateau lasting about 160.4 seconds matches every shifted reading exactly at the unrounded settings. Choose **Match at +32 s** to see it. [Why this works](FLASH.md#two-ways-a-plateau-can-disappear).
+
 ## What holds up?
 
 * **Brightness matters.** A bright patch grazing the visible edge of a tilted sphere can briefly appear and disappear. Assume isotropic emission, a known physical brightness floor and zero excess in both adjoining exposures. Halving the sampling interval at fixed duty cycle then reduces the largest possible rotational flash by a factor approaching **32** as the interval gets short. [How the geometry works](GRAZING.md).

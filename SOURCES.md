@@ -4,6 +4,8 @@
 
 ## Second edition · 20 December 2026
 
+During review we added the small residual errors to the plateau comparison. That produced an exact equality, including an example with three lost pairs inside the detector allowance alone. We then found a different plateau that needs no error at the shifted clock. The new control in the calculator shows this second construction. We also clarified that detector tolerances refer to the fixed external brightness unit in each band.
+
 [Pulse experiment](FLASH.md) · [Rotating surfaces](LIMB.md) · [A grazing region](GRAZING.md)
 
 This edition adds the speed limit for a rotating surface, the cost of a grazing flash, six two-color comparisons, a sensitive detector threshold, a [new calculator](pulse.html) and [a separate numerical check](checks/check_pulse.py). The [earlier guide](BLEND.md) and both its experiments remain available. The clock demonstration compares equal-height, equal-area shapes. The rotating-surface comparison has different alternatives.

@@ -48,6 +48,9 @@ output{font-weight:700}
 label,.label{font-weight:620}
 .pair{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .controls{margin-top:auto}
+.calibration{border-top:1px solid var(--line);margin:14px 6px 0;padding-top:15px}
+.calibration button[aria-pressed=true]{color:var(--card);background:var(--cool);border-color:var(--cool)}
+.calibration p{margin-top:9px}
 details{border-top:1px solid var(--line);padding:15px 24px}
 summary{color:var(--cool);font-weight:650;cursor:pointer}
 table{width:100%;border-collapse:collapse;max-width:690px;text-align:right;font-size:.93rem;margin:14px auto}
@@ -80,21 +83,25 @@ footer{border-top:1px solid var(--line);border-bottom:none}
 <main>
 <section class="intro">
 <h1>One flash, two clocks</h1>
-<p>A smooth pulse and a rectangular plateau each add 4% to the light at their peak. They emit the same total extra light. Can you tell which one the camera saw?</p>
+<p>Start with a smooth pulse and a rectangular plateau. Both peak at 4% and add the same total light. Then let the plateau change its height and duration. Can you still tell which one the camera saw?</p>
 </section>
 <noscript>Enable JavaScript for the controls, or see the static comparison in the accompanying pulse.svg.</noscript>
 <section class="panel" aria-label="Sample two artificial signals">
 <div class="layout">
 <div class="figure">
-<div class="spread"><h3>Light above the quiet level</h3><div class="legend"><span>● Smooth pulse</span><span>□ Plateau</span></div></div>
+<div class="spread"><h3>Light above the reference level</h3><div class="legend"><span>● Smooth pulse</span><span>□ Plateau</span></div></div>
 <svg id="plot" role="img" aria-labelledby="plottitle plotdesc"><title id="plottitle">Exposure-averaged light</title><desc id="plotdesc"></desc><g id="lines"></g></svg>
 <figcaption>Lines show continuous light. Symbols show the average during each shaded exposure. The camera starts a new reading every 64 seconds. No random noise is drawn.</figcaption>
+<div class="calibration"><div class="pair" role="group" aria-label="Choose a plateau">
+<button id="same" aria-pressed="true">Equal peak &amp; area</button>
+<button id="match" aria-pressed="false">Match at +32 s</button></div>
+<p class="note" id="profile" aria-live="polite"></p></div>
 </div>
 <div class="side">
 <div aria-live="polite"><div class="kicker">Largest sampled gap</div><div class="big" id="gap"></div><div class="note" id="units"></div></div>
 <div><div class="spread"><label for="clock">Shift the clock</label><output for="clock" id="when"></output></div><input id="clock" type="range" min="0" max="32" step="1" value="0"><div class="pair"><button id="zero">Centered</button><button id="half">Half a step</button></div></div>
 <div><div class="spread"><label for="duration">Exposure length</label><output for="duration" id="live"></output></div><input id="duration" type="range" min="8" max="64" step="2" value="54"><div id="blind" class="note"></div></div>
-<div class="controls pair"><button id="reset">Reset clock</button><span class="note">1.62 μm band</span></div>
+<div class="controls pair"><button id="reset">Reset</button><span class="note">1.62 μm band</span></div>
 </div>
 </div>
 <details><summary>Read the seven samples</summary>
@@ -102,7 +109,7 @@ footer{border-top:1px solid var(--line);border-bottom:none}
 <p class="note">Time is the midpoint. Gaps are absolute differences in percentage points (pp). The last samples outside the plot are included. Individual readings have 0.5 percentage point noise SD in the design. Shortening an exposure could change this noise in a real camera.</p>
 </details>
 </section>
-<p class="explain"><strong>Try this.</strong> Keep the clock centered and shorten each exposure to eight seconds. The camera loses almost all the difference. Now shift it by half a step. The two processes have not changed.</p>
+<p class="explain"><strong>Try this.</strong> Keep the clock centered and shorten each exposure to eight seconds. The camera loses almost all the difference. Shift it by half a step. Then choose <strong>Match at +32 s</strong>. A different plateau has exactly the same readings as the pulse. Move the clock back to center to see the match break.</p>
 <section class="sectionhead">
 <h2>Could a rotating surface do it?</h2>
 <p>Now fix the camera at its original setting and use 25 simultaneous readings in each of two bands. Compare a pulse on a rotating world with a different rotating world that has no pulse. Either surface can have as many bright or dark regions as it likes.</p>
@@ -120,7 +127,7 @@ footer{border-top:1px solid var(--line);border-bottom:none}
 </select></label>
 <label for="risk">Where must the test work?
 <select id="risk"><option value="1">One search slot</option><option value="0">One test in advance</option></select></label>
-<p class="note">The first plot's plateau is a separate challenge. All three means rotation, weather and a 500 ppm detector error. The gap removes the central pair. The bounds here concern only the models listed. A part per million (ppm) is a millionth of the quiet flux.</p>
+<p class="note">The first plot's plateau is a separate challenge. All three means rotation, weather and a 500 ppm detector error. The gap removes the central pair. The bounds here concern only the models listed. One part per million (ppm) means a millionth of the fixed reference for that band, independent of the fitted level or instantaneous light.</p>
 </div>
 <div class="readout" aria-live="polite">
 <div class="kicker">Best guaranteed detection probability</div>
@@ -143,16 +150,27 @@ footer{border-top:1px solid var(--line);border-bottom:none}
 const el=id=>document.getElementById(id), data=JSON.parse(el("certificates").textContent);
 const pulse=t=>Math.abs(t)<128?2*(1+Math.cos(Math.PI*t/128)):0;
 function area(t){const x=Math.min(128,Math.max(-128,t));return 2*(128+x+128/Math.PI*Math.sin(Math.PI*x/128))}
+let adjusted=false;
+function plateau(d){
+ const u=Math.PI*d/256;
+ const ratio=Math.sin(u)/u/Math.SQRT2;
+ return adjusted?[2*(1+ratio),96-d/2+d*(1-ratio)/(1+ratio)]:[4,64];
+}
 function samples(c,d){
+ const [height,edge]=plateau(d);
  return Array.from({length:7},(_,j)=>{
   const t=64*(j-3)+c,l=t-d/2,r=t+d/2;
-  const a=(area(r)-area(l))/d,b=4*Math.max(0,Math.min(64,r)-Math.max(-64,l))/d;
+  const a=(area(r)-area(l))/d,b=height*Math.max(0,Math.min(edge,r)-Math.max(-edge,l))/d;
   return [t,a,b,Math.abs(a-b)];
  });
 }
 function draw(){
  const c=Number(el("clock").value), d=Number(el("duration").value), rows=samples(c,d);
+ const [height,edge]=plateau(d);
  const gap=Math.max(...rows.map(r=>r[3]));
+ el("same").setAttribute("aria-pressed",String(!adjusted));
+ el("match").setAttribute("aria-pressed",String(adjusted));
+ el("profile").textContent="Plateau height "+height.toFixed(4)+"%, duration "+(2*edge).toFixed(2)+" s. "+(adjusted?(c===32?"Exactly equal at all sample times for this exposure length.":"This plateau is fitted to a 32 s offset at the current exposure length."):"The pulse and plateau each add 5.12 seconds of reference light.");
  el("when").value=c+" s";el("live").value=d+" s";
  for(const id of ["clock","duration"])el(id).setAttribute("aria-valuetext",el(id).value+" seconds");
  el("gap").textContent=gap.toFixed(4);
@@ -172,7 +190,7 @@ function draw(){
   const a=Math.max(-176,t-d/2),b=Math.min(176,t+d/2);
   if(b>a)g+='<rect fill="var(--graph)" opacity=".095" x="'+X(a)+'" y="'+top+'" width="'+(X(b)-X(a))+'" height="'+(bottom-top)+'"/>';
  }
- g+='<path fill="none" stroke="var(--cool)" stroke-dasharray="6 4" stroke-width="2.4" d="M'+X(-176)+' '+bottom+'H'+X(-64)+'V'+Y(4)+'H'+X(64)+'V'+bottom+'H'+X(176)+'"/>';
+ g+='<path fill="none" stroke="var(--cool)" stroke-dasharray="6 4" stroke-width="2.4" d="M'+X(-176)+' '+bottom+'H'+X(-edge)+'V'+Y(height)+'H'+X(edge)+'V'+bottom+'H'+X(176)+'"/>';
  let path="";
  for(let t=-176;t<=176;t++)path+=(path?" L":"M")+X(t)+" "+Y(pulse(t));
  g+='<path fill="none" stroke="var(--warm)" stroke-width="2.4" d="'+path+'"/>';
@@ -196,7 +214,9 @@ for(const id of ["clock","duration"])el(id).addEventListener("input",draw);
 for(const id of ["scenario","risk"])el(id).addEventListener("change",show);
 el("zero").onclick=()=>{el("clock").value=0;draw()};
 el("half").onclick=()=>{el("clock").value=32;draw()};
-el("reset").onclick=()=>{el("clock").value=0;el("duration").value=54;draw()};
+el("match").onclick=()=>{adjusted=true;el("clock").value=32;draw()};
+el("same").onclick=()=>{adjusted=false;draw()};
+el("reset").onclick=()=>{adjusted=false;el("clock").value=0;el("duration").value=54;draw()};
 window.addEventListener("resize",draw);draw();show();
 </script>
 </body>
