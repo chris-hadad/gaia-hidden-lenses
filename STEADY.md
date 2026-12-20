@@ -24,7 +24,7 @@ Write s = 1/r − 1/64000. Integrating over velocity gives spatial density propo
 In units of the local Newtonian maximum speed in this model, √(2μs), the speed density at a fixed position is
 
 ```math
- p(w)=\tfrac{15}{2} w^2(1-w^2),\qquad 0<w<1 .
+ p(w)=\tfrac{15}{2} w^2(1-w^2),\qquad w\in(0,1).
 ```
 
 The faster model has density p(w/d)/d, with d = 1.15. Both have uniform directions. Their positive densities cross just once in the interior, at the square root of t.
