@@ -112,7 +112,7 @@ def verify():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--svg"]:
-        sys.stdout.write(diagram())
+        sys.stdout.buffer.write(diagram().encode("utf-8"))
     elif sys.argv[1:] == ["--table"]:
         print(json.dumps(table(), separators=(",", ":")))
     else:
