@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 564" role="img" aria-labelledby="title desc">
+<title id="title">One speed, two answers</title>
+<desc id="desc">Two velocity vectors have the same length. Across the pair the tip is inside an ellipse. At forty-five degrees it falls outside. The test counts only the second.</desc>
+<rect width="1080" height="564" rx="18" fill="#f5f4ec"/>
+<style>text{font-family:Arial,sans-serif;fill:#132d34} .label{font-size:19px;font-weight:bold;letter-spacing:1px}.small{font-size:19px;fill:#486068}.result{font-size:24px;font-weight:bold}.heading{font-size:32px;font-weight:bold}</style>
+<text x="44" y="53" class="heading">One speed, two directions</text>
+<text x="1036" y="52" text-anchor="end" class="small">Both arrows represent 0.266 km/s</text>
+<path d="M44 77H1036M540 102V528" stroke="#c4cec6" stroke-width="2"/>
+<g transform="translate(276 307)">
+<text y="-188" class="label" text-anchor="middle">ACROSS THE PAIR</text>
+<ellipse rx="84.549" ry="153.725" fill="#dfe8e1" stroke="#335d67" stroke-width="3"/>
+<circle r="114.400" fill="none" stroke="#778d8e" stroke-dasharray="6 6" stroke-width="2"/>
+<path d="M-178 0H178M0 -164V164" stroke="#819399" stroke-width="1.5"/>
+<text x="129" y="24" class="small">Along</text>
+<g transform="rotate(-90)" fill="#006e62">
+<path d="M0 0H104.400" stroke="#006e62" stroke-width="7" stroke-linecap="round"/>
+<path d="M114.400 0l-19 -10v20z"/>
+</g>
+<circle r="6" fill="#132d34"/>
+<text y="206" text-anchor="middle" class="result" style="fill:#006e62">Inside · 0.800 &lt; 1.075</text>
+</g>
+<g transform="translate(804 307)">
+<text y="-188" class="label" text-anchor="middle">AT 45 DEGREES</text>
+<ellipse rx="84.549" ry="153.725" fill="#dfe8e1" stroke="#335d67" stroke-width="3"/>
+<circle r="114.400" fill="none" stroke="#778d8e" stroke-dasharray="6 6" stroke-width="2"/>
+<path d="M-178 0H178M0 -164V164" stroke="#819399" stroke-width="1.5"/>
+<text x="129" y="24" class="small">Along</text>
+<g transform="rotate(-45)" fill="#af431c">
+<path d="M0 0H104.400" stroke="#af431c" stroke-width="7" stroke-linecap="round"/>
+<path d="M114.400 0l-19 -10v20z"/>
+</g>
+<circle r="6" fill="#132d34"/>
+<text y="206" text-anchor="middle" class="result" style="fill:#af431c">Outside · 1.174 &gt; 1.075</text>
+</g>
+</svg>

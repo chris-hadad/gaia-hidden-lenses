@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What speed leaves out · Wide stellar pairs</title>
+<style>
+:root{color-scheme:light dark;--paper:#f7f6ef;--ink:#122d35;--border:#c6cec6;--muted:#475e63;--bg:#fffef9;--sea:#00695f;--hot:#a73e18;--tint:#e3efe9;--glow:#f9e9d9;--focus:#524ab2;--axis:#657f80;--plot:#f0f2e9}
+@media(prefers-color-scheme:dark){:root{--paper:#0f2129;--ink:#f1f2e9;--border:#466065;--muted:#b5c9ca;--bg:#152c34;--sea:#77dec9;--hot:#ffad81;--tint:#1e4240;--glow:#4d352e;--focus:#c7b6ff;--axis:#8aadae;--plot:#18323a}}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;max-width:1152px;padding:0 clamp(14px,4.8vw,56px);overflow-wrap:anywhere}
+header,footer,nav,.row,.numbers,.legend,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header,footer{justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border)}
+nav,footer{font-size:.84rem}a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.19em}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:5px}
+.brand,.eyebrow{font-size:.73rem;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:var(--sea)}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:44px}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.35rem,6.7vw,5rem);letter-spacing:-.045em;margin-bottom:18px}
+h2{font-size:clamp(1.8rem,3.8vw,2.8rem);letter-spacing:-.03em;margin:7px 0 14px}
+.lede{font-size:clamp(1.03rem,2vw,1.28rem);max-width:740px;color:var(--muted)}
+.intro{padding:clamp(28px,6vw,58px) 0 34px}
+section{padding:30px 0 36px;border-top:1px solid var(--border)}
+.sub{color:var(--muted);max-width:770px}
+.board{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:0;background:var(--bg);margin:23px 0 14px;overflow:hidden;border:1px solid var(--border);border-radius:18px}
+figure,.controls{min-width:0;padding:clamp(16px,2.5vw,30px)}
+figure{display:flex;flex-direction:column;justify-content:center;background:var(--plot);border-right:1px solid var(--border)}
+svg{width:100%;display:block;overflow:visible}svg text{fill:var(--muted);font-family:inherit;font-size:16px}svg .strong{fill:var(--ink);font-weight:650}
+figcaption,.hint,details{font-size:.91rem;color:var(--muted)}
+figcaption{padding-top:12px}.row{justify-content:space-between;gap:4px 12px}label{font-size:.94rem;font-weight:650}
+output,.figureval{font-weight:650;color:var(--ink)}
+input[type=range]{margin:5px 0 13px;width:100%;height:30px;accent-color:var(--sea);display:block;cursor:pointer}
+.buttons{gap:8px;margin:0 0 22px}button,summary{cursor:pointer}
+button{color:var(--sea);border:1px solid var(--border);background:var(--bg);padding:9px 14px;border-radius:8px;font:600 .85rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:40px}
+button:hover{background:var(--tint);border-color:var(--sea)}
+.result{padding:13px 16px;border-left:4px solid var(--sea);background:var(--tint);border-radius:0 10px 10px 0}
+.result.hit{border-color:var(--hot);background:var(--glow)}
+.result strong{display:block;color:var(--sea);font-size:1.08rem}.result.hit strong{color:var(--hot)}.result p{margin-top:4px;font-size:.91rem}
+.numbers{justify-content:space-between;gap:18px;margin:5px 0 10px}
+.stat{font-size:.91rem;color:var(--muted);flex:1;min-width:95px}.stat output{display:block;font-size:clamp(1.45rem,4vw,2.05rem);color:var(--hot);letter-spacing:-.04em;line-height:1.25}.stat:last-child output{color:var(--sea)}
+.legend{font-size:.88rem;justify-content:center;gap:6px 18px;margin-bottom:5px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.key{width:18px;height:0;border-top:3px solid var(--hot)}.key.alt{border-top:3px dashed var(--sea)}.key.ellipse{border-color:var(--ink)}.key.speed{border-top:2px dashed var(--axis)}
+summary{color:var(--sea);font-weight:650;width:fit-content;max-width:100%}
+details{margin-top:18px}details p{margin-top:12px;max-width:82ch}small{font-size:.87rem}.footnote{max-width:800px;color:var(--muted)}
+footer{border-top:1px solid var(--border);border-bottom:none;padding-bottom:35px}
+@media(max-width:780px){.board{grid-template-columns:minmax(0,1fr)}figure{border-right:0;border-bottom:1px solid var(--border)}figure svg{max-width:480px;align-self:center}.buttons{margin-bottom:16px}.intro{padding-bottom:28px}}
+@media(max-width:440px){body{font-size:16px}header{padding:15px 0}figure{padding:12px}section{padding:24px 0}.controls{padding:18px 14px}figcaption{font-size:.85rem}.buttons button{padding:8px 10px}.row{gap:4px}.numbers{gap:10px}nav{gap:10px 16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 50 26"><path d="M6 19L44 7" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1.5"/><circle cx="7" cy="19" r="5.5" fill="currentColor"/><circle cx="43" cy="7" r="4" fill="currentColor"/></svg>Wide stellar pairs</div>
+<nav aria-label="Study"><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/README.md">Study guide</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/FIVE-HUNDRED.md">Proof</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/checks/README.md">Reproduce</a></nav></header>
+<main>
+<div class="intro"><h1>What speed leaves out</h1>
+<p class="lede">A wide pair of stars can look slow because part of its motion points toward us. Keeping the direction on the sky can reveal how much motion is missing.</p></div>
+<noscript>This offline demonstration needs JavaScript. The illustration and equations are also in the study guide.</noscript>
+<section aria-labelledby="first">
+<div class="eyebrow">01 &nbsp; / &nbsp; One pair</div>
+<h2 id="first">Turn the arrow. Keep its length.</h2>
+<p class="sub">Take a circular orbit of known radius, 8,000 AU. The line joining the stars runs horizontally. At the same apparent speed, a motion along this line can count as a hit while one across it does not.</p>
+<div class="board">
+<figure>
+<div class="legend"><span><i class="key ellipse"></i>Counting boundary</span><span><i class="key speed"></i>Same speed</span></div>
+<svg id="plane" viewBox="0 0 440 380" role="img" aria-labelledby="pt pd"><title id="pt">Velocity on the sky</title><desc id="pd">The velocity vector and the projected ellipse.</desc>
+<ellipse id="outline" cx="213" cy="194" rx="63.86" ry="116.1" stroke="var(--ink)" stroke-width="2.5" fill="var(--tint)"/>
+<path d="M26 194H405M213 33V360" stroke="var(--axis)" stroke-width="1.25"/>
+<text x="213" y="20" text-anchor="middle" class="strong">Across</text>
+<text x="413" y="219" text-anchor="end" class="strong">Along</text>
+<circle id="orbit" cx="213" cy="194" r="86.4" fill="none" stroke="var(--axis)" stroke-width="2" stroke-dasharray="5 5"/>
+<g stroke="var(--axis)" stroke-width="1.6"><path d="M105 189V199M321 189V199M208 86H218M208 302H218"/></g>
+<g id="needle" transform="translate(213 194) rotate(-45)" fill="var(--hot)" stroke="var(--hot)">
+<path id="shaft" d="M0 0H75" stroke-width="6" stroke-linecap="round"/><path id="tip" d="M86.4 0l-15 -8v16z" stroke="none"/></g>
+<circle cx="213" cy="194" r="5" fill="var(--ink)"/>
+</svg>
+<figcaption>The tip of the arrow is the measured velocity. A hit means it lies outside the ellipse. One pair cannot decide which model is right.</figcaption>
+</figure>
+<div class="controls">
+<div class="row"><label for="angle">Direction from the pair axis</label><output id="angleVal" for="angle"></output></div>
+<input id="angle" type="range" min="0" max="90" step="1" value="45">
+<div class="buttons"><button id="across">Across</button><button id="along">Along</button><button id="diagonal">45 degrees</button></div>
+<div class="row"><label for="speed">Apparent speed</label><output id="speedVal" for="speed"></output></div>
+<input id="speed" type="range" min="35" max="140" step="1" value="80">
+<div class="row"><label for="tilt">Viewing angle factor z</label><output id="tiltVal" for="tilt"></output></div>
+<input id="tilt" type="range" min="35" max="75" step="1" value="55">
+<div id="verdict" class="result" role="status"><strong id="label"></strong><p id="explain"></p></div>
+</div></div>
+<details><summary>How the ellipse works</summary><p>The projected separation gives the absolute line-of-sight cosine z only when the true radius is known. Divide the component along the pair by z, leave the other alone and measure the resulting length in units of the reference circular speed. The threshold is 1.075 times that speed. Here the reference is 0.333 km/s. Measurement error remains in both components.</p></details>
+</section>
+<section aria-labelledby="second">
+<div class="eyebrow">02 &nbsp; / &nbsp; A population</div>
+<h2 id="second">How many hits would convince you?</h2>
+<p class="sub">Use 500 independent records and require 271 hits. In each model, let bad records push the answer the wrong way. Change the mixture or the true mass while the counting rule stays fixed.</p>
+<div class="board">
+<figure>
+<div class="legend"><span><i class="key"></i>Newtonian</span><span><i class="key alt"></i>15% faster</span></div>
+<svg id="chart" viewBox="0 0 460 305" role="img" aria-labelledby="ct cd"><title id="ct">Probability of each count</title><desc id="cd">Two binomial probability curves and a threshold at 271.</desc>
+<rect id="region" y="38" height="218" fill="var(--tint)"/>
+<g id="axes"></g>
+<path id="ordinary" stroke="var(--hot)" stroke-width="3.5" fill="none"/>
+<path id="faster" stroke="var(--sea)" stroke-width="3.5" stroke-dasharray="7 4" fill="none"/>
+<path id="rule" stroke="var(--ink)" stroke-width="1.8"/>
+<text id="ruleLabel" class="strong" y="22" text-anchor="middle">271 hits</text>
+<text x="248" y="300" text-anchor="middle">Hits among 500</text>
+</svg>
+<figcaption id="hitText"></figcaption>
+</figure>
+<div class="controls">
+<div class="row"><label for="fraction">Bad-record probability</label><output id="fractionVal" for="fraction"></output></div>
+<input id="fraction" type="range" min="0" max="30" step="0.5" value="20">
+<div class="row"><label for="mass">True mass vs. assumed</label><output id="massVal" for="mass"></output></div>
+<input id="mass" type="range" min="-20" max="20" step="1" value="0">
+<div class="buttons"><button id="reset">Original model</button><button id="more">Mass +1%</button><button id="less">Mass −1%</button></div>
+<div class="numbers" aria-live="polite"><div class="stat">False alarm<output id="false" for="fraction mass"></output></div><div class="stat">Power<output id="power" for="fraction mass"></output></div></div>
+<p class="hint" id="flag"></p>
+</div></div>
+<p class="footnote">These are numerical probabilities for the synthetic model. The proof uses conservative bounds. At 20% and the correct mass it guarantees less than 1% false alarm and more than 80% power. The first panel changes one example only.</p>
+<details><summary>Assumptions and numerical method</summary>
+<p>Each clean record has an independent random orbital orientation, a uniformly sampled circular phase and Gaussian velocity error of about 40 m/s per component. The projected separation determines z in the range 0.35–0.75. The assumed total mass stays at one solar mass. Changing the true mass scales the clean motion by the square root of the mass ratio. The measurement error and threshold stay fixed.</p>
+<p>Bad records form an independent mixture, not a choice of which clean answers to erase. In the Newtonian model all bad records count as hits. In the faster model none do. The curves show the resulting worst cases. The shaded region starts at 271. The plot shows counts from 100 to 420. The totals include every count from zero through 500.</p>
+<p>The clean rates come from integrating over the measurement errors and the two angles. The displayed values use full binomial sums. The downloadable study includes the equations, conservative error bounds and a Python check. There are no observations here. Different radii or orbital shapes can invalidate this calibration.</p>
+</details>
+</section>
+</main>
+<footer><span>Artificial orbits · Works offline · Links open GitHub</span>
+<nav aria-label="Other studies"><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Gaia</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Distances</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md">Infrared</a></nav></footer>
+<script>
+"use strict";
+const means=[[0.33800591,0.67742144],[0.33907574,0.67864814],[0.34014666,0.67987198],[0.34121866,0.68109297],[0.34229173,0.6823111],[0.34336586,0.68352636],[0.34444104,0.68473873],[0.34551726,0.68594822],[0.34659451,0.68715481],[0.34767278,0.6883585],[0.34875206,0.68955928],[0.34983234,0.69075714],[0.35091361,0.69195208],[0.35199587,0.69314409],[0.35307909,0.69433316],[0.35416327,0.69551928],[0.3552484,0.69670245],[0.35633448,0.69788267],[0.35742148,0.69905992],[0.3585094,0.70023419],[0.35959823,0.7014055],[0.36068796,0.70257381],[0.36177858,0.70373914],[0.36287008,0.70490148],[0.36396244,0.70606081],[0.36505567,0.70721714],[0.36614974,0.70837046],[0.36724465,0.70952076],[0.36834039,0.71066804],[0.36943694,0.71181229],[0.3705343,0.71295351],[0.37163245,0.71409169],[0.37273139,0.71522684],[0.37383111,0.71635893],[0.37493159,0.71748798],[0.37603282,0.71861397],[0.3771348,0.7197369],[0.37823751,0.72085676],[0.37934095,0.72197356],[0.38044509,0.72308729],[0.38154994,0.72419795]];
+const $=id=>document.getElementById(id);
+const value=id=>Number($(id).value);
+const attr=(id,name,v)=>$(id).setAttribute(name,v);
+function readout(id,t){$(id+"Val").textContent=t;attr(id,"aria-valuetext",t);}
+function point(){
+  const a=value("angle"),s=value("speed")/100,z=value("tilt")/100,r=108*s;
+  const ref=2*Math.PI*4.74047/Math.sqrt(8000);
+  const u=a*Math.PI/180;
+  const d=s*Math.hypot(Math.cos(u)/z,Math.sin(u));
+  const hit=d>1.075;
+  readout("angle",a+"°");
+  readout("speed",(s*ref).toFixed(3)+" km/s");
+  readout("tilt",z.toFixed(2));
+  attr("orbit","r",r);attr("outline","rx",116.1*z);
+  attr("needle","transform","translate(213 194) rotate("+(-a)+")");
+  for(const p of ["fill","stroke"])attr("needle",p,hit?"var(--hot)":"var(--sea)");
+  attr("shaft","d","M0 0H"+(r-11));
+  attr("tip","d","M"+r+" 0l-15 -8v16z");
+  $("verdict").classList.toggle("hit",hit);
+  $("label").textContent=hit?"Outside · counts as a hit":"Inside or on the ellipse";
+  const diff=d-1.075;
+  const scalar=Math.abs(diff)<.0005?d.toFixed(7):d.toFixed(3);
+  $("explain").textContent="Corrected speed "+scalar+" × reference. The threshold is 1.075. Projected separation "+Math.round(8000*Math.sqrt(1-z*z)).toLocaleString("en-US")+" AU.";
+  $("pd").textContent=$("label").textContent+". "+$("explain").textContent;
+}
+function distribution(p){
+  const probs=new Float64Array(501);
+  const m=Math.floor(501*p),ratio=p/(1-p);
+  probs[m]=1;
+  for(let i=m;i<500;i++)probs[i+1]=probs[i]*ratio*(500-i)/(i+1);
+  for(let i=m;i>0;i--)probs[i-1]=probs[i]*i/((501-i)*ratio);
+  const sum=probs.reduce((x,y)=>x+y,0);
+  return probs.map(x=>x/sum);
+}
+const x=n=>57+(n-100)*386/320;
+const y=p=>256-218*p/.045;
+function axes(){
+  const ns="http://www.w3.org/2000/svg";
+  function mark(tag,props,text){
+    const n=document.createElementNS(ns,tag);
+    for(const [k,v] of Object.entries(props))n.setAttribute(k,v);
+    if(text)n.textContent=text;
+    $("axes").appendChild(n);
+  }
+  attr("region","x",x(270.5));attr("region","width",x(420)-x(270.5));
+  attr("rule","d","M"+x(270.5)+" 31V256");attr("ruleLabel","x",x(270.5));
+  for(let i=0;i<=4;i++){
+    mark("path",{d:"M57 "+y(i/100)+"H443",stroke:"var(--border)"});
+    mark("text",{x:47,y:y(i/100)+5,"text-anchor":"end"},i+"%");
+  }
+  for(let k=100;k<=400;k+=50)mark("text",{x:x(k),y:277,"text-anchor":"middle"},String(k));
+}
+function path(probs){
+  const pts=[];
+  for(let i=100;i<=420;i++)pts.push((i===100?"M":"L")+x(i).toFixed(3)+" "+y(probs[i]).toFixed(3));
+  return pts.join(" ");
+}
+function pct(p){return p<.0001?"<0.01%":p>.9999?">99.99%":(100*p).toFixed(2)+"%";}
+function plot(){
+  const f=value("fraction")/100,i=value("mass"),m=means[i+20];
+  const a=f+(1-f)*m[0],b=(1-f)*m[1];
+  const A=distribution(a),B=distribution(b);
+  const tail=w=>w.slice(271).reduce((x,y)=>x+y,0);
+  const p=tail(A),q=tail(B);
+  readout("fraction",value("fraction")+"%");
+  readout("mass",(i>0?"+":i<0?"−":"")+Math.abs(i/10).toFixed(1)+"%");
+  attr("ordinary","d",path(A));attr("faster","d",path(B));
+  $("false").textContent=pct(p);
+  $("power").textContent=pct(q);
+  $("hitText").textContent="Expected hits in the two worst cases are "+(500*a).toFixed(1)+" and "+(500*b).toFixed(1)+". The shaded side counts as a detection.";
+  $("flag").textContent=(p<=.01?"False alarm at or below 1%.":"False alarm above 1%.")+" "+(q>=.8?"Power reaches 80%.":"Power falls below 80%.");
+  $("cd").textContent=$("hitText").textContent+" False alarm "+pct(p)+". Power "+pct(q)+".";
+}
+function set(id,v){$(id).value=v; $(id).dispatchEvent(new Event("input"));}
+for(const id of ["angle","speed","tilt"])$(id).addEventListener("input",point);
+for(const id of ["fraction","mass"])$(id).addEventListener("input",plot);
+for(const [b,v] of [["along",0],["across",90],["diagonal",45]])$(b).onclick=()=>set("angle",v);
+$("reset").onclick=()=>{set("mass",0);set("fraction",20);};
+$("more").onclick=()=>set("mass",10);$("less").onclick=()=>set("mass",-10);
+axes();point();plot();
+</script>
+</body>
+</html>
