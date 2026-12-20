@@ -1,16 +1,36 @@
-# What speed leaves out
+# Which wide pairs hide companions?
 
-**Wide stellar pairs · First edition · 20 December 2026**
+**Wide stellar pairs · Second edition · 20 December 2026**
 
-[Reproduce the results](checks/README.md) · [Sources and contributions](SOURCES.md) · [Gaia microlensing](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md)
+[Reproduce this study](checks/companions/README.md) · [Sources and contributions](SOURCES.md) · [Gaia microlensing](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md)
 
-Two stars orbit each other so slowly that we see only a short stretch of their motion. If they are moving faster than expected, is gravity stronger, or did an unseen companion move the center of light? How much do we lose if we keep the speed and throw away the direction?
+Two stars thousands of astronomical units apart move so slowly that a survey sees only a short stretch of their orbit. An unseen companion can move one point of light faster than the star system it represents. Could that imitate a change in gravity?
+
+**Yes, for a survey of a given size.** Suppose at most one in five wide pairs has a hidden companion. Which pairs have one can change the answer. We constructed two populations of physical orbits that defeat an 80% detection goal, and a way past that limit using extra measurements. All systems are artificial. No inference about actual stars or gravity follows.
+
+## Three comparisons at 800 pairs
+
+Suppose a change in gravity would make wide orbits 15% faster. Start with 800 independent pairs inside a projected separation window, with known mass and distance. Keep the chance of a false alarm at most 1%. **Power** is the chance of detecting the change when it is present.
+
+![Power with 800 pairs. At least 82.98% under independence, at most 73.85% against two allowed populations with correlated companions, and at least 83.55% with five new measurements under the stated assumptions.](comparison.svg)
+
+* **If companions occur independently of the wide orbit**, a rule that counts velocity measurements and some of the rejected records clears 80% power. It allows a continuous range of periods and speeds. [Counting rule and uncertainty](INDEPENDENT.md).
+* **If companions favor particular sizes and shapes of wide orbit**, we can put them where they hide most of the difference. Two specific populations put a ceiling below 74% on the power of **every** test using the first survey, including its positions, both velocity components and every rejection. [Orbits and selection](SURVEY.md) · [Full-record bound](OVERLAP.md) · [Why the laws still differ](TRACE.md).
+* **With three new sky positions and two relative radial velocities**, the bend of the apparent path helps us decide which component of the motion to trust. The guarantee covers a specified family containing the two hard populations. It includes a separate reference group for an unknown shared velocity offset and an independent 80% chance of completing each system. [The five readings and the cost of a wrong reference](FIVE-VISITS.md).
+
+[Download the study](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/wide-binaries.zip), unzip it and open **[companions.html](companions.html)** in a browser. Change the number of pairs, miss some of the follow-up and inspect exactly where the two populations put their companions. It runs offline.
+
+Each row is a one-sided bound under its stated assumptions. The arrows point toward possible power values, with the axis enlarged around the 80% goal. The [numerical checks](checks/companions/README.md) have a separate combined simulation error allowance below 0.8%. The follow-up assumes 12 years of relative astrometry at 0.05 milliarcseconds per coordinate and spectroscopy at 30 m/s. In one control, velocity offsets that differed between pairs produced 787 false alarms in 2,048 artificial surveys, even after correcting for a shared shift. Mass, orbital shape and selective losses matter too. We have not established that such a survey exists.
+
+## First study · What speed leaves out
+
+How much do we lose if we keep the speed and throw away the direction?
 
 **In one artificial population, any number of speeds can miss a difference that 500 velocity vectors reveal.** In another, even a perfect snapshot in three dimensions can leave the answer undecided. The difference between these results is what we know about the orbits and the errors.
 
 We used no stellar observations. These are mathematical and numerical experiments. They do not tell us which law of gravity describes wide binaries.
 
-## Try one pair
+### Try one pair
 
 The two arrows below have the same length. A motion across the apparent separation is visible in full in this circular model. A motion along the separation can be partly hidden from view. The ellipse accounts for the difference.
 
@@ -18,7 +38,7 @@ The two arrows below have the same length. A motion across the apparent separati
 
 [Download this study](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/wide-binaries.zip), unzip it and open **[motion.html](motion.html)** in a browser. Rotate the arrow without changing speed. Then change the mass by 1% in the population experiment. Both changes can alter a decision. The calculator runs offline.
 
-## What the tests show
+### What the tests show
 
 **1. An advantage for direction.** Give the clean pairs circular orbits of known radius, an accurate mass and about 40 m/s of velocity error per component. Let up to 20% of the records come from an arbitrary bad population. For two chosen separation windows we can make the entire joint distribution of separation and speed identical under ordinary gravity and a model with 15% faster orbits. Yet a directional count on 500 independent records has at most 0.977% false alarm and at least 80.4% power. [The counting rule](FIVE-HUNDRED.md) · [Full distribution check](INTEGRALS.md).
 

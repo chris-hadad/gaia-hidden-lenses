@@ -9,6 +9,7 @@ import power
 import radial
 import replacement
 import steady
+from companions import display, evidence
 
 
 def run():
@@ -57,6 +58,8 @@ def run():
     require(m - 5 * se > 0.010, "fixed mass-ratio sensitivity")
     print("Changed mass-ratio example, mean and estimated standard error", m, se)
     print("Illustration and calibration grid", figure.verify())
+    print("Physical companion study", evidence.check())
+    print("Occurrence grid per gravity", display.verify())
     print("All numerical checks passed. No observations used.")
 
 

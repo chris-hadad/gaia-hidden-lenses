@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 474" role="img" aria-labelledby="title desc">
+<title id="title">Three bounds on the chance of detecting faster orbits</title>
+<desc id="desc">At 800 independent pairs, at least 82.98 percent with independent companions. At most 73.85 percent against a coupled population. At least 83.55 percent with new measurements under the stated follow-up model.</desc>
+<rect width="1040" height="474" rx="18" fill="#f6f5ef"/>
+<style>text{font-family:Arial,sans-serif;fill:#172f35} .small{font-size:19px;fill:#485f60} .name{font-size:23px;font-weight:bold} .result{font-size:22px;font-weight:bold} .key{font-size:17px;font-weight:bold;letter-spacing:1.5px}</style>
+<text x="38" y="50" style="font-size:30px;font-weight:bold">800 wide pairs</text>
+<text x="1002" y="48" class="small" text-anchor="end">15% faster orbits · 1% false-alarm limit</text>
+<path d="M38 76H1002M38 399H1002" fill="none" stroke="#bbc9c4"/>
+<text class="key" x="38" y="108">MEASUREMENT</text>
+<text class="key" x="807" y="108">POWER</text>
+<text x="402" y="108" class="small" text-anchor="middle">60%</text>
+<path d="M402 122V381" stroke="#cfdbd7" stroke-dasharray="0" stroke-width="2"/>
+<text x="492" y="108" class="small" text-anchor="middle">70%</text>
+<path d="M492 122V381" stroke="#cfdbd7" stroke-dasharray="0" stroke-width="2"/>
+<text x="582" y="108" class="small" text-anchor="middle">80%</text>
+<path d="M582 122V381" stroke="#34575c" stroke-dasharray="5 5" stroke-width="2"/>
+<text x="672" y="108" class="small" text-anchor="middle">90%</text>
+<path d="M672 122V381" stroke="#cfdbd7" stroke-dasharray="0" stroke-width="2"/>
+<text x="762" y="108" class="small" text-anchor="middle">100%</text>
+<path d="M762 122V381" stroke="#cfdbd7" stroke-dasharray="0" stroke-width="2"/>
+<g>
+<text x="38" y="156" class="name">First survey</text>
+<text x="38" y="183" class="small">Independent companions</text>
+<path d="M402 158H762" stroke="#b9ccc6" stroke-width="3"/>
+<path d="M608.85 158H760m-14 -9l14 9l-14 9" fill="none" stroke="#00675c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="608.85" cy="158" r="8" fill="#00675c" stroke="#f6f5ef" stroke-width="2"/>
+<text x="807" y="166" style="fill:#00675c" class="result">At least 82.98%</text>
+</g>
+<g>
+<text x="38" y="250" class="name">First survey</text>
+<text x="38" y="277" class="small">Companions tied to wide orbits</text>
+<path d="M402 252H762" stroke="#b9ccc6" stroke-width="3"/>
+<path d="M526.63 252H404m14 -9l-14 9l14 9" fill="none" stroke="#a43d19" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="526.63" cy="252" r="8" fill="#a43d19" stroke="#f6f5ef" stroke-width="2"/>
+<text x="807" y="260" style="fill:#a43d19" class="result">At most 73.85%</text>
+</g>
+<g>
+<text x="38" y="344" class="name">With five new readings</text>
+<text x="38" y="371" class="small">A separate reference group</text>
+<path d="M402 346H762" stroke="#b9ccc6" stroke-width="3"/>
+<path d="M613.99 346H760m-14 -9l14 9l-14 9" fill="none" stroke="#00675c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="613.99" cy="346" r="8" fill="#00675c" stroke="#f6f5ef" stroke-width="2"/>
+<text x="807" y="354" style="fill:#00675c" class="result">At least 83.55%</text>
+</g>
+<text x="38" y="432" class="small">Arrows show which side of each bound remains possible. The dashed line marks 80%.</text>
+<text x="38" y="457" class="small">Artificial populations. Follow-up includes missed visits and an unknown common offset.</text>
+</svg>

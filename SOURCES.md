@@ -17,7 +17,17 @@
 
 We credit the European Space Agency, Gaia and the Gaia Data Processing and Analysis Consortium for documentation. [Data licence](https://www.cosmos.esa.int/web/gaia-users/license) · [Credit guidance](https://www.cosmos.esa.int/web/gaia-users/credits). These pages contain no mission data, third-party images or archive software. We have not established sample eligibility or precision for any observation.
 
-## How the study developed
+## What changed in the second study
+
+The first study allowed arbitrary bad velocities in one calculation and a companion in every pair in another. Neither established that a minority of real inner orbits could have the same effect. The new [measurement experiment](SURVEY.md) uses steady orbits and a bounded probability of a hidden subsystem. Both models can refit that probability. The overlapping records do not settle the observational debate.
+
+[Shepherd, Sutherland and Pittordis](https://arxiv.org/html/2612.01848v1) estimate residual triple fractions around 10% and 18% in two different cleaned populations. They also model future imaging, acceleration and velocity-drift checks. [Boufourou](https://arxiv.org/html/2608.24556) compares estimators on synthetic universes with different levels of contamination. Those studies motivated the scales and the need to distinguish a failure of one rule from a limit on all rules. Neither supplies our probabilities or an upper bound for a new sample. [Vynatheya et al.](https://arxiv.org/abs/2207.03151) discuss the limits of hierarchical stability screens.
+
+[Saad and Ting](https://arxiv.org/abs/2512.19652) report precise differential velocities on a much smaller selected set. [Pasquini et al.](https://arxiv.org/abs/2602.04661) discuss repeated spectra and corrections for stellar velocity shifts. [Dsilva et al.](https://arxiv.org/html/2612.05719v1) describe how acceleration direction can flag systems with additional companions. [An, Evans and Deason](https://arxiv.org/pdf/1111.2989#page=5) give projected mass estimators with transverse velocities and acknowledge earlier work by Leonard and Merritt. The new calculations combine geometric selection, finite observing times and bounds on testing risk. We make no priority claim.
+
+The initial comparison used a finite amplitude grid. We subsequently tightened the geometric bound, checked a continuous independent family and required the constructed pair to meet the original-population cap too. A separate forecast with a much longer observing schedule led us to ask what three new positions and two spectra might buy. An incorrect common velocity offset broke the uncorrected rule, which led to the reference-group test. The [standalone calculations](checks/companions/README.md) cover the results presented here. We retained the first study and corrected the display of a speed interval in [the steady-population example](STEADY.md).
+
+## How the first study developed
 
 The first review of the complete study led to an explicit safeguard for out-of-model records near the mask threshold and an encoding fix for the standalone illustration check. The numerical results for the stated physical population are unchanged.
 
@@ -25,4 +35,6 @@ We began with equal-frequency cosine averages in two directions. They can cancel
 
 The refined power calculation, the 500-record design, its three-dimensional counterexample, the speed-only test and the correction for period variation were developed after the initial synthetic comparison. They are separate conditional arguments, not multiple opportunities to make a discovery at a common 1% error rate. The correction itself changed after a failed test on ordinary pairs. The [reproduction guide](checks/README.md) describes what is checked and where the guarantees end.
 
-Chris Hadad commissioned this research and controls publication. OpenAI Codex designed the comparisons, derived and checked the results, and wrote the text, software and visual material. A separate Codex agent contributed the idea of weighting a difference of velocity squares by inverse powers of separation and a counterexample with isotropic motion. Other Codex agents challenged the design and conclusions. These are internal checks within one AI-assisted project. There has been no external peer review.
+## Contributions
+
+Chris Hadad commissioned this research and controls publication. OpenAI Codex designed the comparisons, derived and checked the results, and wrote the text, software and visual material. In the first study a separate Codex agent contributed the idea of weighting a difference of velocity squares by inverse powers of separation and a counterexample with isotropic motion. In the second, an equal-period construction suggested by another agent was set aside because it lacked the required hierarchy. Other Codex agents challenged the designs and conclusions. These are internal checks within one AI-assisted project. There has been no external peer review.

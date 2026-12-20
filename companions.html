@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What can 800 pairs tell us? · Wide stellar pairs</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f5ef;--ink:#18323a;--soft:#4d6263;--rule:#c2cfc8;--leaf:#00695e;--rust:#a33f1c;--face:#fffefa;--tint:#e3efea;--axis:#6d8282;--faint:#e3e7df;--focus:#494aae;--plot:#fbfaf4}
+@media(prefers-color-scheme:dark){:root{--paper:#0f222b;--ink:#f1f4ea;--soft:#b7cccb;--rule:#425e61;--leaf:#74e5d0;--rust:#ffb58d;--face:#172e37;--tint:#18453f;--axis:#abc2c0;--faint:#31484b;--focus:#c7b6ff;--plot:#18343a}}
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;padding:0 clamp(14px,4vw,50px) 30px;color:var(--ink);background:var(--paper);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+header,nav,footer,.line,.brand,.actions,.mini{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}
+header,footer,.line,.mini{justify-content:space-between}header,footer{padding:20px 0;border-bottom:1px solid var(--rule)}
+a{color:var(--leaf);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+nav,footer{font-size:.85rem}.brand,.label{font-weight:750;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;color:var(--leaf)}.brand{gap:9px}.brand svg{width:44px}
+h1,h2,p,figure,h3{margin:0}h1,h2{font-family:Georgia,serif;line-height:1.07;font-weight:normal;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(2.35rem,6.3vw,4.8rem);margin:40px 0 16px}h2{font-size:clamp(1.85rem,4.3vw,3rem);margin:10px 0 14px}h3{font-size:1.02rem;line-height:1.3}
+.intro{color:var(--soft);max-width:820px;font-size:clamp(1.03rem,1.9vw,1.24rem)}.sub{max-width:770px;color:var(--soft)}
+section{margin:34px 0 38px;padding-top:29px;border-top:1px solid var(--rule)}
+.split{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(260px,1fr);margin:22px 0 15px;border:1px solid var(--rule);border-radius:17px;overflow:hidden;background:var(--face)}
+figure,.tools{min-width:0;padding:clamp(16px,2.5vw,30px)}
+figure{background:var(--plot);border-right:1px solid var(--rule)}.tools{display:flex;flex-direction:column;justify-content:center}
+.rail,.axis{position:relative;height:24px;margin:9px 6px 5px}
+.rail:before,.rail:after{content:"";position:absolute;top:10px;height:4px;background:var(--faint);width:100%}
+.rail:after{height:27px;top:-2px;left:80%;width:0;background:none;border-left:2px dashed var(--axis)}
+.track{position:absolute;top:9px;background:var(--leaf);height:6px;border-radius:5px;right:0;left:var(--p);z-index:1}
+.track:before{content:"";position:absolute;top:-4px;left:-6px;width:14px;height:14px;border-radius:50%;background:inherit}
+.track:after{content:"";position:absolute;right:0;top:-4px;width:10px;height:10px;border-right:4px solid var(--leaf);border-top:4px solid var(--leaf);transform:rotate(45deg)}
+.upper .track{background:var(--rust);left:0;right:calc(100% - var(--p))}.upper .track:before{left:auto;right:-6px}.upper .track:after{left:0;right:auto;border-color:var(--rust);transform:rotate(-135deg)}
+.axis{color:var(--soft);font-size:.81rem;margin-top:0;margin-bottom:21px}
+.axis span{position:absolute;transform:translateX(-50%)}.axis span:first-child{left:0;transform:none}.axis span:last-child{right:0;transform:none}.axis .target{left:80%;font-weight:700;color:var(--ink)}
+.bound{margin:0 0 21px}.bound:last-child{margin-bottom:0}.bound p,details,figcaption,.explain{color:var(--soft);font-size:.9rem}
+.bound .value{color:var(--leaf);font-weight:720;font-size:1.06rem}.upper .value{color:var(--rust)}
+label{font-size:.93rem;font-weight:670}output{font-size:1.14rem;font-weight:700;color:var(--ink)}
+input[type=range]{display:block;width:100%;accent-color:var(--leaf);margin:6px 0 12px;cursor:pointer;height:29px}
+.actions{gap:8px;margin:0 0 22px}button{color:var(--leaf);font:600 .85rem/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--face);border:1px solid var(--rule);border-radius:8px;padding:8px 13px;min-height:40px;cursor:pointer}
+button:hover{background:var(--tint)}summary{font-weight:650;color:var(--leaf);cursor:pointer}details p{max-width:810px;margin-top:12px}
+.note{background:var(--tint);padding:15px;border-left:4px solid var(--leaf);border-radius:0 10px 10px 0;font-size:.92rem}
+.note strong{display:block;color:var(--leaf);margin-bottom:5px}.axisline{color:var(--soft);font-size:.82rem}.mini{gap:4px 10px}
+#frequency svg{width:100%;display:block;color:var(--ink);font-family:inherit;max-width:580px;margin:auto}
+figcaption{margin:12px 0 0}.reading{display:flex;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--rule);gap:6px;font-size:.9rem;padding:12px 0}
+.reading output{color:var(--leaf)}.reading:last-of-type output{color:var(--rust)}
+strong{font-weight:680}.rest{max-width:780px}.rest p+p{margin-top:15px}footer{border-top:1px solid var(--rule);border-bottom:0}
+@media(max-width:790px){.split{grid-template-columns:1fr}.tools{order:-1;border-bottom:1px solid var(--rule)}figure{border-right:0}#frequency .tools{order:0;border-bottom:0;border-top:1px solid var(--rule)}.axis{margin-bottom:15px}}
+@media(max-width:480px){body{font-size:16px}header{padding:15px 0}h1{margin-top:30px}.axis .target{transform:translateX(-75%);white-space:nowrap}.axis span:nth-child(2){display:none}.line{gap:5px 12px}.actions{margin-bottom:16px}.brand{font-size:.71rem}section{padding-top:22px;margin-top:24px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 50 26" aria-hidden="true"><path d="M6 19L44 7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="7" cy="19" r="5.5" fill="currentColor"/><circle cx="43" cy="7" r="4" fill="currentColor"/><circle cx="43" cy="7" r="6.6" fill="none" stroke="currentColor"/></svg>Wide stellar pairs</div>
+<nav aria-label="Study"><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/README.md">Study guide</a><a href="motion.html">First study</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/checks/companions/README.md">Reproduce</a></nav></header>
+<main>
+<h1>Which pairs hide companions?</h1>
+<p class="intro">Imagine a change in gravity that speeds up wide orbits by 15%. Allow unseen companions in at most one in five eligible pairs. The result depends on which wide orbits they occupy.</p>
+<noscript>Use the study guide for the static chart and the full calculation.</noscript>
+<section aria-labelledby="arms">
+<div class="label">01 &nbsp; / &nbsp; The survey</div>
+<h2 id="arms">Is an 80% chance within reach?</h2>
+<p class="sub">Power is the chance of detecting the change when it is real. Keep the risk of a false alarm below 1%. Green arrows mark lower bounds. The orange arrow marks an upper bound. Every row starts with the same number of eligible systems.</p>
+<div class="split">
+<figure aria-label="One-sided bounds on detection probabilities">
+<div class="axis" aria-hidden="true"><span>0%</span><span style="left:40%">40%</span><span class="target">80% target</span><span>100%</span></div>
+<div class="bound" id="ind"><div class="mini"><h3>Independent companions</h3><span class="value"></span></div><div class="rail"><div class="track"></div></div>
+<p>The first survey alone. Occurrence and the inner orbit are independent of the wide orbit.</p></div>
+<div class="bound upper" id="linked"><div class="mini"><h3>Companions tied to orbits</h3><span class="value"></span></div><div class="rail"><div class="track"></div></div>
+<p>Even the best analysis of the first survey faces this ceiling for two allowed populations.</p></div>
+<div class="bound" id="extra"><div class="mini"><h3>With five new readings</h3><span class="value"></span></div><div class="rail"><div class="track"></div></div>
+<p>Three relative positions and two radial velocities. Companions can depend on the wide orbit in the follow-up model.</p></div>
+</figure>
+<div class="tools">
+<div class="line"><label for="total">Independent systems</label><output id="n" for="total"></output></div>
+<input type="range" id="total" min="400" max="1200" step="1" value="800">
+<div class="actions"><button id="few">500</button><button id="standard">800</button><button id="many">1,000</button></div>
+<div class="line"><label for="coverage">Complete follow-up</label><output id="rate" for="coverage"></output></div>
+<input type="range" id="coverage" min="600" max="1000" step="1" value="800">
+<div class="note" role="status"><strong id="supply"></strong><span id="reading"></span></div>
+</div>
+</div>
+<details><summary>What changes when I move the controls?</summary>
+<p id="operating"></p><p>The first count needs the specified orbital population, but allows any independent mixture of the modeled hidden motions. The middle row allows two different mixtures, with at most 20% companions in the full population and in the geometric window. It bounds every decision using the first survey. The last row allows a larger family containing those two mixtures. It needs the stated clocks, precision, mass, distance and random completion. The bounds refer to different assumptions or measurements.</p>
+<p>Changing the number of pairs recalculates the first threshold at 1% size, so the result can jump when another whole hit is required. The last row keeps a fixed rule. With fewer than 610 complete systems it makes no positive decision. Another design can use fewer. These controls compare future experiments, not repeated looks at a single survey.</p>
+</details>
+</section>
+<section aria-labelledby="parents">
+<div class="label">02 &nbsp; / &nbsp; Inside the two populations</div>
+<h2 id="parents">Where the extra orbits go</h2>
+<p class="sub">The counterexample puts companions in different places in the two worlds. Choose a wide-orbit size and shape to see the probability of a hidden companion before the survey selects pairs.</p>
+<div class="split" id="frequency">
+<figure>
+<svg viewBox="0 0 480 340" role="img" aria-labelledby="pt pd"><title id="pt">Which systems contain an extra orbit?</title><desc id="pd"></desc><g id="plot"></g></svg>
+<figcaption>Each line uses the actual probabilities of a constructed population. The horizontal axis is logarithmic. Neither curve estimates how often real stars have companions.</figcaption>
+</figure>
+<div class="tools">
+<div class="line"><label for="size">Wide semimajor axis</label><output id="au" for="size"></output></div>
+<input type="range" id="size" min="0" max="1000" step="1" value="160">
+<div class="line"><label for="shape">Eccentricity</label><output id="ecc" for="shape"></output></div>
+<input type="range" id="shape" min="0" max="90" step="1" value="76">
+<div class="actions"><button id="slower">Near 6,000 AU</button><button id="mid">Near 15,000 AU</button><button id="reset">Reset both</button></div>
+<div aria-live="polite">
+<div class="reading">Ordinary gravity<output id="freq0" for="size shape"></output></div>
+<div class="reading">Faster orbits<output id="freq1" for="size shape"></output></div>
+</div>
+<p class="explain">A local chance near one half can coexist with fewer than one in five systems having a companion overall.</p>
+</div></div>
+</section>
+<section aria-labelledby="matters"><div class="label">03 &nbsp; / &nbsp; The missing reference</div>
+<h2 id="matters">A small offset can fool the test</h2>
+<div class="rest"><p>The new readings use velocity toward or away from us. Adding 100 m/s to every such reading can push the false-alarm rate above 88% in one control without any hidden orbits.</p>
+<p>The follow-up rule above uses 160 systems to measure a common offset and another 450 to make the decision. Different errors for different stars can still defeat it. With 100 m/s of extra Gaussian scatter between systems, that rule gave 787 false alarms in 2,048 artificial surveys. Nothing here identifies a new gravity law.</p></div></section>
+</main>
+<footer>Artificial populations · Second edition<a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/FIVE-VISITS.md">Read the measurement test</a></footer>
+<script>
+"use strict";
+const measured={"null":0.45531086284879646,"target":0.513723687820983,"h2":0.0006492835461072472,"conditional":0.8389674104578632,"occurrence":[[0,0,0,13722,0,0,0,0,0,0,130,351,49999,49999,49999,49999,49998,49999,49998,49999,49999,0,0,49563,49608,49998,16863,0,0,0,0,0,0,0,130,47773,49999,49998,49998,49998,49999,49999,0,49869,49869,49999,49998,49999,130,0,0,0,0,0,0,0,0,0,0,38470,3926,720,329,0,49868,49870,49999,49999,49998,46669,351,165,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1284,16315,1303,0,192,25099,49869,49869,2443,0,0,0,0,0,0,0,0,0,0,0,351,544,221,0,0,0,48910,49868,49868,49868,49869,1874,0,0,0,0,0,0,0,0,351,221,221,0,0,0,49389,49869,49868,49869,49868,49563,47961,49563,0,13069,14351,0,0,0,0,0,0,0,0,0,0,1375,49869,49869,49371,49869,3296,0,38348,26608,0,0,0,49563,29289,0]]};
+const $=id=>document.getElementById(id);
+const num=id=>Number($(id).value);
+const fmt=n=>n.toLocaleString("en-US");
+function mass(n,p){
+ const t=new Float64Array(n+1);
+ if(p===1){t[n]=1;return t;}
+ if(p===0){t[0]=1;return t;}
+ const mid=Math.floor((n+1)*p),odds=p/(1-p);
+ t[mid]=1;let sum=1;
+ for(let i=mid;i>0;i--){t[i-1]=t[i]*i/((n+1-i)*odds);sum+=t[i-1];}
+ for(let i=mid;i<n;i++){t[i+1]=t[i]*(n-i)*odds/(i+1);sum+=t[i+1];}
+ for(let i=0;i<=n;i++)t[i]/=sum;
+ return t;
+}
+function tail(t,k){let v=0;for(let i=k;i<t.length;i++)v+=t[i];return Math.min(1,v);}
+function experiment(n,p){
+ const nullLaw=mass(n,measured.null);let r=0,k=n+1;
+ while(k>0&&r+nullLaw[k-1]<=.01){k--;r+=nullLaw[k];}
+ const power=tail(mass(n,measured.target),k);
+ const a=(1-measured.h2)**n;
+ const ceiling=a<=.1?1:(.1*a+Math.sqrt(.99*(1-a*a)))**2;
+ const prob=tail(mass(n,p),610);
+ return {k,r,power,ceiling,prob,extra:measured.conditional*prob};
+}
+function set(id,n){$(id).value=n;draw();}
+function row(id,v,upper=false){
+ const el=$(id);
+ const value=(upper?Math.ceil(v*10000):Math.floor(v*10000))/100;
+ el.querySelector(".value").textContent=(upper?"At most ":"At least ")+value.toFixed(2)+"%";
+ el.style.setProperty("--p",(100*v)+"%");
+}
+function draw(){
+ const n=num("total"),p=num("coverage")/1000;
+ const out=experiment(n,p);
+ $("n").textContent=fmt(n);$("rate").textContent=(100*p).toFixed(1)+"%";
+ $("total").setAttribute("aria-valuetext",fmt(n)+" geometric members");
+ $("coverage").setAttribute("aria-valuetext",(100*p).toFixed(1)+" percent");
+ row("ind",out.power);row("linked",out.ceiling,true);row("extra",out.extra);
+ $("supply").textContent=n<610?"Not enough systems for this rule":(out.prob*100).toFixed(2)+"% chance of reaching 610";
+ $("reading").textContent="The rule uses 160 systems as a reference and 450 for the decision. "+(out.extra>=.80?"It clears 80% power here.":"It does not guarantee 80% here.");
+ $("operating").textContent="For "+fmt(n)+" systems the first rule asks for "+out.k+" hits. Its false-alarm bound is "+(100*out.r).toFixed(3)+"%. The follow-up rule always asks for 152 hits from its decision group.";
+}
+function values(t,e){
+ const g=e>=82?3:e>=70?2:e>=45?1:0;
+ const x=20*t,a=Math.min(19,Math.floor(x));
+ const series=measured.occurrence.map(s=>s.slice(g*21,g*21+21).map(n=>n/1000));
+ return {series,read:series.map(s=>s[a]+(x-a)*(s[a+1]-s[a]))};
+}
+function orbit(){
+ const t=num("size")/1000,e=num("shape"),u=3800*(125000/3800)**t;
+ const {series,read}=values(t,e);
+ $("au").textContent=fmt(Math.round(u))+" AU";$("ecc").textContent=(e/100).toFixed(2);
+ $("size").setAttribute("aria-valuetext",$("au").textContent);
+ $("shape").setAttribute("aria-valuetext",$("ecc").textContent);
+ const X=x=>52+400*x,Y=y=>272-3.84*y;
+ let html="";
+ for(const i of [0,10,20,30,40,50]){
+   html+='<text y="'+(Y(i)+5)+'" x="43" text-anchor="end" fill="var(--soft)">'+i+'%</text><path d="M52 '+Y(i)+'H452" stroke="var(--rule)"/>';
+ }
+ for(const a of [4000,10000,25000,60000,120000]){
+   const x=X(Math.log(a/3800)/Math.log(125000/3800));
+   html+='<text x="'+x+'" y="300" text-anchor="middle" fill="var(--soft)">'+a/1000+'k</text>';
+ }
+ html+='<text x="252" y="331" text-anchor="middle" fill="var(--ink)">Wide semimajor axis (AU)</text>';
+ html+='<path d="M'+X(t)+' 65V278" stroke="var(--axis)" stroke-width="1.8"/>';
+ for(let i=0;i<2;i++){
+   const colour=i?"var(--rust)":"var(--leaf)",style=i?' stroke-dasharray="7 4"':"";
+   const y=i?45:19;
+   html+='<path d="M53 '+y+'h34" stroke="'+colour+'" stroke-width="3.5"'+style+'/><text x="97" y="'+(y+5)+'" fill="'+colour+'" font-weight="650">'+(i?"Faster orbits":"Ordinary gravity")+'</text>';
+   html+='<path d="'+series[i].map((s,j)=>(j?"L":"M")+X(j/20)+" "+Y(s)).join(" ")+'" stroke="'+colour+'" fill="none" stroke-linejoin="round" stroke-width="3.2"'+style+'/>';
+   html+='<circle cx="'+X(t)+'" cy="'+Y(read[i])+'" r="'+(i?4:7)+'" fill="'+colour+'" stroke="var(--face)" stroke-width="1.5"/>';
+   $("freq"+i).textContent=read[i].toFixed(2)+"%";
+ }
+ $("plot").innerHTML=html;
+ $("pd").textContent="At "+$("au").textContent+", eccentricity "+$("ecc").textContent+", probabilities are "+$("freq0").textContent+" under ordinary gravity and "+$("freq1").textContent+" for faster orbits.";
+}
+for(const id of ["total","coverage"])$(id).oninput=draw;
+for(const id of ["size","shape"])$(id).oninput=orbit;
+for(const [id,v] of [["few",500],["standard",800],["many",1000]])$(id).onclick=()=>set("total",v);
+for(const [id,v] of [["slower",6000],["mid",15000]])$(id).onclick=()=>{$("size").value=Math.round(1000*Math.log(v/3800)/Math.log(125000/3800));orbit();};
+$("reset").onclick=()=>{$("size").value=160;$("shape").value=76;orbit();};
+draw();orbit();
+</script>
+</body>
+</html>

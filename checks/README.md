@@ -2,6 +2,8 @@
 
 [Study guide](../README.md) · [Sources and contributions](../SOURCES.md)
 
+The replay now checks both studies. For the physical minority comparison, the two constructed populations, the calibration failure and the optional full simulation, see [the second study's reproduction guide](companions/README.md). The instructions below retain the original directional experiments.
+
 Unzip the [wide-pair study](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/wide-binaries.zip). From the folder containing the main README, run the following commands with Python 3.10 or later. We tested Python 3.14.8. The checks need only the standard library, no server, installation, data files or network. The program prints its comparisons and raises an error if a required inequality fails.
 
 ```sh
