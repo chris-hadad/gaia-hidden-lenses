@@ -1,0 +1,109 @@
+{
+ "absolute-scatter": {
+  "complete": 388253,
+  "decisions": {
+   "drift": 2,
+   "known": 599,
+   "late": 1,
+   "mixed": 0,
+   "sky": 2,
+   "solo": 0
+  },
+  "eligible": 485143,
+  "groups": 606,
+  "missed": 17690
+ },
+ "base": {
+  "complete": 388253,
+  "decisions": {
+   "blend": 0,
+   "drift": 2,
+   "known": 547,
+   "knownblend": 0,
+   "late": 1,
+   "mixed": 0,
+   "primary": 0,
+   "sky": 2,
+   "solo": 0
+  },
+  "eligible": 485143,
+  "groups": 606,
+  "missed": 17690
+ },
+ "centroid": {
+  "complete": 388253,
+  "decisions": {
+   "blend": 0,
+   "drift": 2,
+   "known": 1,
+   "knownblend": 0,
+   "late": 1,
+   "mixed": 0,
+   "primary": 0,
+   "sky": 2,
+   "solo": 0
+  },
+  "eligible": 485143,
+  "groups": 606,
+  "missed": 17690
+ },
+ "dim": {
+  "complete": 388253,
+  "decisions": {
+   "blend": 0,
+   "drift": 2,
+   "known": 1,
+   "knownblend": 0,
+   "late": 1,
+   "mixed": 0,
+   "primary": 0,
+   "sky": 2,
+   "solo": 0
+  },
+  "eligible": 485143,
+  "groups": 606,
+  "missed": 17690
+ },
+ "inner-ellipse": {
+  "complete": 388257,
+  "decisions": {
+   "drift": 606,
+   "known": 600,
+   "late": 603,
+   "mixed": 603,
+   "sky": 606,
+   "solo": 0
+  },
+  "eligible": 485148,
+  "groups": 606,
+  "missed": 28604
+ },
+ "prefer-fast": {
+  "complete": 389425,
+  "decisions": {
+   "drift": 22,
+   "known": 576,
+   "late": 8,
+   "mixed": 136,
+   "sky": 18,
+   "solo": 3
+  },
+  "eligible": 485143,
+  "groups": 606,
+  "missed": 17690
+ },
+ "slow-period": {
+  "complete": 388252,
+  "decisions": {
+   "drift": 488,
+   "known": 417,
+   "late": 291,
+   "mixed": 101,
+   "sky": 482,
+   "solo": 26
+  },
+  "eligible": 485142,
+  "groups": 606,
+  "missed": 17690
+ }
+}

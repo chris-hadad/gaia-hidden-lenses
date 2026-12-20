@@ -1,14 +1,34 @@
-# Which wide pairs hide companions?
+# Which velocity did we measure?
 
-**Wide stellar pairs · Second edition · 20 December 2026**
+**Wide stellar pairs · Third edition · 20 December 2026**
 
-[Reproduce this study](checks/companions/README.md) · [Sources and contributions](SOURCES.md) · [Gaia microlensing](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md)
+[Reproduce this study](checks/shifts/README.md) · [Sources and contributions](SOURCES.md) · [Gaia microlensing](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md)
+
+In an artificial binary, the velocity of the center of light changes by **53 m/s** over twelve years. A careful fit to a spectral line from the very same system reports a change of **2,879 m/s**. The two numbers disagree even without measurement noise.
+
+![A near-twin binary at two dates. The best match to one spectral template moves much farther than the true center of light.](lines.svg)
+
+A wide pair can hide a much closer pair inside one of its two points of light. Our artificial example follows both close stars around a single orbit. Their light nearly balances. Their absorption lines can pull a fitted velocity toward one star. [How to calculate the two readings](VELOCITY.md).
+
+**Try it.** [Download the wide-pair study](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/wide-binaries.zip), unzip it and open **[lines.html](lines.html)**. Change the widths of the lines or the orbital phase. Add an unknown shift to both dates. Then explore how many years it might take to do the experiment using sky positions alone. It runs offline.
+
+## Third study · A different zero point for every pair
+
+Can we tell whether wide orbits are 15% faster at fixed mass? Start with 800 independent eligible systems and limit false alarms to 1%. Power is the chance of detecting the change when it is present. The answer depends on what we know about the orbits.
+
+* **What can go missing.** We constructed two populations whose sky paths nearly coincide but whose depths and radial velocities differ. With a separate arbitrary shift for each pair, even the best test of the original survey and five extra readings can guarantee **at most 4.03% power** against this example. A genuinely independent and very precise [measurement of depth](DEPTH.md) can change the answer. A [second construction](SMALL-SHIFTS.md) needs offsets of less than 15 m/s to ruin a strong test. Both use specially chosen viewing geometries.
+* **What the sky can still tell us.** In a different population with random directions and a specified mix of wide and close orbits, [one new position](POPULATIONS.md) combined with the original record gives a power floor of **84.06%**. The three-position rule is stronger under that model. Concentrating all hidden periods at 80 years, the long end of the allowed range, makes it falsely reject in 482 of 606 artificial surveys. [Tests, training and numerical uncertainty](CERTIFICATE.md).
+* **How to avoid choosing the period distribution.** Compare two stretches of sky motion with the same midpoint. For circular hidden orbits the contamination points along a common line. Measure across that line. [Four positions over 27 years](CHORDS.md) give **at least 84.57% power** in the specified wide population, including losses, across every permitted mixture of hidden periods and amplitudes. [The calculation](MOMENTS.md) · [What changes for ellipses](HARMONICS.md).
+
+These are conditional mathematical and numerical results, with no real stars or claim about which gravity law is correct. The four-position result assumes independent errors of 50 microarcseconds per relative coordinate, 80% completion, known mass and distance, and isotropic orbital orientations. We have not established a survey that supplies those observations.
+
+## Second study · Which wide pairs hide companions?
 
 Two stars thousands of astronomical units apart move so slowly that a survey sees only a short stretch of their orbit. An unseen companion can move one point of light faster than the star system it represents. Could that imitate a change in gravity?
 
 **Yes, for a survey of a given size.** Suppose at most one in five wide pairs has a hidden companion. Which pairs have one can change the answer. We constructed two populations of physical orbits that defeat an 80% detection goal, and a way past that limit using extra measurements. All systems are artificial. No inference about actual stars or gravity follows.
 
-## Three comparisons at 800 pairs
+### Three comparisons at 800 pairs
 
 Suppose a change in gravity would make wide orbits 15% faster. Start with 800 independent pairs inside a projected separation window, with known mass and distance. Keep the chance of a false alarm at most 1%. **Power** is the chance of detecting the change when it is present.
 

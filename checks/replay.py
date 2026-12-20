@@ -10,6 +10,7 @@ import radial
 import replacement
 import steady
 from companions import display, evidence
+from shifts import certificate, figure as line_figure
 
 
 def run():
@@ -60,6 +61,8 @@ def run():
     print("Illustration and calibration grid", figure.verify())
     print("Physical companion study", evidence.check())
     print("Occurrence grid per gravity", display.verify())
+    print("Velocity references and timing", certificate.check())
+    print("Schedule settings", line_figure.verify())
     print("All numerical checks passed. No observations used.")
 
 

@@ -1,0 +1,135 @@
+{
+ "J": [
+  0,
+  0.04,
+  0.08,
+  0.11,
+  0.14,
+  0.17,
+  0.2,
+  0.23,
+  0.26,
+  0.29,
+  0.32,
+  0.35,
+  0.38,
+  0.41,
+  0.44,
+  0.47,
+  0.5
+ ],
+ "U_kms": 4.74047,
+ "a": [
+  3800,
+  125000
+ ],
+ "absorption_power": 3,
+ "annulus": [
+  8000,
+  12000
+ ],
+ "area_law": "q^4 for broad band only",
+ "center_AU": 0.02,
+ "completion": 0.8,
+ "cut": 1.5,
+ "depth": {
+  "clock": 1.15,
+  "complete": 0.8,
+  "hold_n": 800,
+  "hold_seed": 71238743,
+  "initial_depth": [
+   0.09,
+   0.11
+  ],
+  "initial_velocity": [
+   0.29,
+   0.31
+  ],
+  "max_proposals": 131072,
+  "max_s": 0.12,
+  "parallax_epoch": 9,
+  "parallax_sigma_uas": [
+   0.25,
+   0.5,
+   0.75,
+   1,
+   1.25,
+   1.5,
+   2,
+   3,
+   5,
+   10,
+   20
+  ],
+  "parallax_visits": [
+   7.25,
+   7.75,
+   8.25,
+   8.75,
+   9.25,
+   9.75,
+   10.25,
+   10.75
+  ],
+  "peak_AU": [
+   8005,
+   8040
+  ],
+  "tangent": [
+   0.4,
+   0.42
+  ]
+ },
+ "e_edges": [
+  0,
+  0.225,
+  0.45,
+  0.575,
+  0.7,
+  0.76,
+  0.82,
+  0.86,
+  0.9
+ ],
+ "first_years": [
+  -2.75,
+  0,
+  2.75
+ ],
+ "hidden_cap": 0.2,
+ "inner_host": 0.6,
+ "line_kms": 0.03,
+ "log_intervals": 40,
+ "margin": 1.38,
+ "mass": 1,
+ "new_years": [
+  3,
+  9,
+  15
+ ],
+ "optional_year": 21,
+ "pc": 150,
+ "period": [
+  40,
+  80
+ ],
+ "power": 0.8,
+ "primary_width_kms": 2.25,
+ "reference": 800,
+ "secondary_shift_kms": 0.15,
+ "size": 0.01,
+ "sky_AU": 0.0075,
+ "speed": [
+  1.0,
+  1.15
+ ],
+ "validate": {
+  "block": 32768,
+  "blocks": 512,
+  "seed": 11778311,
+  "tail": 5e-07
+ },
+ "velocity_kms": 0.045,
+ "veto_AU": 0.1,
+ "veto_mas": 120
+}

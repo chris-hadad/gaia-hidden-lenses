@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which velocity did we measure? · Wide stellar pairs</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f5ef;--ink:#18323a;--muted:#4d6263;--line:#bfcec7;--teal:#00695e;--rust:#a33f1c;--face:#fffefa;--highlight:#dceee8;--soft:#e5e9df;--focus:#493cad;--violet:#665193;--axis:#708787}
+@media(prefers-color-scheme:dark){:root{--paper:#0f222b;--ink:#f1f4ea;--muted:#b7cccb;--line:#476467;--teal:#74e5d0;--rust:#ffb58d;--face:#162e37;--highlight:#19473f;--soft:#2a474c;--focus:#c7b6ff;--violet:#c4b9fc;--axis:#b4c4c0}}
+*{box-sizing:border-box}
+body{max-width:1160px;margin:0 auto;padding:0 clamp(14px,4vw,52px) 30px;background:var(--paper);color:var(--ink);font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal clamp(2.5rem,6vw,4.6rem)/1.04 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h1{margin:38px 0 14px}h2{font-size:clamp(1.9rem,4vw,3rem);margin:8px 0 12px}
+h3{font-size:1rem;font-weight:660}
+header,footer,nav,.brand,.row,.key,.set,.legend,.kicker,.reading{display:flex;align-items:center;flex-wrap:wrap}
+header,footer,.row,.key,.reading{justify-content:space-between;gap:6px 16px}
+header,footer{padding:18px 0;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);border-bottom:0}
+nav,footer{font-size:.87rem;gap:7px 17px}
+.brand,.kicker{gap:10px;font-size:.75rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.brand svg{width:42px}
+a,summary{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.intro{font-size:clamp(1rem,2vw,1.22rem);max-width:860px;color:var(--muted)}
+section{margin:31px 0 42px;border-top:1px solid var(--line);padding-top:26px}
+.copy{max-width:830px;color:var(--muted)}
+.panel{display:grid;grid-template-columns:minmax(245px,1fr) minmax(0,1.72fr);gap:0;margin-top:21px;background:var(--face);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.panel>*{min-width:0;padding:clamp(15px,2.3vw,29px)}
+.controls{border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+label,.key,.reading{font-size:.9rem;font-weight:620}
+output{font-weight:680;color:var(--teal)}
+input[type=range]{display:block;width:100%;margin:3px 0 12px;accent-color:var(--teal);height:30px;cursor:pointer}
+button,select{color:var(--teal);background:var(--face);border:1px solid var(--line);border-radius:8px;min-height:40px;max-width:100%;padding:7px 12px;font:600 .88rem/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+button[aria-pressed=true]{background:var(--teal);color:var(--face);border-color:var(--teal)}
+button:hover,select:hover{outline:1px solid var(--teal)}
+.set{gap:7px;margin:8px 0 12px}.reset{align-self:flex-start}
+.small,details,figcaption,.legend{color:var(--muted);font-size:.89rem}
+.small{margin:0 0 16px}
+.plots{display:flex;flex-direction:column;justify-content:center}
+.legend{font-weight:580;gap:5px 20px;margin:0 0 16px}
+.legend span{display:flex;gap:8px;align-items:center}
+.legend span:before{content:"";width:22px;border-top:3px solid currentColor;display:inline-block}
+.legend .light:before{border-top:3px dashed var(--teal)}
+.legend .peak:before{content:"";height:10px;border:none;width:10px;border-radius:50%;background:var(--rust)}
+.epoch{padding:0 0 10px;border-top:1px solid var(--line)}
+.key{padding:12px 0 2px}.key output{color:var(--rust)}
+figure svg{width:100%;display:block;overflow:visible}
+.axis{font-size:.81rem;text-align:center;color:var(--muted);margin-top:-3px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:15px}
+.card{background:var(--face);border:1px solid var(--line);border-radius:12px;padding:15px 20px;min-width:0}
+.card output{display:block;font:normal clamp(1.85rem,3.8vw,2.7rem)/1.2 Georgia,serif;letter-spacing:-.035em;margin:6px 0}
+.card p{font-size:.86rem;color:var(--muted)}
+.card #fitChange{color:var(--rust)}.card #primaryChange{color:var(--ink)}
+.callout{padding:14px 18px;background:var(--highlight);border-left:4px solid var(--teal);margin:17px 0 0;border-radius:0 8px 8px 0}
+details{margin-top:15px;max-width:875px}summary{font-weight:660;cursor:pointer}
+details p{margin:10px 0}
+.clock{align-self:stretch;margin:8px 0 20px}
+.metric{font:normal clamp(2.2rem,5vw,3.9rem)/1 Georgia,serif;letter-spacing:-.03em;padding:8px 0 15px;color:var(--teal)}
+.metric.hold{color:var(--rust)}
+#rail{position:relative;margin:18px 3px 0;height:12px;background:var(--soft);border-radius:4px}
+#rail:after{content:"";height:30px;border-left:2px dashed var(--axis);position:absolute;left:80%;top:-9px}
+#fill{display:block;background:var(--teal);height:100%;border-radius:4px}
+.ticks{position:relative;height:36px;margin:10px 3px 18px;font-size:.81rem;color:var(--muted)}
+.ticks span:nth-child(2){position:absolute;left:80%;transform:translateX(-50%);font-weight:bold}
+.ticks span:last-child{float:right}
+.reading{border-top:1px solid var(--line);padding:12px 0;color:var(--muted)}.reading output{color:var(--ink);font-size:1rem}
+#dates{letter-spacing:.025em}
+@media(max-width:780px){.panel{grid-template-columns:1fr}.controls{border-bottom:1px solid var(--line);border-right:0}.results{gap:8px}.card{padding:12px}.legend{margin-bottom:10px}}
+@media(max-width:600px){body{font-size:16px}.results{grid-template-columns:1fr}.card{display:grid;grid-template-columns:minmax(90px,1fr) auto;align-items:center;gap:5px 8px}.card output{font-size:1.65rem;margin:0}.card p{grid-column:1/-1}.ticks span:nth-child(2){transform:translateX(-89%)}.key,.row{gap:4px 9px}.axis{margin:0}.kicker,.brand{font-size:.70rem}h1{margin-top:26px}section{margin-top:24px;padding-top:21px}.small{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 50 26" aria-hidden="true"><path d="M6 19L44 7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="7" cy="19" r="5.5" fill="currentColor"/><circle cx="43" cy="7" r="4" fill="currentColor"/><circle cx="43" cy="7" r="6.6" fill="none" stroke="currentColor"/></svg>Wide stellar pairs</div>
+<nav aria-label="Study"><a href="README.md">Study guide</a><a href="companions.html">Earlier survey</a><a href="checks/shifts/README.md">Reproduce</a></nav></header>
+<main>
+<h1>Which velocity did we measure?</h1>
+<p class="intro">One point of light can contain two stars. Follow their combined light and their blended absorption line through the same orbit. Even a perfect instrument can give different answers about how fast that point is moving.</p>
+<noscript>The interactive controls need JavaScript. The study guide links to a static illustration and the calculations.</noscript>
+<section aria-labelledby="spectra">
+<div class="kicker">01 &nbsp; / &nbsp; Two spectra, twelve years apart</div>
+<h2 id="spectra">Follow the strongest peak</h2>
+<p class="copy">A taller curve means a better match to one template. The dot marks the best fit. The dashed line follows the true velocity of the center of light. Both graphs use the same scale.</p>
+<div class="panel">
+<div class="controls">
+<h3>Which companion?</h3>
+<div class="set"><button id="twin" aria-pressed="true">Near twin</button><button id="dim" aria-pressed="false">Faint</button></div>
+<p class="small" id="mass"></p>
+<div class="row"><label for="phase">Initial phase</label><output for="phase" id="phaseVal"></output></div>
+<input id="phase" type="range" value="0" min="0" max="360">
+<div class="row"><label for="width">Width of each line</label><output for="width" id="widthVal"></output></div>
+<input id="width" type="range" value="2250" min="1400" max="5500" step="10">
+<div class="row"><label for="offset">Fixed spectral shift</label><output for="offset" id="offsetVal"></output></div>
+<input id="offset" type="range" value="0" min="-350" max="350" step="5">
+<button id="reset" class="reset">Reset spectra</button>
+</div>
+<figure class="plots">
+<div class="legend"><span>Template match</span><span class="light">Center of light</span><span class="peak">Fitted peak</span></div>
+<div class="epoch"><div class="key">First spectrum <output id="start"></output></div><svg id="a" viewBox="0 0 500 162" role="img" aria-label="Template match, first spectrum"></svg></div>
+<div class="epoch"><div class="key">12 years later <output id="end"></output></div><svg id="b" viewBox="0 0 500 162" role="img" aria-label="Template match, second spectrum"></svg></div>
+<div class="axis">Template velocity in km/s</div>
+</figure>
+</div>
+<div class="results" role="status">
+<div class="card"><h3>Light centroid</h3><output id="lightChange"></output><p>Change in broad-band motion along our line of sight.</p></div>
+<div class="card"><h3>Fitted peak</h3><output id="fitChange"></output><p>Change reported by fitting one line to the blend.</p></div>
+<div class="card"><h3>Brighter star</h3><output id="primaryChange"></output><p>Change if only the primary star supplied a usable line.</p></div>
+</div>
+<p class="callout" id="why"></p>
+<details><summary>What stays fixed?</summary><p>Both companions give the same motion of the center of light. A 0.6-solar-mass subsystem rotates in 40 years, with inclination sine 0.98 and a 40 m/s center-of-light velocity over a 5.5-year chord before projection. Twelve years advances its angle by 108°. The graphs isolate that inner orbit. No noise or wide motion is added.</p>
+<p>The light ratio is the fourth power of the mass ratio. The absorption area ratio is its cube. Both lines and the fitted template have the selected Gaussian standard deviation. The secondary has an internal shift of +150 m/s. The fixed shift moves the whole spectrum on both dates. It cannot change their difference. A real fit can include other lines, rotation, variable weights and measurement error. <a href="VELOCITY.md">Calculation and limits</a>.</p></details>
+</section>
+<section aria-labelledby="timing">
+<div class="kicker">02 &nbsp; / &nbsp; A different experiment</div>
+<h2 id="timing">What can four sky positions buy?</h2>
+<p class="copy">Compare a short and a long stretch of motion with the same midpoint. For a circular hidden orbit, the contaminating motion points along the same line on both stretches. Use their difference to estimate that line. Then measure across it.</p>
+<div class="panel">
+<div class="controls">
+<div class="row"><label for="gap">Years between visits</label><output id="gapVal" for="gap"></output></div>
+<input type="range" id="gap" min="5" max="12" value="9">
+<label for="accuracy">Error per relative coordinate</label>
+<select class="clock" id="accuracy">
+<option value="10">10 microarcseconds</option><option value="20">20 microarcseconds</option><option value="50" selected>50 microarcseconds</option><option value="100">100 microarcseconds</option><option value="200">200 microarcseconds</option>
+</select>
+<div class="row"><label for="completion">Complete sets</label><output id="completionVal" for="completion"></output></div>
+<input id="completion" type="range" value="80" min="50" max="100" step="1">
+<button id="resetClock" class="reset">Reset timing</button>
+</div>
+<figure>
+<h3>Guaranteed power in this model</h3>
+<div id="floor" class="metric" role="status"></div>
+<div id="rail" aria-hidden="true"><span id="fill"></span></div>
+<div class="ticks" aria-hidden="true"><span>0%</span><span>80% goal</span><span>100%</span></div>
+<div class="reading">Visit years <output id="dates"></output></div>
+<div class="reading">Span of new positions <output id="span"></output></div>
+<div class="reading">Chance of enough sets <output id="enough"></output></div>
+<div class="reading">Bound on hidden-motion noise <output id="leak"></output></div>
+<figcaption>Each design starts with 800 eligible pairs. Use the first 610 completed sets or make no positive decision. The power floor includes that possibility. A zero lower bound leaves the question open.</figcaption>
+</figure>
+</div>
+<details><summary>What does this guarantee assume?</summary><p>At most a 1% false alarm for one fixed test of 15% faster wide orbits. Known mass and distance, a log-uniform distribution of sizes and the specified truncated thermal distribution of wide eccentricities. Isotropic circular hidden orbits in at most 20% of eligible pairs, with arbitrary mixtures in the stated 40–80 year period and velocity ranges, even if they depend on the wide orbit. Independent Gaussian position errors and random completion.</p>
+<p>The noise readout bounds the residual contribution of the hidden velocity using the largest multiplier of the noise in the velocity difference. The new position errors also affect the average velocity. Longer schedules, coherent errors, changed orbital assumptions and a real telescope need their own assessment. The calculator changes among hypothetical future designs. It does not select a test after observing a signal. <a href="CHORDS.md">Why the projection works</a>.</p></details>
+</section>
+</main>
+<footer><span>Artificial systems only · No measured gravity result</span><nav aria-label="More"><a href="motion.html">First experiment</a><a href="SOURCES.md">Sources and contributions</a></nav></footer>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const prices = [[5,10,0.7801061605018617,39.86793588313524],[5,20,0.0,79.73587176627048],[5,50,0.0,199.33967941567627],[5,100,0.0,398.67935883135254],[5,200,0.0,797.3587176627051],[6,10,0.8900006820543048,22.72341010414902],[6,20,0.6987962052548455,45.44682020829804],[6,50,0.0,113.61705052074512],[6,100,0.0,227.23410104149025],[6,200,0.0,454.4682020829805],[7,10,0.9101920220216168,14.051323615248226],[7,20,0.8674868792743651,28.10264723049645],[7,50,0.06933261365460543,70.25661807624114],[7,100,0.0,140.51323615248228],[7,200,0.0,281.02647230496456],[8,10,0.9160376513419952,9.2141965493843],[8,20,0.900725351796228,18.4283930987686],[8,50,0.6817710821753756,46.0709827469215],[8,100,0.0,92.141965493843],[8,200,0.0,184.283930987686],[9,10,0.9179300478044696,6.313591541520468],[9,20,0.9112430516548516,12.627183083040936],[9,50,0.8457013057846021,31.567957707602346],[9,100,0.23752047724563655,63.13591541520469],[9,200,0.0,126.27183083040939],[10,10,0.9184284095125335,4.474605121667428],[10,20,0.9152131659516255,8.949210243334855],[10,50,0.8878649246542225,22.37302560833714],[10,100,0.698001952853836,44.74605121667428],[10,200,0.0,89.49210243334856],[11,10,0.918349671866669,3.256098876383812],[11,20,0.9167413036517298,6.512197752767624],[11,50,0.9033924544525419,16.280494381919063],[11,100,0.8354402871632799,32.560988763838125],[11,200,0.16547123550066642,65.12197752767625],[12,10,0.9180025626080903,2.4193470024091694],[12,20,0.9172237545736478,4.838694004818339],[12,50,0.910126447770251,12.096735012045846],[12,100,0.8789121655831457,24.193470024091692],[12,200,0.6110976538357957,48.386940048183384]];
+const rad=Math.PI/180;
+let twin=true;
+function measure(angle,sigma,shift,bright){
+ const radius=Math.cbrt(.6*40*40),K=2*Math.PI*4.74047*radius/40,k=.04*5.5/(2*4.74047*radius*Math.sin(5.5*Math.PI/40));
+ let lo=bright ? .70 : 0,hi=bright?1:.45;
+ for(let j=0;j<58;j++){const q=(lo+hi)/2,c=q/(1+q)-q**4/(1+q**4);if((c<k)!==bright)lo=q;else hi=q}
+ const q=(lo+hi)/2,area=q**3;
+ function at(phi){
+  const v=-.98*K*Math.cos(phi*rad),primary=q*v/(1+q)+shift,secondary=primary+.15-v;
+  let l=0,r=.5;
+  for(let j=0;j<55;j++){const w=(l+r)/2;if(w<(1-w)*area*Math.exp((2*w-1)*((primary-secondary)/(2*sigma))**2))l=w;else r=w}
+  const peak=primary+(secondary-primary)*(l+r)/2;
+  const value=x=>Math.exp(-(((x-primary)/(2*sigma))**2))+area*Math.exp(-(((x-secondary)/(2*sigma))**2));
+  return {primary,secondary,light:k*v,peak,value};
+ }
+ return {q,first:at(angle),last:at(angle+108)};
+}
+function draw(id,data){
+ const x=t=>250+23*t,y=t=>123-55*data.value(t);
+ let line="";
+ for(let j=0;j<=500;j++){const s=j/25-10;line+=(j?" L":"M")+x(s).toFixed(2)+" "+y(s).toFixed(2)}
+ let g="";
+ for(const t of [-8,-4,0,4,8])g+='<path d="M'+x(t)+' 6V127" stroke="var(--line)"/><text x="'+x(t)+'" y="151" text-anchor="middle" font-size="19" fill="var(--muted)">'+(t<0?"−"+(-t):t)+'</text>';
+ el(id).innerHTML=g+'<path d="M20 123H480" stroke="var(--axis)"/><path d="'+line+'" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M'+x(data.light)+' 6V123" stroke="var(--teal)" stroke-width="3.5" stroke-dasharray="6 5"/><path d="M'+x(data.peak)+' '+y(data.peak)+'V123" stroke="var(--rust)" stroke-width="2"/><circle cx="'+x(data.peak)+'" cy="'+y(data.peak)+'" r="6" fill="var(--rust)" stroke="var(--face)" stroke-width="2"/>';
+}
+function velocity(v){const z=Math.round(1000*v);return (z<0?"−":z>0?"+":"")+Math.abs(z).toLocaleString("en-US")+" m/s"}
+function update(){
+ const angle=+el("phase").value,width=+el("width").value/1000,shift=+el("offset").value/1000;
+ const m=measure(angle,width,shift,twin),a=m.first,b=m.last;
+ draw("a",a);draw("b",b);
+ el("phaseVal").textContent=angle+"°";el("widthVal").textContent=width.toFixed(2)+" km/s";el("offsetVal").textContent=velocity(shift);
+ el("twin").setAttribute("aria-pressed",String(twin));el("dim").setAttribute("aria-pressed",String(!twin));
+ el("mass").textContent="Mass ratio "+m.q.toFixed(4)+". The "+(twin?"two stars contribute nearly equal amounts of light.":"secondary contributes less than one millionth of the light.");
+ for(const [id,out] of [["phase","phaseVal"],["width","widthVal"],["offset","offsetVal"]])el(id).setAttribute("aria-valuetext",el(out).textContent);
+ el("start").textContent=velocity(a.peak);el("end").textContent=velocity(b.peak);
+ const change=b.peak-a.peak,light=b.light-a.light;
+ el("fitChange").textContent=velocity(change);el("lightChange").textContent=velocity(light);el("primaryChange").textContent=velocity(b.primary-a.primary);
+ el("why").textContent="The fitted change and the center-of-light change differ by "+Math.round(1000*Math.abs(change-light)).toLocaleString("en-US")+" m/s. "+(twin?"Broaden the lines or switch to the faint companion to see the fit move.":"With so little light from the secondary, the peak follows the brighter star.");
+}
+function probability(p){
+ if(p===1)return 1;
+ const mode=Math.floor(801*p);
+ let mass=1,part=Number(mode>=610),sum=1;
+ for(let k=mode;k>0;k--){mass*=k*(1-p)/((801-k)*p);sum+=mass;if(k-1>=610)part+=mass}
+ mass=1;
+ for(let k=mode;k<800;k++){mass*=(800-k)*p/((k+1)*(1-p));sum+=mass;if(k+1>=610)part+=mass}
+ return Math.min(1,part/sum);
+}
+function pct(v){return v===0?"0%":v<.0001?"<0.01%":(Math.floor(10000*v)/100).toFixed(2)+"%"}
+function timing(){
+ const gap=+el("gap").value,acc=+el("accuracy").value,p=+el("completion").value/100;
+ const r=prices.find(x=>x[0]===gap&&x[1]===acc);
+ const a=probability(p),v=r[2]*a/probability(.80);
+ el("dates").textContent=[3,3+gap,3+2*gap,3+3*gap].join(" · ");
+ el("span").textContent=3*gap+" years";el("gapVal").textContent=gap+" years";
+ el("completionVal").textContent=(p*100).toFixed(0)+"%";
+ el("completion").setAttribute("aria-valuetext",el("completionVal").textContent);el("gap").setAttribute("aria-valuetext",el("gapVal").textContent);
+ el("leak").textContent="≤ "+(Math.ceil(100*r[3])/100).toFixed(2)+" m/s";
+ el("enough").textContent=(a>=.999999&&p<1?">99.99%":pct(a));
+ el("floor").textContent=v===0?"No positive floor":v<.0001?"Floor below 0.01%":"At least "+pct(v);
+ el("floor").classList.toggle("hold",v<.8);el("fill").style.width=(100*v)+"%";el("fill").style.background=v<.8?"var(--rust)":"var(--teal)";
+}
+for(const id of ["phase","width","offset"])el(id).addEventListener("input",update);
+for(const id of ["gap","accuracy","completion"])el(id).addEventListener("input",timing);
+for(const id of ["twin","dim"])el(id).addEventListener("click",()=>{twin=id==="twin";update()});
+el("reset").addEventListener("click",()=>{twin=true;el("phase").value=0;el("width").value=2250;el("offset").value=0;update()});
+el("resetClock").addEventListener("click",()=>{el("gap").value=9;el("accuracy").value=50;el("completion").value=80;timing()});
+update();timing();
+</script>
+</body></html>
