@@ -49,8 +49,8 @@ A central displacement of at most 1.38 AU includes the 0.02 AU disk error and ev
 Set F = D + s D′/2 with the prime denoting derivative in s. In the relevant interval
 
 ```math
-0.820<D<0.841,\quad 0.816<F<0.842,\quad
-1.06<J=\frac{dt}{du}=\frac{N\sqrt{D}}{h F}<1.14 .
+D\in(0.820,0.841),\quad F\in(0.816,0.842),\quad
+J=\frac{dt}{du}=\frac{N\sqrt{D}}{h F}\in(1.06,1.14) .
 ```
 
 In particular u is increasing. The orbital time density is β to the power 3/2 divided by 2π. Multiplying by the specified probability of drawing that orbit leaves the same factor 1.70 to the power 3/2 divided by 2π in both models. Thus the two latent densities in u have only J left to compare.
