@@ -6,7 +6,7 @@ There are two different eccentricities. One describes the path of the two widely
 
 ## Let the wide eccentricity distribution change
 
-Keep the wide orbital size law. The eccentricity can have **any distribution up to 0.9**, independent of size, different under each gravity law. Still require isotropic orientations and uniform time. Keep the full conditional mixtures of circular inner orbits from [the four positions](CHORDS.md).
+Keep the wide orbital size law. The eccentricity can have **any distribution up to 0.9**, independent of size, different under each gravity law. The wide orientation is isotropic and time uniform. Conditional on the full wide orbit and inner scalars, the inner frame has an independent uniform rotation and an independent uniform phase. Keep the full conditional mixtures of circular inner orbits from [the four positions](CHORDS.md).
 
 Multiply the score by an angular weight. Let θ be the angle between the measured separation and the unit vector across the observed velocity difference. Use
 
@@ -27,6 +27,8 @@ To reproduce this, use the projection formula in [the moment calculation](MOMENT
 
 The principal direction can change with the displaced X. The absolute change in the squared direction cosine is bounded by the sine of the angle between true and measured position axes, at most 0.000173. Since w is at least 1/3, the ratio for length times weight differs from one by less than 0.0009. Use 0.987 and 1.001 as denominator limits and 0.0057 as the upper-size loss for the weighted mean. In the [mask argument](MOMENTS.md) use 1/j and 1/j³ at the worst permitted j and multiply the squared-velocity loss by at most 5/3.
 
+For the positive exponential, replace the measured radius times its angular weight before dropping selection. Use the smaller of 12,000 × 5/3 and 1.0009 times t times the true angular weight. Both dominate the admitted product. The first caps the noise and the second bounds the noiseless motion. The uniformly random direction is independent of the signed residual before selection.
+
 The weighted squared speed is bounded by F = 1.9 × 5/3 at unit force. In the positive exponential calculation, use drift and noise scales enlarged by √(5/3). If the coefficient on squared speed in the exponent is t, the quadratic coefficient that bounds every higher term on [0,F] is
 
 ```math
@@ -39,7 +41,7 @@ At nine-year spacing, 50 microarcseconds and the same 1% size, **2,143 complete 
 
 ## Let the hidden orbit be eccentric instead
 
-Restore the specified wide thermal law. Take the eccentricity of the hidden orbit up to 0.10. Use the same 40–80 year band. Here J labels the 5.5-year speed that its **circular counterpart** would have at the same semimajor axis and light ratio. It still ranges up to 0.50 km/s. Keep independent uniform rotations of the full orbital frame. An ellipse introduces a term which need not lie along the velocity difference.
+Restore the specified wide thermal law. Take the eccentricity of the hidden orbit up to 0.10. Use the same 40–80 year band. Here J labels the 5.5-year speed that its **circular counterpart** would have at the same semimajor axis and light ratio. It still ranges up to 0.50 km/s. Give the inner frame an independent uniform rotation conditional on the entire wide orbit and the inner scalars, with independent uniform mean anomaly. An ellipse introduces a term which need not lie along the velocity difference.
 
 Use three-dimensional vectors Y and Z for the two inner chord velocities before projection. Write d = Y − Z and decompose W = (Y + 9Z)/10 as
 
@@ -82,7 +84,7 @@ Q=\sum_{k\ge2} A_k\,|\mathrm{sinc}(kx)|
 
 Then the absolute value of the fitted parallel coefficient is at most b + Q/L, and the magnitude of C is at most Q times circular speed. The latter speed is at most 0.50 divided by sinc(5.5π/P). These bounds remain finite for arbitrarily small nonzero light orbits by scaling. An ordinary system needs no division.
 
-[The code](checks/shifts/ellipse.py) covers x by 192 intervals, bounding sin(kx) by the middle value plus or minus k times the half-width, with absolute value at most one. The tail uses the bound above. Each interval includes **all** its periods, amplitudes, phases and allowed eccentricities. Use the largest resulting variance bound. Expand the geometric margin to 1.52 AU for the extra excursion, use log widths 0.99920 and 1.00080, total edge allowance 0.00158, fractional length error 0.000191 and denominator floor 0.99460. Follow every geometric member even if an early flag fires.
+[The code](checks/shifts/ellipse.py) covers x by 192 intervals, bounding sin(kx) by the middle value plus or minus k times the half-width, with absolute value at most one. The tail uses the bound above. Each interval includes **all** its periods, amplitudes, phases and allowed eccentricities. Use the largest resulting variance bound. Expand the geometric margin to 1.52 AU for the extra excursion, use log widths 0.99920 and 1.00080, total edge allowance 0.00158, fractional length error 0.000191 and denominator floor 0.99460. Here the positive-tilt replacement for the measured radius is the smaller of 12,000 AU and 1.000191 times the true projected separation, made before dropping the mask. Follow every geometric member even if an early flag fires.
 
 ### Enough eligible pairs at 50 microarcseconds
 

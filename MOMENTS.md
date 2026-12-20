@@ -69,7 +69,7 @@ For D, the two centered chords cancel the linear term of the velocity. The time 
 
 ## Bound the two tails
 
-The relative change from t to the measured radius is at most B = 0.000173. Use the expanded true interval for the nonnegative excess exp(λS) − 1. Before integrating any noise, increase the true squared scale by the factor 1 + B. With z = δ/√M₁, the squared noiseless component is at most Ay² + C, where
+The relative change from t to the measured radius is at most B = 0.000173. Use the expanded true interval for the nonnegative excess exp(λS) − 1. On the admitted records, replace the measured radius by the **smaller** of 12,000 AU and (1 + B)t. This still bounds it above. Only then drop the selection mask on the nonnegative excess. This replacement depends on the wide geometry alone. It bounds the noise conversion by √12000/V throughout the expanded interval, while the clean square can use the simpler factor 1 + B. The program retains the slightly larger √12002/V noise limit. With z = δ/√M₁, the squared noiseless component is at most Ay² + C, where
 
 ```math
 A=(1+B)(1+z),\qquad C=(1+B)(1+1/z)\delta^2.

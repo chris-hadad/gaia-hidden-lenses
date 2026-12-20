@@ -205,7 +205,33 @@ def failure_results():
     return [lower(f[k]["groups"], h) for h, (k, _) in zip(hits, pairs)]
 
 
+def endpoint(counts):
+    """Transfer the geometric incidence test across displaced selection."""
+    n = counts["draws"]
+    require(
+        n == 2**23 and len(counts["eligible"]) == len(counts["hidden"]) == 2,
+        "Calibration size",
+    )
+    bands = log((12001.38 * 8001.38) / (11998.62 * 7998.62)) / log(12001.38 / 7998.62)
+    require(bands < 0.00142, "Geometry")
+    values = []
+    for g, h in zip(counts["eligible"], counts["hidden"]):
+        upper = (h - 0.20 * g) / n + sqrt(-log(0.00025) / (2 * n)) + NUMERIC
+        require(0 <= h <= g <= n and upper + 0.00142 < 0, "No endpoint cap")
+        values.append(upper)
+    require(values[0] < -0.00253 and values[1] < -0.03543, "Incidence margins")
+    return values
+
+
 def universal():
+    endpoint(data("results")["occupancy"])
+    # The smaller of both upper limits avoids enlarging the noise
+    # scale when we extend the integral beyond the measured cut.
+    require(
+        (1 + arc_price.LENGTH) * 12001.38 > 12002
+        and min(12000.0, (1 + arc_price.LENGTH) * 12001.38) <= 12002,
+        "Radius cap",
+    )
     arc = arc_price.evaluate()
     row = next(
         r

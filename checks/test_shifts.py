@@ -36,6 +36,13 @@ class Shifts(unittest.TestCase):
         self.assertLess(c["records"][0]["parents"]["16000"], 0.0431)
         self.assertLess(c["geometry"]["hidden_cap"], 0.1137)
 
+    def test_changing_eligibility(self):
+        rows = data("results")["occupancy"]
+        self.assertLess(max(certificate.endpoint(rows)) + 0.00142, -0.0011)
+        rows["hidden"][0] = 0.199 * rows["eligible"][0]
+        with self.assertRaisesRegex(ValueError, "endpoint cap"):
+            certificate.endpoint(rows)
+
     def test_discrete_choices(self):
         table = certificate.calibrated()
         self.assertEqual(table["mixed"][1], 306)

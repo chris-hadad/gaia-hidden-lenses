@@ -6,6 +6,7 @@ import json
 
 HERE = Path(__file__).resolve().parent
 EXPECTED = {
+    "results": "59a7ab8abdbf9709bdb6b2d98feb70f7dbdf583f9edc1f3763363677460d6343",
     "draw": "1bca819432413d7c2a460845059e01888a59fe20a81cea31419876d1e1d31e0d",
     "failures": "decdbc4532eea7d4eadbbe3667d2e7d812c597b4200bc6f09a02e8ba9c6c1d8b",
     "forecasts": "c7f1384f3712b211c9255bea6263ee6fd8d7e4540d8a7fcd739289781df590de",
@@ -30,7 +31,7 @@ def pack(x):
 
 def data(name):
     require(name in EXPECTED, "Unknown study input")
-    base = HERE.parent / "companions" if name == "choices" else HERE
+    base = HERE.parent / "companions" if name in ("choices", "results") else HERE
     b = (base / (name + ".json")).read_bytes()
     require(sha(b) == EXPECTED[name], "Changed " + name)
     return json.loads(b)

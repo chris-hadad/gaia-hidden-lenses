@@ -39,6 +39,8 @@ The initial comparison used a finite amplitude grid. We subsequently tightened t
 
 Review of the second study added the sign of the lost angular moment at the upper orbit-size limit, a tidal-force estimate, the post-speed-cut population totals in the reproduction and upward rounding for the calculator's false-alarm bound. The three headline power bounds stayed the same.
 
+Internal review required the cap on the expanded radius before dropping selection, the requirement on rotations conditional on the wide orbit, a separate incidence check at 80 years and a distinction between absorption and template-overlap peaks. The four-position result requires that independence, even if both orbital planes look uniformly oriented in aggregate.
+
 ## How the first study developed
 
 The first review of the complete study led to an explicit safeguard for out-of-model records near the mask threshold and an encoding fix for the standalone illustration check. The numerical results for the stated physical population are unchanged.
