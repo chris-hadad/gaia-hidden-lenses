@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+<title id="title">Detecting a third source between two bright neighbors</title>
+<desc id="desc">One repeat versus all four passes, in a synthetic example. At half an arcsecond the chances are about 8 and 11 percent, at one arcsecond 23 and 57 percent, and at two arcseconds 98 and nearly 100 percent.</desc>
+<rect width="960" height="560" rx="15" fill="#f6f6f1"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="51" fill="#172d38" font-weight="700" font-size="34" text-anchor="start">How often can we detect the middle source?</text>
+<text x="41" y="87" fill="#385260" font-weight="400" font-size="22" text-anchor="start">Synthetic Y-like spectrum  ·  5% false alarm at one location  ·  Known optics</text>
+<rect x="42" y="110" width="23" height="20" rx="3" fill="#a74018"/>
+<text x="76" y="128" fill="#172d38" font-weight="700" font-size="21" text-anchor="start">One repeat</text>
+<rect x="265" y="110" width="23" height="20" rx="3" fill="#006454"/>
+<text x="299" y="128" fill="#172d38" font-weight="700" font-size="21" text-anchor="start">All four passes</text>
+<text x="918" y="128" fill="#385260" font-weight="400" font-size="20" text-anchor="end">Best guaranteed power</text>
+<path d="M121 414.0H918" fill="none" stroke="#bac9c7" stroke-width="1.5"/>
+<text x="103" y="421.0" fill="#385260" font-weight="400" font-size="20" text-anchor="end">0%</text>
+<path d="M121 316.0H918" fill="none" stroke="#bac9c7" stroke-width="1.5"/>
+<text x="103" y="323.0" fill="#385260" font-weight="400" font-size="20" text-anchor="end">40%</text>
+<path d="M121 218.0H918" fill="none" stroke="#172d38" stroke-width="1.5" stroke-dasharray="5 6"/>
+<text x="103" y="225.0" fill="#172d38" font-weight="700" font-size="20" text-anchor="end">80%</text>
+<path d="M121 169.0H918" fill="none" stroke="#bac9c7" stroke-width="1.5"/>
+<text x="103" y="176.0" fill="#385260" font-weight="400" font-size="20" text-anchor="end">100%</text>
+<rect x="181" y="395.265" width="104" height="18.735" rx="4" fill="#a74018"/>
+<text x="233" y="383.27" fill="#a74018" font-weight="700" font-size="22" text-anchor="middle">7.6%</text>
+<rect x="295" y="386.330" width="104" height="27.670" rx="4" fill="#006454"/>
+<text x="347" y="374.33" fill="#006454" font-weight="700" font-size="22" text-anchor="middle">11.3%</text>
+<text x="290" y="449" fill="#172d38" font-weight="700" font-size="25" text-anchor="middle">0.5″</text>
+<rect x="425" y="358.098" width="104" height="55.902" rx="4" fill="#a74018"/>
+<text x="477" y="346.1" fill="#a74018" font-weight="700" font-size="22" text-anchor="middle">22.8%</text>
+<rect x="539" y="275.342" width="104" height="138.658" rx="4" fill="#006454"/>
+<text x="591" y="307.34" fill="white" font-weight="700" font-size="22" text-anchor="middle">56.6%</text>
+<text x="534" y="449" fill="#172d38" font-weight="700" font-size="25" text-anchor="middle">1″</text>
+<rect x="669" y="173.369" width="104" height="240.631" rx="4" fill="#a74018"/>
+<text x="721" y="205.37" fill="white" font-weight="700" font-size="22" text-anchor="middle">98.2%</text>
+<rect x="783" y="169.000" width="104" height="245.000" rx="4" fill="#006454"/>
+<text x="835" y="201.0" fill="white" font-weight="700" font-size="22" text-anchor="middle">>99.9%</text>
+<text x="778" y="449" fill="#172d38" font-weight="700" font-size="25" text-anchor="middle">2″</text>
+<text x="520" y="485" fill="#172d38" font-weight="400" font-size="21" text-anchor="middle">Distance from the middle to each neighbor</text>
+<text x="41" y="534" fill="#385260" font-weight="400" font-size="21" text-anchor="start">Each neighbor is 50 times the 240 µJy peak. Gain can vary by ±0.5%.</text>
+</g>
+</svg>

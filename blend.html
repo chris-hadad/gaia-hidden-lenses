@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Between two stars · Infrared experiments</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f7f2;--paper:#fff;--ink:#142e3b;--sub:#415967;--rule:#ced9d6;--cool:#006455;--warm:#a33b17;--wash:#e1f1eb;--axis:#91a9a6;--accent:#745017}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1920;--paper:#122630;--ink:#f3f7f5;--sub:#c5d1d4;--rule:#3d5660;--cool:#82e6cf;--warm:#ffad8c;--wash:#163f3e;--axis:#81969a;--accent:#f3ce82}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100% - 44px,1010px);margin:0 auto 58px}
+nav,.row,.tabs,.switch{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+nav{padding:21px 0 15px;border-bottom:1px solid var(--rule);font-size:14px}
+nav strong{margin-right:auto;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+a{color:var(--cool);text-underline-offset:.2em}
+header{padding:28px 0 22px}
+h1,h2,h3,p{margin:0}
+h1,h2,.big{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em;font-weight:500;line-height:1.08}
+h1{font-size:clamp(38px,5.6vw,66px)}
+h2{font-size:clamp(29px,3.7vw,42px);margin:8px 0 12px}
+h3,legend,label{font-weight:650}
+header p,.lede{font-size:18px;max-width:765px;color:var(--sub);margin-top:12px}
+button,select{min-height:44px;max-width:100%;color:inherit;background:var(--paper);font:inherit;font-size:16px;border:1px solid var(--axis);padding:9px 14px;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--cool)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:600}
+:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+.tabs{gap:10px}.tabs button{min-width:140px}
+section{margin-top:20px}
+article{background:var(--paper);padding:clamp(16px,3.6vw,36px);border-radius:14px;border:1px solid var(--rule)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cool)}
+.split{display:grid;grid-template-columns: minmax(220px, .75fr) minmax(300px, 1.35fr);gap:clamp(18px,4vw,42px);margin-top:28px}
+.split>div{min-width:0}
+.controls{display:flex;flex-direction:column;gap:18px}
+label,legend{display:block;font-size:15px}
+select{display:block;width:100%;margin-top:6px;text-overflow:ellipsis}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0 0 6px}
+.switch{gap:6px}
+.switch button{flex:1;min-width:60px;padding:9px 10px}
+.switch.wide button{flex-basis:40%}
+.hint,.caption,.explain{font-size:15px;color:var(--sub)}
+.explain{margin-top:8px}
+.hint{margin-top:-5px}
+.figure{border-left:1px solid var(--rule);padding-left:clamp(18px,4vw,40px)}
+.big{font-size:clamp(38px,5vw,62px);line-height:1.2;margin:7px 0;color:var(--cool)}
+.numeral{color:var(--ink);font-size:16px;font-weight:620}
+#verdict{display:inline-block;padding:5px 10px;border-radius:6px;color:var(--cool);font-size:15px;font-weight:700;background:var(--wash);margin-bottom:18px}
+#verdict[data-pass="no"]{background:transparent;color:var(--warm);border:1px solid currentColor}
+.track{position:relative;background:var(--rule);height:18px;border-radius:4px;margin:9px 0 40px}
+.fill{height:100%;background:var(--cool);border-radius:4px}
+.fill[data-pass="no"]{background:var(--warm)}
+.goal{position:absolute;left:80%;bottom:-6px;top:-6px;width:2px;background:var(--ink)}
+.goal span{font-size:13px;position:absolute;top:27px;left:1px;transform:translateX(-50%);white-space:nowrap;font-weight:650}
+.readout{padding-top:13px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);gap:12px;margin-top:14px}
+.readout b{display:block;margin:4px 0;font-size:18px}
+.legend{font-size:14px;display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px;color:var(--sub)}
+.legend span:before{content:"";display:inline-block;width:22px;border-top:3px solid var(--cool);margin:0 6px 4px 0}
+.legend span+span:before{border-top:3px dashed var(--warm)}
+.graph{width:100%;height:auto;display:block;overflow:visible}
+.graph text{fill:var(--sub);font:15px -apple-system,Arial,sans-serif}
+.graph .axis{stroke:var(--axis);stroke-width:1}
+.graph .grid{stroke:var(--rule);stroke-width:1}
+.graph .curve{fill:none;stroke:var(--cool);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.graph .alternate{stroke:var(--warm);stroke-dasharray:7 7}
+.graph .res{stroke:var(--ink);stroke-width:2}
+.slider{margin-top:2px}
+input[type=range]{display:block;width:100%;accent-color:var(--cool);min-height:32px;margin:4px 0 0}
+.slider output{float:right;color:var(--cool)}
+.experiment{padding:15px 18px;background:var(--wash);border-radius:8px;margin-top:23px}
+.experiment p{font-size:16px}
+.experiment p+p{margin-top:6px}
+footer{color:var(--sub);font-size:14px;padding:20px 0}
+footer a{margin-right:12px}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--cool);font-weight:600}
+details p{margin-top:8px;font-size:16px;color:var(--sub)}
+[hidden]{display:none!important}
+@media(max-width:740px){
+ main{width:min(100% - 26px,610px)}
+ nav{gap:6px 14px}nav strong{width:100%}
+ header{padding:21px 0 15px}header p,.lede{font-size:16px}
+ .split{grid-template-columns:1fr;margin-top:15px;gap:20px}
+ .figure{border-left:0;border-top:1px solid var(--rule);padding:18px 0 0}
+ .controls{gap:12px}.tabs{gap:6px}.tabs button{min-width:0;flex:1;padding:9px 7px}
+ .readout{grid-template-columns:1fr;gap:5px}.readout b{font-size:16px}
+ .experiment{padding:13px}section{margin-top:14px}
+}
+@media(max-width:370px){article{padding:13px}body{font-size:16px}button{font-size:15px}.switch.wide button{flex-basis:100%}.graph text{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Research guides">
+<strong>Infrared &nbsp; / &nbsp; Synthetic experiment</strong>
+<a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md">Study</a>
+<a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Gaia</a>
+<a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmology</a>
+</nav>
+<header>
+<h1>Can two stars hide a third?</h1>
+<p>A faint source sits halfway between two bright neighbors. Explore how precisely the camera needs to be calibrated, then see how two different skies can produce the same profile.</p>
+</header>
+<div class="tabs" role="group" aria-label="Choose an experiment">
+<button id="test-tab" aria-controls="test" aria-pressed="true">1 &nbsp; Detection</button>
+<button id="light-tab" aria-controls="light" aria-pressed="false">2 &nbsp; Light profiles</button>
+</div>
+<noscript><p>This calculator requires JavaScript. The study guide has the results and a static figure.</p></noscript>
+<section id="test" aria-labelledby="test-tab">
+<article>
+<p class="eyebrow">Known optics · Unknown gain</p>
+<h2>Would the middle source stand out?</h2>
+<p class="lede">The source peaks at 240 µJy. Each neighbor supplies 50 times that much light. The camera’s sensitivity can vary with wavelength in the same way on every pass.</p>
+<div class="split">
+<div class="controls">
+<label>What changes?
+<select id="mode"><option value="spacing">Neighbor distance</option><option value="gain">Gain uncertainty</option><option value="reference">Calibration star</option><option value="transfer">Calibration mismatch</option></select>
+</label>
+<div id="base-inputs">
+<fieldset><legend>Middle spectrum</legend><div class="switch wide" id="flavor"><button data-choice="Y" aria-pressed="true">Y-like</button><button data-choice="T" aria-pressed="false">T-like</button></div></fieldset>
+<p class="explain" id="flavor-msg"></p>
+</div>
+<label id="var-label"><span id="var-name">Distance on each side</span>
+<select id="var"></select></label>
+<fieldset id="epochs"><legend>Available data</legend>
+<div class="switch wide" id="passes"><button data-choice="1" aria-pressed="false">One repeat</button><button data-choice="4" aria-pressed="true">All four</button></div>
+</fieldset>
+<fieldset><legend>5% false-alarm budget</legend>
+<div class="switch wide" id="family"><button data-choice="single" aria-pressed="true">One location</button><button data-choice="many" aria-pressed="false">Wide search</button></div>
+</fieldset>
+<p id="allocation" class="hint"></p>
+</div>
+<div class="figure" role="status" aria-live="polite" aria-atomic="true">
+<p id="setting" class="numeral"></p>
+<p class="big" id="rate"></p>
+<div id="verdict"></div>
+<div class="track" aria-hidden="true"><div class="fill" id="fill"></div><div class="goal"><span>80% goal</span></div></div>
+<p class="caption" id="case-note"></p>
+<div class="readout">
+<div><span class="caption">Separation in noise units</span><b id="distance"></b></div>
+<div><span class="caption">Needed for 80% power</span><b id="need"></b></div>
+</div>
+<p class="explain" id="limits"></p>
+</div>
+</div>
+<div class="experiment">
+<p><strong>What the percentage means.</strong> It is the best detection probability a test can guarantee for every gain curve allowed here. The bar shows the midpoint of a narrow numerical interval.</p>
+<p>The expected light is synthetic. The experiment assumes exact positions, sky background, optical response and neighbor spectra, with independent Gaussian pixel noise. Real completeness is unknown.</p>
+</div>
+<details><summary>What can a reference star tell us?</summary>
+<p>In a separate patch, a star of known brightness provides a second reading of the same gain. The reference is perfectly flat in flux density, with the same sampling, optics and noise as the target. The mismatch control lets its gain differ from the local gain by an additional bounded amount at each wavelength. A bright but poorly transferred calibration can still fail.</p>
+<p>The wide search uses a deliberately conservative equal split among 706,923,821,664 tests. Other allocations are possible. No sky was searched.</p></details>
+</article>
+</section>
+<section id="light" aria-labelledby="light-tab" hidden>
+<article>
+<p class="eyebrow">One wavelength · Continuous profiles</p>
+<h2>Where did the third light go?</h2>
+<p class="lede">This second experiment allows extra optical blur. The pair and the triple can have different camera responses. Compare them before pixel sampling or noise.</p>
+<div class="split">
+<div class="controls">
+<label>Response assumptions
+<select id="step"><option value="0">Same camera response</option><option value="1">Match total light</option><option value="2" selected>Match light and blur</option></select></label>
+<div class="slider"><label>Distance on each side <output id="sep-num" for="sep"></output>
+<input id="sep" type="range" min="0" max="6" step=".25" value="1"></label></div>
+<div class="slider"><label>Each neighbor’s light <output id="ratio-num" for="ratio"></output>
+<input id="ratio" type="range" min="5" max="100" step="5" value="50"></label></div>
+<p class="hint">Each neighbor is measured in multiples of the central flux. The common Gaussian core is 4.8 arcseconds wide at half maximum.</p>
+<div class="readout">
+<div><span class="caption">Gain change per side</span><b id="gain-out"></b></div>
+<div><span class="caption">Largest extra blur (standard deviation)</span><b id="blur-out"></b></div>
+</div>
+</div>
+<div class="figure">
+<div class="legend"><span>Two stars</span><span>Three stars</span></div>
+<svg class="graph" id="graph" viewBox="0 0 460 322" role="img" aria-labelledby="graph-title graph-desc">
+<title id="graph-title">Light along the line of stars</title><desc id="graph-desc"></desc>
+<path class="grid" d="M16 92H444 M230 24V302"></path>
+<path class="axis" d="M16 164H444 M16 246H444"></path>
+<text x="16" y="16">Light per arcsecond</text>
+<text x="16" y="194">Triple minus pair</text>
+<text x="15" y="320">−18″</text><text x="230" y="320" text-anchor="middle">0″</text><text x="445" y="320" text-anchor="end">+18″</text>
+<text x="444" y="216" text-anchor="end">+1</text><text x="444" y="289" text-anchor="end">−1</text>
+<path id="pair" class="curve"></path>
+<path id="triple" class="curve alternate"></path>
+<path id="residual" class="curve res"></path>
+</svg>
+<p class="caption">The top profiles share a vertical scale. Below, one unit is the peak of the isolated middle source through the common core.</p>
+</div>
+</div>
+<div class="experiment" role="status" aria-live="polite"><p id="what"></p></div>
+<details><summary>How can both profiles be identical?</summary>
+<p>Normalize the pair and the triple to unit total light. Let the pair’s extra blur spread light like the normalized triple, and the triple’s blur spread it like the normalized pair. Convolving the two patterns in either order puts the same fractions at the same locations. Adjusting gain to equalize total light makes the profiles identical. These are admissible mathematical kernels. We have no evidence that the telescope has either one.</p></details>
+</article>
+</section>
+<footer><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/CALIBRATION.md">Numerical method</a>
+<a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/OPTICS.md">Optical proof</a>
+<span>Synthetic light only. The calculator works offline.</span></footer>
+</main>
+<script id="prices" type="application/json">{"T1-0.5":[0.3012643901983623,0.30126536442181245,0.08954062595786007,0.08954078356205501,6.529173687851011e-13,6.529219674228883e-13],"T1-1":[1.20059331287519,1.2006032305830228,0.3284271951074892,0.32843077990462616,2.9261163885186116e-10,2.9263006244158044e-10],"T1-2":[4.748725421624743,4.748732491692144,0.9990449696039392,0.9990449924245869,0.004069747946716611,0.004069833013366463],"T4-0.5":[0.594822213630067,0.5950718814641187,0.1468518351334199,0.1469092349395006,5.226199198522285e-12,5.2352641557942685e-12],"T4-1":[2.3728014019909516,2.3731130760599912,0.7666772218817846,0.7667726098089869,2.554787088167111e-07,2.5589372096348684e-07],"T4-2":[9.28707217625908,9.287358236144174,0.9999999999999893,0.9999999999999893,0.9707624266691317,0.970781474155283],"Y1-0.5":[0.2156239802612682,0.2156249785038222,0.07646911964443227,0.07646926305473555,3.502710378989129e-13,3.5027359517402125e-13],"Y1-1":[0.8999728869495214,0.8999797266679813,0.22817190967135284,0.22817397726806826,4.152210148538677e-11,4.15239879616248e-11],"Y1-2":[3.745530590377747,3.745532584573955,0.9821653335661538,0.9821654211532658,0.00013141514074037412,0.0001314161608583835],"Y4-0.5":[0.43364866099688343,0.43396319977378817,0.11290842999835972,0.11296870096902066,1.6856789535477596e-12,1.689447345476121e-12],"Y4-1":[1.8107672232470735,1.811089157053169,0.56588752625134,0.5660142002739502,1.1739859110165257e-08,1.1761622947967392e-08],"Y4-2":[7.488502873998572,7.488758732581356,0.9999999974465249,0.9999999974504459,0.537266507571742,0.537368133490614],"gain-379":[8.284443207396126,8.28475701409528,0.9999999999842721,0.9999999999843056,0.813130071834379,0.8132143483250771],"gain-380":[8.20683259657111,8.207164780011645,0.9999999999734508,0.99999999997351,0.7915695462647229,0.7916648472333152],"gain-471":[2.5164269104354986,2.5167100708849226,0.8082793945954763,0.808356651149991,5.344067703690673e-07,5.351743686459805e-07],"gain-472":[2.47716904112794,2.477469900711981,0.7973845338423111,0.7974694110360844,4.376464554147304e-07,4.383193942400037e-07],"reference-18.1":[8.225175730462452,8.225503706352715,0.9999999999765284,0.9999999999765802,0.7967934762267819,0.7968861634636978],"reference-18.2":[8.267060926571466,8.267387586647544,0.9999999999823063,0.9999999999823453,0.8084251612287233,0.8085142428712423],"reference-20":[9.018566805790147,9.018855898233996,0.9999999999999171,0.9999999999999172,0.9477708371421196,0.9478016987489243],"reference-3.7":[2.458695968942807,2.4589738908626657,0.7921323625270851,0.7922119708698017,3.9818004255516284e-07,3.9874756478704014e-07],"reference-3.8":[2.4892443354084963,2.489564517310256,0.8007744436103774,0.8008638612269785,4.6545230999607653e-07,4.662122628678313e-07],"repeat-38":[8.116552562101102,8.116670985778669,0.9999999999515464,0.9999999999515844,0.7647295469863185,0.7647659603079743],"repeat-39":[8.29867032695109,8.298808385266744,0.9999999999857205,0.999999999985734,0.8169272602956652,0.8169638703547617],"transfer-10":[6.989791008121631,6.990096015047856,0.9999999547758416,0.9999999548519314,0.34267910253295564,0.34279120120410767],"transfer-3":[8.38241162048752,8.382719007883672,0.9999999999919464,0.9999999999919634,0.83829099184668,0.8383662919548409],"transfer-4":[8.17761532166561,8.177943867533154,0.999999999967716,0.9999999999677869,0.7830871888138918,0.783183668206104],"transfer-40":[2.2038808744348084,2.2042162024043934,0.7119284376778778,0.7120428514040373,1.0454312245220829e-07,1.0473159172428116e-07],"transfer-50":[1.810750242920312,1.8110889892883877,0.5658808446703194,0.5660141342638845,1.1738712267279299e-08,1.1761611596296542e-08]}</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const prices=JSON.parse(el("prices").textContent);
+const selected=id=>el(id).querySelector('button[aria-pressed="true"]').dataset.choice;
+const modes={
+  spacing:["Distance on each side",[["0.5","0.5 arcsec"],["1","1 arcsec"],["2","2 arcsec"]],1],
+  gain:["Maximum gain error",[["379","±0.379%"],["380","±0.380%"],["471","±0.471%"],["472","±0.472%"]],1],
+  reference:["Brightness relative to middle peak",[["3.7","3.7 ×"],["3.8","3.8 ×"],["18.1","18.1 ×"],["18.2","18.2 ×"],["20","20 ×"],["38","38 × · one repeat"],["39","39 × · one repeat"]],4],
+  transfer:["Extra mismatch on reference",[["3","±0.03%"],["4","±0.04%"],["10","±0.10%"],["40","±0.40%"],["50","±0.50%"]],0]
+};
+function configure(){
+ const [label,options,index]=modes[el("mode").value];
+ el("var-name").textContent=label;
+ el("var").replaceChildren(...options.map(([v,msg])=>new Option(msg,v)));
+ el("var").selectedIndex=index;
+ el("base-inputs").hidden=el("epochs").hidden=el("mode").value!=="spacing";
+ update();
+}
+function pct(p){return p>.9999?">99.99%":p<.0001?"<0.01%":(100*p).toFixed(2)+"%";}
+function update(){
+ const mode=el("mode").value,s=el("var").value;
+ const spec=selected("flavor"),pass=selected("passes");
+ const wide=selected("family")==="many";
+ el("flavor-msg").textContent=spec==="T"?"Stronger short-wave peaks":"Very weak short-wave peaks";
+ const n=mode==="spacing"?spec+pass+"-"+s:mode==="reference"&&Number(s)>30?"repeat-"+s:mode+"-"+s;
+ const r=prices[n],lo=r[wide?4:2],hi=r[wide?5:3],mid=(lo+hi)/2;
+ const ok=lo>=.8?"yes":hi<.8?"no":"open";
+ const visit=mode==="spacing"?pass==="1":n.startsWith("repeat");
+ el("setting").textContent=(mode==="spacing"?spec:"Y")+"-like · "+(visit?"One repeat":"All four passes")+" · "+(mode==="spacing"?s:"1")+"″ each side";
+ el("rate").textContent=pct(mid);
+ el("rate").dataset.key=n;
+ el("verdict").dataset.pass=el("fill").dataset.pass=ok;
+ el("verdict").textContent=ok==="yes"?"Reaches 80%":ok==="no"?"Below 80%":"Interval spans 80%";
+ el("fill").style.width=(100*mid)+"%";
+ el("case-note").textContent=mode==="gain"?"No calibration star. The gain error is bounded by the selected percentage at every wavelength.":mode==="transfer"?"Gain ±0.5%. The reference is 20 times the middle peak. Its response can differ by the selected amount.":mode==="reference"?"Gain ±0.5%. A separate flat reference shares exactly the same sensitivity.":"Gain ±0.5%. No independent calibration star.";
+ el("allocation").textContent=wide?"Equal share per test in a hypothetical wide search.":"One test fixed before looking.";
+ el("need").textContent=wide?"8.2366":"2.4865";
+ el("distance").textContent=(Math.floor((r[0]-1e-6)*10000)/10000).toFixed(4)+"–"+(Math.ceil((r[1]+1e-6)*10000)/10000).toFixed(4);
+ const interval=hi<.00001?(lo*100).toExponential(4)+"% to "+(hi*100).toExponential(4)+"%":lo>.99999?"above 99.999%":(Math.floor(lo*1e5)/1000).toFixed(3)+"% to "+(Math.ceil(hi*1e5)/1000).toFixed(3)+"%";
+ el("limits").textContent="Numerical power · "+interval;
+}
+for(const id of ["flavor","passes","family"]){
+ for(const b of el(id).querySelectorAll("button"))b.addEventListener("click",()=>{
+  for(const other of el(id).querySelectorAll("button"))other.setAttribute("aria-pressed",String(other===b));
+  update();
+ });
+}
+el("mode").addEventListener("change",configure);
+el("var").addEventListener("change",update);
+function profile(){
+ const a=Number(el("sep").value),r=Number(el("ratio").value),step=Number(el("step").value);
+ const g=step?1/(4*r+1):0;
+ const sig=4.8/Math.sqrt(8*Math.log(2));
+ const pair=[[-a,r],[a,r]],triple=[...pair,[0,1]];
+ const unit=s=>s.map(([x,f])=>[x,f/s.reduce((n,v)=>n+v[1],0)]);
+ const convolution=(s,k)=>s.flatMap(([x,f])=>k.map(([y,t])=>[x+y,f*t]));
+ const two=step===2?convolution(pair,unit(triple)):pair;
+ const three=step===2?convolution(triple,unit(pair)):triple;
+ const flux=(pos,s)=>s.reduce((v,[x,f])=>v+f*Math.exp(-.5*((pos-x)/sig)**2),0);
+ const pts=Array.from({length:361},(_,i)=>{
+    const p=-18+.1*i;
+    return [16+428*i/360,(1+g)*flux(p,two),(1-g)*flux(p,three)];
+ });
+ const max=Math.max(...pts.map(v=>Math.max(v[1],v[2])));
+ const err=Math.max(...pts.map(v=>Math.abs(v[2]-v[1])));
+ const path=f=>pts.map((v,i)=>(i?"L":"M")+v[0].toFixed(2)+" "+f(v).toFixed(3)).join(" ");
+ el("pair").setAttribute("d",path(v=>164-132*v[1]/max));
+ el("triple").setAttribute("d",path(v=>164-132*v[2]/max));
+ el("residual").setAttribute("d",path(v=>246-38*(v[2]-v[1])));
+ el("sep-num").textContent=a+"″";
+ el("ratio-num").textContent=r+" ×";
+ el("gain-out").textContent=(g*100).toFixed(4)+"%";
+ el("blur-out").textContent=(step===2?a:0)+"″";
+ const message=step===0?"The middle light adds a peak with one unit of height. The upper curves can still look almost identical.":step===1&&a>0?"The total light agrees. Extra light at the center is offset by less light at the sides.":a===0?"All the sources lie at the same position. Matching total light is enough.":"The whole profile agrees. Both explanations give the same light at every position, even with separate stars.";
+ el("sep").setAttribute("aria-valuetext",a+" arcseconds");
+ el("ratio").setAttribute("aria-valuetext",r+" times the central light");
+ el("what").textContent=message;
+ el("graph-desc").textContent=message+" Each neighbor lies "+a+" arcseconds from the center and has "+r+" times the central light.";
+ el("graph").dataset.error=err.toString();
+}
+for(const id of ["sep","ratio"])el(id).addEventListener("input",profile);
+el("step").addEventListener("change",profile);
+for(const id of ["test","light"]){
+ el(id+"-tab").addEventListener("click",()=>{
+  for(const k of ["test","light"]){
+    el(k).hidden=k!==id;
+    el(k+"-tab").setAttribute("aria-pressed",String(k===id));
+  }
+ });
+}
+configure();profile();
+</script>
+</body>
+</html>
