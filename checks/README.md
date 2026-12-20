@@ -9,7 +9,7 @@ python3 -BS checks/replay.py
 python3 -BS -m unittest discover -s checks -p 'test_reader.py'
 ```
 
-The reader uses the standard library. It needs no service, account, package installation, survey files or network connection. The first command rebuilds the artificial pixel experiment and checks all 28 numerical bounds. The second exercises malformed inputs, equality, contrary cases and the displayed results. [The standalone calculator](../blend.html) has all its numerical data embedded.
+The reader uses the standard library. It needs no service, account, package installation, survey files or network connection. The first command rebuilds the artificial pixel experiment and checks all 28 numerical bounds. The second exercises malformed inputs, equality, contrary cases and the displayed results. The asset check reads UTF-8 text with universal newlines. It tolerates floating-point differences of up to 1 part in 100 billion or 10 to the minus 22 in absolute units, while checking case order and every 80% decision. [The standalone calculator](../blend.html) has all its numerical data embedded.
 
 ## What is checked
 

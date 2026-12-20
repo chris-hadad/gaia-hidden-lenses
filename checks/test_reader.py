@@ -6,10 +6,11 @@ import json
 import math
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from check_bounds import abs_integral, check_case, fraction, spectrum
 from draw import rates
-from replay import equality, verify_rows
+from replay import equality, verify_rows, verify_assets
 
 ROOT = Path(__file__).resolve().parent
 
@@ -22,6 +23,48 @@ class ReaderTest(unittest.TestCase):
         cls.scale = cls.obj["scale"]
         cls.d = json.loads((ROOT / "design.json").read_bytes())
         cls.codes = json.loads(gzip.decompress((ROOT / "gains.json.gz").read_bytes()))
+
+    def test_area_and_shared_loss(self):
+        self.assertAlmostEqual(0.5 * (1 - math.exp(-3.21888)), 0.48, places=6)
+        self.assertAlmostEqual(1 - math.exp(-1.60944), 0.8, places=6)
+
+    def test_text_and_rounding(self):
+        # Simulate universal newline handling on CRLF input without creating files.
+        from io import TextIOWrapper, BytesIO
+
+        markup = (ROOT.parent / "blend.html").read_text(encoding="utf-8")
+        svg = (ROOT.parent / "power.svg").read_text(encoding="utf-8")
+        cases = rates(self.table)
+
+        def verify(doc):
+            def native(path, encoding=None):
+                self.assertEqual(encoding, "utf-8")
+                text = doc if path.suffix == ".html" else svg
+                with TextIOWrapper(
+                    BytesIO(text.replace("\n", "\r\n").encode()), encoding=encoding
+                ) as f:
+                    return f.read()
+
+            with patch.object(Path, "read_text", native):
+                verify_assets(ROOT.parent, self.table)
+
+        verify(markup)
+
+        def blob(data):
+            return (
+                '<script id="prices" type="application/json">'
+                + json.dumps(data)
+                + "</script>"
+            )
+
+        values = cases["Y4-1"]
+        values[2] = math.nextafter(values[2], 1)
+        verify(blob(cases))
+        with self.assertRaises(ValueError):
+            verify(blob(dict(reversed(list(cases.items())))))
+        values[2] += 0.001
+        with self.assertRaises(ValueError):
+            verify(blob(cases))
 
     def test_optics(self):
         equality()

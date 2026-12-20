@@ -106,14 +106,14 @@ def graphic(rows):
 
 
 def expected():
-    return json.loads((HOME / "bounds.json").read_text())["rows"]
+    return json.loads((HOME / "bounds.json").read_text(encoding="utf-8"))["rows"]
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["data"]:
         print(block(expected()))
     elif not sys.argv[1:]:
-        print(graphic(expected()), end="")
+        sys.stdout.buffer.write(graphic(expected()).encode("utf-8"))
     else:
         raise SystemExit(
             "Use draw.py for SVG or draw.py data for the calculator block."

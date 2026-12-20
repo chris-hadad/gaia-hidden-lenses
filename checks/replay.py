@@ -7,7 +7,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from check_bounds import audit, insist
-from draw import M, block, graphic, rates
+from draw import M, graphic, rates
 
 
 ROOT = Path(__file__).resolve().parent
@@ -87,26 +87,50 @@ def equality():
 
 def percentage(low, high):
     if high < 0.00001:
-        return f"{100 * low:.4g}–{100 * high:.4g}%"
+        return f"{100 * low:.5g} to {100 * high:.5g}%"
     if low > 0.99999:
         return ">99.999%"
-    return f"{100 * low:.4f}–{100 * high:.4f}%"
+    return f"{100 * low:.4f} to {100 * high:.4f}%"
+
+
+def verify_assets(folder, rows):
+    # Text checkouts can have platform-specific newlines. The last digits
+    # of a computed probability can also vary a little across math libraries.
+    insist(
+        (folder / "power.svg").read_text(encoding="utf-8") == graphic(rows), "figure"
+    )
+    html = (folder / "blend.html").read_text(encoding="utf-8")
+    entries = re.findall(
+        r'<script id="prices" type="application/json">(.*?)</script>', html, re.S
+    )
+    insist(len(entries) == 1, "calculator block")
+    pairs = json.loads(entries[0], object_pairs_hook=list)
+    data = rates(rows)
+    insist([name for name, _ in pairs] == sorted(data), "calculator cases")
+    for name, values in pairs:
+        insist(type(values) is list and len(values) == 6, "six values per case")
+        for x, want in zip(values, data[name], strict=True):
+            insist(
+                type(x) in (int, float)
+                and math.isclose(x, want, rel_tol=1.0e-11, abs_tol=1.0e-22),
+                name,
+            )
+        insist(0 < values[0] <= values[1], "ordered distances")
+        for lo, hi in (values[2:4], values[4:]):
+            insist(0 <= lo <= hi <= 1 and (hi < 0.8 or lo >= 0.8), "ordered powers")
+        for j in (2, 3, 4, 5):
+            insist((values[j] >= 0.8) == (data[name][j] >= 0.8), "verdict")
 
 
 def main():
     print("Rebuilding 28 artificial experiments")
-    rows = json.loads((ROOT / "bounds.json").read_text())["rows"]
+    rows = json.loads((ROOT / "bounds.json").read_text(encoding="utf-8"))["rows"]
     equality()
     table = verify_rows(rows)
     proof = audit(ROOT)
     err = max(r["delta"] for r in proof.values())
     print("Largest discrepancy on the distance checks", err)
-    insist((ROOT.parent / "power.svg").read_bytes() == graphic(rows).encode(), "figure")
-    html = (ROOT.parent / "blend.html").read_text()
-    entries = re.findall(
-        r'<script id="prices" type="application/json">(.*?)</script>', html
-    )
-    insist(entries == [block(rows)], "calculator data")
+    verify_assets(ROOT.parent, rows)
     for name in ("Y1-1", "Y4-1", "T4-1", "transfer-3", "transfer-4"):
         left = table[name]
         print(
