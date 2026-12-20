@@ -30,7 +30,7 @@ The first checks small cases without certifying the reported prices. The second 
 
 | Calculation | Size and seed | Checked quantity |
 |---|---|---|
-| [Geometric cap](parents.py) | 8,388,608 proposals, 41305004 | For each world, mean of admission times (hidden indicator − 0.20), integrating the type draw. Width one for Hoeffding. The estimated masses use the enlarged proposal annulus. |
+| [Geometric cap](parents.py) | 8,388,608 proposals, 41305004 | For each world, mean of admission times (hidden indicator − 0.20), integrating the type draw. Width one for Hoeffding. The enlarged proposal annulus also gives weighted totals for all systems and hidden systems that pass the speed cut. |
 | [Independent hidden motion](parents.py) | 8,388,608 proposals, 7302457 | For each of 129 amplitudes, count full hits and rejections eligible for the 0.81 coin. [Continuous extension](../../INDEPENDENT.md). |
 | [Coupled hidden motion](integral.py) | 5,120 large, 32,768 medium and 327,680 small batches, 41305001–41305003 | Three clipped loss terms including the two excesses. [Unbinned method](../../OVERLAP.md). |
 | [Follow-up](visits.py) | 4,194,304 proposals, 5007601 | Sum the maximum adjusted cost at each orbital node at 33 offset values. [Projection and reference](../../FIVE-VISITS.md). |

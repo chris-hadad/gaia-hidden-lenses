@@ -27,6 +27,8 @@ The first study allowed arbitrary bad velocities in one calculation and a compan
 
 The initial comparison used a finite amplitude grid. We subsequently tightened the geometric bound, checked a continuous independent family and required the constructed pair to meet the original-population cap too. A separate forecast with a much longer observing schedule led us to ask what three new positions and two spectra might buy. An incorrect common velocity offset broke the uncorrected rule, which led to the reference-group test. The [standalone calculations](checks/companions/README.md) cover the results presented here. We retained the first study and corrected the display of a speed interval in [the steady-population example](STEADY.md).
 
+Review of the second study added the sign of the lost angular moment at the upper orbit-size limit, a tidal-force estimate, the post-speed-cut population totals in the reproduction and upward rounding for the calculator's false-alarm bound. The three headline power bounds stayed the same.
+
 ## How the first study developed
 
 The first review of the complete study led to an explicit safeguard for out-of-model records near the mask threshold and an encoding fix for the standalone illustration check. The numerical results for the stated physical population are unchanged.

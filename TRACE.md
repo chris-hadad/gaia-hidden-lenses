@@ -34,6 +34,14 @@ All costs here are before the geometric normalization, in [units of k](OVERLAP.m
 
 Divide by u³ and substitute s = uv. The ratio increases to less than 0.576 at 0.96. Set u = t/(125000x). The third log-window moment of t/125000 is below 0.000512. With the time weight x we need the uniform-anomaly mean of x⁻² averaged over squared eccentricity, which is 2/[√0.19 (1 + √0.19)]. Multiplying gives the loss above.
 
+**The sign matters.** Before time weighting, h = e cos E and k = e sin E are uniform on the disk of radius 0.9. Averaging the signed difference over rotation about the separation and multiplying by the time factor x = 1 − h gives, at unit force,
+
+```math
+ s^3[(1-h^2-k^2)/2-k^2].
+```
+
+At fixed h, k is uniform along a chord with second moment (0.81 − h²)/3. The conditional mean of the expression is therefore 0.095s³. The upper orbit-size cut depends only on h, s and t. It removes a nonnegative mean, so it cannot raise the Newtonian upper bound. We pay the full absolute loss on the faster side. The position perturbation costs are separate.
+
 Before the measured cut and the upper size limit, the mean noiseless squared speed in units V²/t is below
 
 ```math

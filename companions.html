@@ -151,7 +151,7 @@ function draw(){
  row("ind",out.power);row("linked",out.ceiling,true);row("extra",out.extra);
  $("supply").textContent=n<610?"Not enough systems for this rule":(out.prob*100).toFixed(2)+"% chance of reaching 610";
  $("reading").textContent="The rule uses 160 systems as a reference and 450 for the decision. "+(out.extra>=.80?"It clears 80% power here.":"It does not guarantee 80% here.");
- $("operating").textContent="For "+fmt(n)+" systems the first rule asks for "+out.k+" hits. Its false-alarm bound is "+(100*out.r).toFixed(3)+"%. The follow-up rule always asks for 152 hits from its decision group.";
+ $("operating").textContent="For "+fmt(n)+" systems the first rule asks for "+out.k+" hits. Its false-alarm bound is "+(Math.ceil(100000*out.r)/1000).toFixed(3)+"%. The follow-up rule always asks for 152 hits from its decision group.";
 }
 function values(t,e){
  const g=e>=82?3:e>=70?2:e>=45?1:0;

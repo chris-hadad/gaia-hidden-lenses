@@ -27,6 +27,17 @@ For J = 0.50 km/s and P = 80 years, q can be about 0.0947 **or** 0.8886. Both ch
 
 Every nonzero amplitude in the discrete comparison has both a low-ratio and a high-ratio solution. The extra members in the first construction are substellar. Replacing them by the high-ratio solutions gives stellar companions with identical center-of-light records in this experiment. The second construction would be more conspicuous in brightness or resolved spectra. Neither the light law for low masses nor invisibility of near twins in a real catalogue is established. A constraint on actual multiplicity has to model how it was measured.
 
+### Force scale over the observations
+
+The closest selected outer orbits stay beyond 7,990 AU throughout the observations by the escape-speed bound. As a check, even allowing 0.54 solar masses in the distant component and multiplying its tidal field by 1.3225, the differential acceleration across the inner orbit, relative to its internal attraction, is at most
+
+```math
+ \frac{2(0.54)(1.3225)}{0.6}
+ \left(\frac{15.66}{7990-15.66}\right)^3 \lt 1.81\times10^{-8}.
+```
+
+This follows by bounding the derivative of the inverse-square field between the two inner stars. The estimate describes direct forcing on the ideal paths, not long-term stability or an error bound on the evolution of a three-body system.
+
 ## The record
 
 Observe the relative center of light of the two wide components at the center of the survey and at both ends. Keep the central position X with independent error uniform on a disk of radius 0.02 AU. Its measured length R in AU must be between 8,000 and 12,000. The comparison at 800 uses 800 independent systems **inside this geometric window**. We also consider the cost from a fixed number of proposed systems when a geometric miss reports only that fact.

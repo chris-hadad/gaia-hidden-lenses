@@ -32,6 +32,13 @@ def geometry():
     upper = rho * rho * (5 + 6 / 0.045 + 1.001 * 1.4**2 / (4 * 0.045**2))
     mask = 1.001 * 2.01 * rho * 0.006314 * 2 / (1 + math.sqrt(u)) / 0.279
     require(upper + mask + 1e-6 < 0.00005, "position shift")
+    # The signed contribution lost to the upper size cut has a positive
+    # coefficient after both the spin and disk-chord averages.
+    require((1 - Fraction(9, 10) ** 2) / 2 == Fraction(19, 200), "sign")
+    require(
+        2 * 0.54 * 1.3225 / 0.6 * (15.66 / (7990 - 15.66)) ** 3 < 1.81e-8,
+        "tidal comparison",
+    )
     return lim / math.log(12001.38 / 7998.62)
 
 
@@ -73,7 +80,19 @@ def parents(choice, counts):
             "geometric minority",
         )
         selected.append(h / mass)
-    return birth, selected
+    represented = []
+    for i, (k, h) in enumerate(
+        zip(counts["reported"], counts["hidden_reported"], strict=True)
+    ):
+        require(
+            0 <= h <= k <= counts["eligible"][i] and h <= counts["hidden"][i],
+            "reported totals",
+        )
+        represented.append(h / k)
+    require(
+        [round(v * 100, 2) for v in represented] == [16.68, 13.59], "post-cut estimates"
+    )
+    return birth, selected, represented
 
 
 def distance(stages):
@@ -154,7 +173,7 @@ def reference(choice, records):
 def check():
     choice = data("choices")
     res = data("results")
-    birth, selected = parents(choice, res["occupancy"])
+    birth, selected, reported = parents(choice, res["occupancy"])
     h2 = distance(res["stages"])
     lo, hi = independent(res["independent"])
     null, alt = anchor.tail(800, 398, lo), anchor.tail(800, 398, hi)
@@ -191,6 +210,7 @@ def check():
     return dict(
         original=birth,
         geometric=selected,
+        after_speed_cut=reported,
         independent=[null, alt],
         h2=h2,
         ceiling=cap,

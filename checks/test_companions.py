@@ -21,6 +21,10 @@ class CompanionTest(unittest.TestCase):
         c["hidden"][1] = 0.2 * c["eligible"][1]
         with self.assertRaises(ValueError):
             evidence.parents(evidence.data("choices"), c)
+        c = evidence.data("results")["occupancy"]
+        c["hidden_reported"][0] = c["hidden"][0]
+        with self.assertRaises(ValueError):
+            evidence.parents(evidence.data("choices"), c)
 
     def test_omitted_overflow(self):
         runs = evidence.data("results")["stages"]
