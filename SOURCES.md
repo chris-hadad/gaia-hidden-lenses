@@ -27,6 +27,8 @@ The [second study](FIVE-VISITS.md) used one shared line offset and showed that s
 
 [Kervella et al.](https://arxiv.org/abs/2109.10912) use differences of proper motions to find companions. The [Hunt–Stein principle](https://encyclopediaofmath.org/wiki/Hunt-Stein_theorem) is background for eliminating arbitrary translations. [Goldenshluger, Juditski and Nemirovski](https://arxiv.org/abs/1311.6765) and [Juditsky and Nemirovski](https://arxiv.org/abs/1604.02576) treat convex hypothesis testing. The harmonic argument uses [NIST's integral representations](https://dlmf.nist.gov/10.9) and [bounds on Bessel functions](https://dlmf.nist.gov/10.14). Directional tests, projected mass estimators and comparisons of different time spans have substantial precedents. We make no claim of priority.
 
+Internal review required the cap on the expanded radius before dropping selection, the requirement on rotations conditional on the wide orbit, a separate incidence check at 80 years and a distinction between absorption and template-overlap peaks. The four-position result requires that independence, even if both orbital planes look uniformly oriented in aggregate.
+
 ## What changed in the second study
 
 The first study allowed arbitrary bad velocities in one calculation and a companion in every pair in another. Neither established that a minority of real inner orbits could have the same effect. The new [measurement experiment](SURVEY.md) uses steady orbits and a bounded probability of a hidden subsystem. Both models can refit that probability. The overlapping records do not settle the observational debate.
@@ -38,8 +40,6 @@ The first study allowed arbitrary bad velocities in one calculation and a compan
 The initial comparison used a finite amplitude grid. We subsequently tightened the geometric bound, checked a continuous independent family and required the constructed pair to meet the original-population cap too. A separate forecast with a much longer observing schedule led us to ask what three new positions and two spectra might buy. An incorrect common velocity offset broke the uncorrected rule, which led to the reference-group test. The [standalone calculations](checks/companions/README.md) cover the results presented here. We retained the first study and corrected the display of a speed interval in [the steady-population example](STEADY.md).
 
 Review of the second study added the sign of the lost angular moment at the upper orbit-size limit, a tidal-force estimate, the post-speed-cut population totals in the reproduction and upward rounding for the calculator's false-alarm bound. The three headline power bounds stayed the same.
-
-Internal review required the cap on the expanded radius before dropping selection, the requirement on rotations conditional on the wide orbit, a separate incidence check at 80 years and a distinction between absorption and template-overlap peaks. The four-position result requires that independence, even if both orbital planes look uniformly oriented in aggregate.
 
 ## How the first study developed
 
