@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="504" viewBox="0 0 1080 504" role="img" aria-labelledby="title desc">
+<title id="title">Using the same two sets of measurements</title>
+<desc id="desc">For 800 artificial wide pairs, the projected component has a power ceiling of 70.19 percent. A fit to the same measurements has a floor of 93.31 percent. Both figures are for the longer observation model.</desc>
+<rect width="1080" height="504" rx="17" fill="#f7f5ed"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#152e3b">
+<text x="36" y="53" font-size="34" font-weight="700" fill="#152e3b" text-anchor="start">Which motion survives hidden companions?</text>
+<text x="37" y="91" font-size="24" font-weight="400" fill="#152e3b" text-anchor="start">Chance of detecting a 15% faster orbit in 800 artificial pairs</text>
+<text x="338.0" y="150" font-size="19" font-weight="400" fill="#566872" text-anchor="middle">0%</text>
+<path d="M338.0 164L338.0 407" stroke="#d1d5ce" stroke-width="1"/>
+<text x="474.4" y="150" font-size="19" font-weight="400" fill="#566872" text-anchor="middle">20%</text>
+<path d="M474.4 164L474.4 407" stroke="#d1d5ce" stroke-width="1"/>
+<text x="610.8" y="150" font-size="19" font-weight="400" fill="#566872" text-anchor="middle">40%</text>
+<path d="M610.8 164L610.8 407" stroke="#d1d5ce" stroke-width="1"/>
+<text x="747.2" y="150" font-size="19" font-weight="400" fill="#566872" text-anchor="middle">60%</text>
+<path d="M747.2 164L747.2 407" stroke="#d1d5ce" stroke-width="1"/>
+<text x="883.6" y="150" font-size="19" font-weight="700" fill="#152e3b" text-anchor="middle">80%</text>
+<path d="M883.6 164L883.6 407" stroke="#74858a" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="1020.0" y="150" font-size="19" font-weight="400" fill="#566872" text-anchor="middle">100%</text>
+<path d="M1020.0 164L1020.0 407" stroke="#d1d5ce" stroke-width="1"/>
+<text x="36" y="150" font-size="20" font-weight="700" fill="#152e3b" text-anchor="start">26.25-year baseline</text>
+<text x="36" y="201" font-size="23" font-weight="700" fill="#152e3b" text-anchor="start">Projection alone</text>
+<text x="36" y="229" font-size="21" font-weight="700" fill="#a94220" text-anchor="start">At most 70.19%</text>
+<path d="M338 206L1020 206" stroke="#e1e4dd" stroke-width="11"/>
+<path d="M338 206L816.696 206" stroke="#a94220" stroke-width="11"/>
+<circle cx="816.696" cy="206" r="10" fill="#a94220"/>
+<text x="36" y="289" font-size="23" font-weight="700" fill="#152e3b" text-anchor="start">Joint fit</text>
+<text x="36" y="317" font-size="21" font-weight="700" fill="#00685f" text-anchor="start">At least 93.31%</text>
+<path d="M338 294L1020 294" stroke="#e1e4dd" stroke-width="11"/>
+<path d="M974.374 294L1020 294" stroke="#00685f" stroke-width="11"/>
+<circle cx="974.374" cy="294" r="10" fill="#00685f"/>
+<text x="36" y="377" font-size="23" font-weight="700" fill="#152e3b" text-anchor="start">No old slope</text>
+<text x="36" y="405" font-size="21" font-weight="700" fill="#00685f" text-anchor="start">At least 93.72%</text>
+<path d="M338 382L1020 382" stroke="#e1e4dd" stroke-width="11"/>
+<path d="M977.17 382L1020 382" stroke="#00685f" stroke-width="11"/>
+<circle cx="977.17" cy="382" r="10" fill="#00685f"/>
+<text x="36" y="450" font-size="21" font-weight="400" fill="#152e3b" text-anchor="start">Colour marks the allowed side of each bound. The dashed line is the 80% goal.</text>
+<text x="36" y="481" font-size="19" font-weight="400" fill="#445862" text-anchor="start">Known mass and distance, 1% false alarms, independent 80% returns. No observations.</text>
+</g>
+</svg>

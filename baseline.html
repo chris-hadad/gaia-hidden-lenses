@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>What can 26 years tell us? · Wide stellar pairs</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f4eb;--paper:#fffef8;--ink:#112c3c;--calm:#445e68;--line:#ccd2ca;--soft:#e5e9df;--blue:#1b557b;--green:#00685f;--orange:#a4401e;--aqua:#cee9e0;--apricot:#f9d2ab;--white:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f212b;--paper:#172f3b;--ink:#f9f5e9;--calm:#bbced3;--line:#46616c;--soft:#2c4651;--blue:#9ad2ff;--green:#90e6d1;--orange:#ffab84;--aqua:#225e5d;--apricot:#784534;--white:#102431}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1120px,100%);margin:auto;padding-inline:clamp(14px,4vw,45px)}
+nav,footer,.row,.result{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.4rem;flex-wrap:wrap}
+nav,footer{padding-block:20px;font-size:.9rem}
+nav{border-bottom:1px solid var(--line)}
+footer{color:var(--calm);padding-bottom:40px}
+a{color:var(--blue);text-underline-offset:4px}
+header{padding:clamp(32px,5vw,62px) 0 29px}
+h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:clamp(2.35rem,5.3vw,4.5rem);margin:0 0 .3em}
+h2{font-size:clamp(1.7rem,3.4vw,2.7rem);margin:.32em 0}
+h3{margin:.4em 0;font-size:1.24rem}
+p{margin:.55em 0;max-width:72ch}
+.tag{font-size:.78rem;letter-spacing:.115em;color:var(--green);font-weight:730;text-transform:uppercase}
+.lead{font-size:clamp(1.1rem,2vw,1.3rem);max-width:69ch}
+.note,.axis{font-size:.93rem;color:var(--calm)}
+section{border:1px solid var(--line);background:var(--paper);border-radius:19px;padding:clamp(14px,3vw,34px);margin:0 0 22px;overflow-wrap:anywhere}
+section>*:first-child{margin-top:0}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:9px 14px;cursor:pointer;min-height:44px}
+button:hover,select:hover{border-color:var(--green)}
+.pick{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25em 0 .5em}
+.pick button{flex:1;font-size:1rem;white-space:nowrap}
+[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.plot{display:grid;grid-template-columns:minmax(215px,29%) 1fr;gap:17px;align-items:center;padding:20px 0 15px}
+.axis{display:flex;justify-content:space-between}
+.axis b{color:var(--ink)}
+.descr{display:grid;line-height:1.45;gap:3px}
+.descr output{font-weight:670}
+.under{color:var(--orange)}
+.over{color:var(--green)}
+.track{position:relative;background:var(--soft);height:13px;border-radius:9px;margin:19px 1px}
+.track::before{position:absolute;content:"";height:51px;top:-19px;left:80%;border-left:2px dashed var(--calm)}
+.track span{position:absolute;top:0;bottom:0;border-radius:9px;background:currentColor}
+.track span::after{content:"";position:absolute;width:19px;height:19px;border:3px solid var(--paper);background:currentColor;top:-6px;border-radius:100%}
+.under span{left:0}.under span::after{right:-12px}.over span{right:0}.over span::after{left:-12px}
+.costs{border-top:1px solid var(--line);padding:14px 0 0;color:var(--calm)}
+strong{color:var(--ink)}
+.lab{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:1.2rem;padding:.65rem 0}
+.lab>*{min-width:0}
+figure{margin:0;display:flex;align-items:center;flex-direction:column}
+figure svg{width:min(100%,360px);display:block;color:var(--green)}
+figcaption{font-size:.94rem;text-align:center;max-width:34ch;color:var(--calm)}
+.controls{display:grid;gap:1rem}
+label{font-weight:610}
+input{width:100%;margin:3px 0;accent-color:var(--green);height:36px;cursor:pointer}
+label+output{color:var(--blue);font-size:1.2rem;font-weight:640}
+.reading{border-left:4px solid var(--green);padding:.5rem 0 .5rem 1rem}
+.reading output{display:block;font-size:clamp(1.85rem,3vw,2.5rem);font-weight:610;color:var(--green);line-height:1.2}
+.reading.cut{border-color:var(--orange)}
+.reading.cut output{color:var(--orange)}
+.result{margin:1.1rem 0;align-items:flex-start}
+.result .reading{flex:1;min-width:min(14rem,100%)}
+select{width:100%;max-width:24rem}
+details{border-top:1px solid var(--line);margin-top:1.1rem;padding-top:.9rem}
+summary{font-weight:600;cursor:pointer}
+@media(max-width:680px){
+body{font-size:16px}
+.lab{grid-template-columns:1fr}
+.plot{grid-template-columns:1fr;gap:11px}
+.plot>.tag{display:none}
+.track{margin:8px 2px 14px}
+.track::before{height:33px;top:-10px}
+.descr{display:flex;justify-content:space-between;gap:.2rem .7rem;flex-wrap:wrap}
+.pick button{white-space:normal;min-width:112px;padding-inline:6px}
+nav{font-size:.83rem}
+header{padding:25px 0 15px}
+figure svg{width:min(100%,285px)}
+.row{gap:.45rem}
+}
+@media print{section{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Study navigation"><span class="tag">Wide stellar pairs · 04</span><a href="README.md">Study guide</a></nav>
+<main>
+<header>
+<h1>What can 26 years tell us?</h1>
+<p class="lead">An unseen star can move a point of light faster than the wide orbit we want to measure. Try two ways of using old and recent positions and motions. Then change which pairs go missing.</p>
+<p class="note">All systems here are artificial. No conclusion about any star or law of gravity.</p>
+</header>
+<noscript><p>This calculator needs JavaScript. The study guide contains the same results in text.</p></noscript>
+<section>
+<div class="tag">01 / Same measurements</div>
+<h2>Choose a time baseline</h2>
+<p>Can we detect a 15% speed increase at known mass? Each test starts with 800 eligible pairs. An eligible pair has at most a 20% chance of hiding a companion, averaged over the population. Each pair independently returns its measurements with probability 80%. We allow at most 1% false alarms.</p>
+<div class="pick" role="group" aria-label="Simulated time interval">
+<button id="long" type="button" aria-pressed="true">26.25 years</button>
+<button id="short" type="button" aria-pressed="false">24.75 years</button>
+</div>
+<p class="note" id="epoch"></p>
+<div class="plot" aria-live="polite">
+<div class="tag">Detection probability</div><div class="axis" aria-hidden="true"><span>0%</span><b>Dashed line at 80%</b><span>100%</span></div>
+<div class="descr"><b>Projection alone</b><output class="under" id="project"></output></div>
+<div class="track under" aria-hidden="true"><span id="pbar"></span></div>
+<div class="descr"><b>Joint fit</b><output class="over" id="fit"></output></div>
+<div class="track over" aria-hidden="true"><span id="fbar"></span></div>
+<div class="descr"><b>Fit without old slope</b><output class="over" id="reduced"></output></div>
+<div class="track over" aria-hidden="true"><span id="rbar"></span></div>
+</div>
+<p>The coloured part shows the allowed side of each bound. The projection keeps one absolute component of motion and the loss flags. Even its best guaranteed chance falls short. The two fits keep the direction and size of a discrepancy between motions. Both can work. Their lower bounds cannot tell us which fit is best.</p>
+<p class="costs">For the joint fit, <strong id="eligible"></strong> eligible pairs suffice at 80% power. To use the first 800 eligible pairs and count a shortage as a failed test, <strong id="attempts"></strong> original proposals suffice at the same goal.</p>
+<details><summary>What does a pair report?</summary>
+<p>Each position and slope comes from a fit to many one-dimensional scans. Subtract the fitted positions and divide by the elapsed time for the long motion. For the projection, compare this motion with the average of the two local slopes. Measure the long motion perpendicular to their difference. A noisy old slope can turn the chosen direction.</p>
+<p>Every member keeps a recent position. A returned pair can still lose the recent velocity to a speed cut. The projection keeps that flag and otherwise uses the magnitude of one component scaled by the circular speed at the apparent separation. It discards the separately reported position.</p>
+<p class="note">Each fit has its own calibrated threshold. The results require the specified population and measurement laws. The instruments share the old observations. Changing the modern window changes the precision and selection as well as the baseline. <a href="TWO-MISSIONS.md">Read the experiment</a>.</p></details>
+</section>
+<section>
+<div class="row"><span class="tag">02 / Selection</span><button id="reset" type="button">Reset example</button></div>
+<h2>Which pairs are missing?</h2>
+<p>Now try an ideal measurement of the full three-dimensional state. There are no hidden stars. In each population someone may choose which measurements to withhold, subject to the same overall delivery rate. A miss reports just one bit.</p>
+<div class="lab">
+<figure>
+<svg viewBox="0 0 340 318" role="img" aria-labelledby="diskTitle diskDesc">
+<title id="diskTitle">Exact overlap in the ideal orbit model</title>
+<desc id="diskDesc">The central strip represents the minimum fraction that must be lost to make the retained populations identical.</desc>
+<defs><clipPath id="rim"><circle cx="170" cy="147" r="126"/></clipPath></defs>
+<circle cx="170" cy="147" r="126" fill="var(--aqua)"/>
+<g clip-path="url(#rim)"><rect id="strip" x="148" y="20" width="44" height="254" fill="var(--apricot)"/>
+<path d="M44 147H296M170 21V273" fill="none" stroke="var(--ink)" opacity=".4" stroke-width="1.25" stroke-dasharray="3 5"/>
+<path id="sides" d="M148 20V274M192 20V274" stroke="var(--orange)" fill="none" stroke-width="2"/>
+</g>
+<circle cx="170" cy="147" r="126" fill="none" stroke="currentColor" stroke-width="2"/>
+<g font-size="14" fill="var(--ink)" font-family="Arial, sans-serif" text-anchor="middle">
+<text x="44" y="296">−0.9</text><text x="170" y="296">0</text><text x="296" y="296">+0.9</text>
+</g>
+</svg>
+<figcaption>The shaded strip measures the loss needed for exact agreement. The rest is the overlap of the two populations.</figcaption>
+</figure>
+<div class="controls">
+<div><div class="row"><label for="speed">Speed increase</label><output id="percent" for="speed"></output></div>
+<input type="range" id="speed" min="0" max="30" step=".1" value="15"></div>
+<div><div class="row"><label for="loss">Fraction missing</label><output id="missing" for="loss"></output></div>
+<input type="range" id="loss" min="0" max="50" step=".1" value="20"></div>
+<div id="explanation" class="reading" aria-live="polite">
+<output id="needed" for="speed loss"></output>
+<span>loss needed for exact agreement</span>
+<h3 id="possible"></h3>
+<p id="why"></p>
+</div>
+</div>
+</div>
+<p><strong>Back to the two mission fits.</strong> The disk is the ideal scale-free calculation. With the actual size limits of our artificial population, measured positions and noise, the separate proof at 15% speed increase and 20% selective loss gives at most <strong>1.001% guaranteed power</strong> for either baseline. The independent-delivery results above use a different assumption.</p>
+<details><summary>Why a disk?</summary>
+<p>One horizontal coordinate describes how fast a star moves at its current point on its orbit. The coordinate equals eccentricity times the cosine of eccentric anomaly. Before accounting for time spent along an orbit, the two in-plane coordinates fill a disk of radius 0.9 uniformly. A time weight tilts the density, but cancels on this symmetric strip.</p>
+<p>Here we use a population uniform in log size without the distant upper boundary, at fixed projected radius. The strip’s area gives the fraction without a match. Which records to discard can differ between populations. The boundary for equality is computed before rounding. <a href="MISSING.md">Derivation and finite-window check</a>.</p></details>
+</section>
+<section>
+<div class="tag">03 / Fewer historical positions</div>
+<h2>Which star was observed?</h2>
+<p>Return to independent delivery and 26.25 years. Only star A has a past position. To estimate B’s past position we use its recent motion. If B hides a companion, that same error can enter both estimates of the relative motion.</p>
+<div class="row"><label for="role">Chance the hidden orbit is on B, up to</label>
+<select id="role"><option value="0">0% · only A</option><option value="1">5%</option><option value="2">25%</option><option value="3">50%</option><option value="4">100% · either star</option></select></div>
+<div class="result" aria-live="polite">
+<div class="reading"><output id="one" for="role"></output><span>power floor at 800 pairs</span></div>
+<div class="reading"><output id="price" for="role"></output><span id="priceLabel">pairs sufficient for 80% power</span></div>
+</div>
+<p>This limit applies within each group of hidden orbits. The percentage of all pairs can be much smaller. A zero lower bound leaves the question open. Each choice has its own threshold. Using the first threshold when all hidden companions are on B can raise the false-alarm rate above 45% in one constructed example.</p>
+<p class="note"><a href="ONE-STAR.md">How to combine the observations</a> · <a href="checks/baseline/README.md">Reproduce the results</a></p>
+</section>
+</main>
+<footer><span>Chris Hadad and OpenAI Codex · Artificial systems only</span><a href="SOURCES.md">Sources and contributions</a></footer>
+<script>
+"use strict";
+const bounds={"long":{"project":70.19,"fit":93.31,"reduced":93.72,"complete":96.59,"old":49.75,"n":573,"attempts":7202,"baseline":26.25},"short":{"project":65.7,"fit":83.79,"reduced":84.82,"complete":92.68,"old":49.2,"n":744,"attempts":7351,"baseline":24.75},"one":[[0.0,94.09,551],[5.0,89.1,649],[25.0,39.24,1630],[50.0,0.0,20686],[100.0,0.0,null]]};
+const get=id=>document.getElementById(id);
+function duration(key){
+ const v=bounds[key];
+ for(const k of ["long","short"])get(k).setAttribute("aria-pressed",String(k===key));
+ get("epoch").textContent=key==="long"?"Reference epochs 1991.25 and 2017.5 · longer recent fit":"Reference epochs 1991.25 and 2016.0 · shorter recent fit";
+ for(const [id,name,lower] of [["pbar","project",false],["fbar","fit",true],["rbar","reduced",true]]){
+  get(name).textContent=(lower?"At least ":"At most ")+v[name].toFixed(2)+"%";
+  get(id).style.width=(lower?100-v[name]:v[name])+"%";
+ }
+ get("eligible").textContent=v.n.toLocaleString("en-US");
+ get("attempts").textContent=v.attempts.toLocaleString("en-US");
+}
+function fraction(percent){
+ const d=1+percent/100;
+ const x=(d*d-1)/(.9*(d*d+1));
+ const lost=2*(Math.asin(x)+x*Math.sqrt(1-x*x))/Math.PI;
+ return {x,lost};
+}
+function update(){
+ const v=Number(get("speed").value),p=Number(get("loss").value);
+ for(const [id,name,value] of [["speed","percent",v],["loss","missing",p]]){
+  get(name).textContent=value.toFixed(1)+"%";
+  get(id).setAttribute("aria-valuetext",get(name).textContent);
+ }
+ const {lost,x}=fraction(v);
+ const a=170-126*x,b=170+126*x;
+ get("strip").setAttribute("x",a);get("strip").setAttribute("width",b-a);
+ get("sides").setAttribute("d",x===0?"":"M"+a+" 20V274M"+b+" 20V274");
+ const hide=p/100>=lost;
+ get("needed").textContent=(100*lost).toFixed(3)+"%";
+ get("possible").textContent=v===0?"Same population":hide?"Exact agreement is possible":"Some difference survives";
+ get("why").textContent=v===0?"Both groups already share a speed law.":hide?"Selective losses can leave the very same distribution of reported states, even with perfect measurements.":"This much loss cannot erase the entire difference. A finite test may still have low power.";
+ get("explanation").classList.toggle("cut",hide&&v!==0);
+}
+function role(){
+ const [,v,n]=bounds.one[Number(get("role").value)];
+ get("one").textContent=v===0?"No positive floor":v.toFixed(2)+"%";
+ get("price").textContent=n===null?"No certificate":n.toLocaleString("en-US");
+ get("priceLabel").textContent=n===null?"through 409,600 pairs on the tested grid":"pairs sufficient for 80% power";
+}
+for(const k of ["long","short"])get(k).addEventListener("click",()=>duration(k));
+for(const k of ["speed","loss"])get(k).addEventListener("input",update);
+get("role").addEventListener("change",role);
+get("reset").addEventListener("click",()=>{get("speed").value="15";get("loss").value="20";update()});
+duration("long");update();role();
+</script>
+</body>
+</html>

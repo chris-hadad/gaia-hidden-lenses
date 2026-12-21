@@ -1,8 +1,26 @@
-# Which velocity did we measure?
+# What can a quarter century of motion tell us?
 
-**Wide stellar pairs · Third edition · 20 December 2026**
+**Wide stellar pairs · Fourth edition · 21 December 2026**
 
-[Reproduce this study](checks/shifts/README.md) · [Sources and contributions](SOURCES.md) · [Gaia microlensing](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md)
+[Reproduce this study](checks/baseline/README.md) · [Sources and contributions](SOURCES.md) · [Gaia microlensing](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md)
+
+**Two ways of using the same measurements fall on opposite sides of an 80% goal.** Imagine 800 wide pairs of stars. A closer companion can move one point of light much faster than the wide orbit. Could we still tell if the wide orbits ran 15% faster at fixed mass?
+
+![On the same artificial records the absolute projected component cannot guarantee more than 70.19% power. A joint fit guarantees at least 93.31%.](baseline.svg)
+
+## Fourth study · Two missions and the missing pairs
+
+We used artificial systems, with the elapsed years of Hipparcos and Gaia and simulated fits to one-dimensional scans. Power means the chance of detecting the increase when it is present. We limit false alarms to 1%. Both hypotheses can choose different distributions of hidden companions. We have no measurement of gravity or verified count of suitable stars.
+
+* **Keep the discrepancy.** The positions tell us about motion over 26.25 years. The recent slope describes a much shorter stretch. A [joint fit](TWO-MISSIONS.md) can use their disagreement. Keeping only [one projected component](ONE-COMPONENT.md) and the loss flags discards too much. [How we bounded the risks](FITTING.md).
+* **Find out which pairs went missing.** The figure assumes independent delivery of 80% of the packets on average. If the chance of delivery can depend freely on the measurements, [the best guaranteed power can fall below 1.001%](MISSING.md) at that same overall rate. Even with no hidden stars.
+* **Check what an old position means.** Two sets of positive scan weights can have [identical uncertainty matrices](WINDOWS.md) but report motions 28 m/s apart for one orbit. If only one star has an old position, [which star hides the companion](ONE-STAR.md) can decide whether the method works.
+
+**Try it.** [Download the wide-pair study](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/wide-binaries.zip), unzip it and open **[baseline.html](baseline.html)**. Compare two time windows, change the speed difference and find how much selective loss could erase the distinction in an ideal experiment. It runs offline.
+
+The results require the [specified population, error model and selection](TWO-MISSIONS.md#the-population-in-the-calculation). The power bounds are conditional numerical guarantees with a [separate allowance for simulation uncertainty](FITTING.md#numerical-confidence). In the fourth study a failure to return some kinds of pairs, even with a high overall return rate, is a central risk. The three previous studies below use different measurements.
+
+## Third study · A different zero point for every pair
 
 In an artificial binary, the velocity of the center of light changes by **53 m/s** over twelve years. A careful fit to a spectral line from the very same system reports a change of **2,879 m/s**. The two numbers disagree even without measurement noise.
 
@@ -11,8 +29,6 @@ In an artificial binary, the velocity of the center of light changes by **53 m/s
 A wide pair can hide a much closer pair inside one of its two points of light. Our artificial example follows both close stars around a single orbit. Their light nearly balances. Their absorption lines can pull a fitted velocity toward one star. [How to calculate the two readings](VELOCITY.md).
 
 **Try it.** [Download the wide-pair study](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/wide-binaries.zip), unzip it and open **[lines.html](lines.html)**. Change the widths of the lines or the orbital phase. Add an unknown shift to both dates. Then explore how many years it might take to do the experiment using sky positions alone. It runs offline.
-
-## Third study · A different zero point for every pair
 
 Can we tell whether wide orbits are 15% faster at fixed mass? Start with 800 independent eligible systems and limit false alarms to 1%. Power is the chance of detecting the change when it is present. The answer depends on what we know about the orbits.
 

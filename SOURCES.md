@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Arithmetic and tests](checks/README.md)
 
-**20 December 2026.** We study what a specified measurement can distinguish. This work uses original mathematical constructions and artificial measurements. We did not query a catalogue, retrieve observing records, reproduce a published fit or adjudicate the observational dispute.
+**21 December 2026.** We study what a specified measurement can distinguish. This work uses original mathematical constructions and artificial measurements. We did not query a catalogue, retrieve observing records, reproduce a published fit or adjudicate the observational dispute.
 
 ## Work that shaped the question
 
@@ -16,6 +16,18 @@
 [ESA describes a 66-month observing interval](https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond) for Gaia's fourth release. That motivates a 5.5-year scale. [The astrometric solution](https://arxiv.org/abs/2612.03167), [joint processing of resolved pairs](https://arxiv.org/abs/2612.05719) and [known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-issues) illustrate why two position measurements are a different experiment from a fitted proper motion. A motion measured over a different span may share positions, calibration or orbital motion with the first. [Brandt](https://arxiv.org/abs/2105.11662) describes the care required to combine different observing eras.
 
 We credit the European Space Agency, Gaia and the Gaia Data Processing and Analysis Consortium for documentation. [Data licence](https://www.cosmos.esa.int/web/gaia-users/license) · [Credit guidance](https://www.cosmos.esa.int/web/gaia-users/credits). These pages contain no mission data, third-party images or archive software. We have not established sample eligibility or precision for any observation.
+
+## What changed in the fourth study
+
+[ESA's account of Hipparcos](https://www.esa.int/Science_Exploration/Space_Science/Hipparcos_overview), the [original summary](https://www.cosmos.esa.int/documents/532822/552851/vol1_all.pdf#page=15), [Lindegren et al.](https://arxiv.org/abs/2012.03380) and [Hernández et al.](https://arxiv.org/html/2612.03167) motivate the time intervals and precision scales. [Brandt et al.](https://arxiv.org/pdf/2109.06761#page=3) discuss along-scan fitting and intermediate measurements. [Makarov](https://arxiv.org/abs/2208.04430) treats frame spin. [Brandt](https://arxiv.org/html/2601.14459) shows how perspective acceleration affects a comparison of motions and discusses systems with both components measured.
+
+There is substantial prior work on combining two missions. [Makarov](https://arxiv.org/abs/2010.03628) already uses relative positions and slopes at two epochs. [Leclerc et al.](https://arxiv.org/abs/2209.04210) fit absolute and relative measurements. [Thompson et al.](https://arxiv.org/html/2602.00235) account for shared scans and uncertainty in observing times. [Gaia Collaboration, Kervella et al.](https://arxiv.org/html/2612.03619) combine DR4 epochs with usable Hipparcos positions, accounting for higher-order motion and discussing contamination of earlier fits.
+
+[Shaya and Olling](https://arxiv.org/abs/1007.0425), [Lépine and Bongiorno](https://arxiv.org/pdf/astro-ph/0610605#page=7) and [Makarov and Fabricius](https://arxiv.org/pdf/2109.11951#page=3) give examples of very different selection rules. [Kervella et al.](https://arxiv.org/pdf/2109.10912#page=3) discuss mass-dependent incompleteness. We used the published V-band relation in [Benedict et al.](https://arxiv.org/pdf/1608.04775#page=62) only to check brightness scales. Credit ESA for Hipparcos and ESA and Gaia DPAC for Gaia documentation. [Hipparcos credits](https://www.cosmos.esa.int/web/hipparcos/catalogues) · [ESA terms](https://www.cosmos.esa.int/web/esdc/terms-and-conditions).
+
+[Álvarez-Esteban and colleagues, Proposition 2](https://arxiv.org/pdf/1205.1950#page=5) connect common retained distributions with total variation. [Inouzhe Valdes](https://arxiv.org/abs/2611.33039) studies finite-sample certification of contamination. We applied the common-mass principle to a specific population of Kepler orbits. The analytic disk calculation followed two numerical integrations. The bound on the unrounded projected velocity and the one-historical-star extension also followed the initial design. We make no priority claim.
+
+An internal design review caught a missing ordinary-only control in the risk calculation and required a separate justification of the second mass-ratio branch. The exposure patterns, joint errors, occurrence limits, synthetic tests and interpretations here remain our assumptions and calculations.
 
 ## What changed in the third study
 
@@ -50,5 +62,7 @@ We began with equal-frequency cosine averages in two directions. They can cancel
 The refined power calculation, the 500-record design, its three-dimensional counterexample, the speed-only test and the correction for period variation were developed after the initial synthetic comparison. They are separate conditional arguments, not multiple opportunities to make a discovery at a common 1% error rate. The correction itself changed after a failed test on ordinary pairs. The [reproduction guide](checks/README.md) describes what is checked and where the guarantees end.
 
 ## Contributions
+
+For the fourth study, a separate Codex agent proposed a Fourier comparison for scalar responses and a limiting argument with unbounded amplitudes. Those ideas were considered but were not used for the reported bounds. The project uses separate Codex reviews for the design and for the conclusions and reader materials.
 
 Chris Hadad commissioned this research and controls publication. OpenAI Codex designed the comparisons, derived and checked the results, and wrote the text, software and visual material. In the first study a separate Codex agent contributed the idea of weighting a difference of velocity squares by inverse powers of separation and a counterexample with isotropic motion. In the second, an equal-period construction suggested by another agent was set aside because it lacked the required hierarchy. In the third, an independent Codex agent recovered the cancellation using the direction of a bend from the earlier investigation. The four-position argument here instead uses a difference of two slopes. Other Codex agents challenged the designs and conclusions. These are internal checks within one AI-assisted project. There has been no external peer review.

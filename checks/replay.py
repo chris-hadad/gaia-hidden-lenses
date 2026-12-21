@@ -11,6 +11,7 @@ import replacement
 import steady
 from companions import display, evidence
 from shifts import certificate, figure as line_figure
+from baseline import summary as baseline, figure as time_figure
 
 
 def run():
@@ -63,6 +64,8 @@ def run():
     print("Occurrence grid per gravity", display.verify())
     print("Velocity references and timing", certificate.check())
     print("Schedule settings", line_figure.verify())
+    print("Two mission fits and missing pairs", baseline.check())
+    print("Comparison overview", time_figure.check())
     print("All numerical checks passed. No observations used.")
 
 
