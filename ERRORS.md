@@ -77,8 +77,25 @@ Apply $x-\log(1+x)\le x^2/(2(1-r))$ on $|x|\le r$ to
 the two relative eigenvalue changes. Total variation is at
 most the square root of half this entropy, below .0000017.
 Thus any next value in $[0,1]$ changes by less than that
-amount. The deliberate dimming check includes the extra
-mean shift from brightness, keeping the same filters.
+amount. Nominal error in a score mean is at most
+$1.5\cdot4\times10^{-10}$ per coordinate.
+
+The [clock check](checks/timing_loss.py) keeps the filters
+fixed. For each of the nine reachable nights, recompute all
+three true images with all three shutter nodes shifted
+by exactly −15 seconds. Subtract the nominal images on the
+union of the two supports and project each difference onto
+both original score directions. Check all 54 scalar shifts
+against independent fixed-point intervals before integrating
+the changed laws. The additional mean error per coordinate
+must be below $4\times10^{-10}$. In the separate dimming
+case a brightness projection error below $10^{-8}$ is
+multiplied by a fractional flux change below .01 in absolute
+value. In either control the combined error is at most
+$10^{-9}$ per coordinate. Thus the whitened norm is at most
+$\sqrt{2}\cdot10^{-9}/\sqrt{.00025}$, still below $10^{-7}$.
+The covariance is unchanged. The missing-date replacement
+uses only the original 43 laws.
 
 **Quadrature.** Standardize the larger-variance coordinate,
 integrate the other by conditional normal CDF differences,

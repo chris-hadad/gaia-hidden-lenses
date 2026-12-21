@@ -2,15 +2,13 @@
 
 from math import fsum
 
-from adaptive_bound import ARM, probabilities
 from three_orbits import Orbit, STATES, check, measurements, photo, photon_count
 
 
-def run():
-    rows = measurements()
+def time_shift(days):
     bodies = [Orbit(p) for p in STATES]
     shift = {}
-    for day in ARM[0] + ARM[1]:
+    for day in days:
         ref = [photo(b, day) for b in bodies]
         offset = [photo(b, day - 15 / 86400) for b in bodies]
         keys = set().union(*ref)
@@ -26,6 +24,16 @@ def run():
             ]
             for truth, alt in zip(ref, offset, strict=True)
         ]
+    return shift
+
+
+def run():
+    from adaptive_bound import ARM, probabilities
+    from orbit_enclosure import clock_check
+
+    rows = measurements()
+    shift = time_shift(ARM[0] + ARM[1])
+    clock_check(shift)
     earlier = probabilities(rows, shift)
     skipped = probabilities(rows, choices=(ARM[0][1:] + (-44,), ARM[1]))
     check(

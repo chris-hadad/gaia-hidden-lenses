@@ -67,6 +67,19 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_page(page + "https:", records())
 
+    def test_clock_inputs(self):
+        from timing_loss import time_shift
+        from orbit_enclosure import clock_check
+
+        values = time_shift((-56, -54, -52, -48, -46, 2, 4, -2, 6))
+        self.assertLess(clock_check(values), 4e-10)
+        values[-56][1][0] += 1e-7
+        with self.assertRaisesRegex(ValueError, "clock projection"):
+            clock_check(values)
+        del values[-56]
+        with self.assertRaisesRegex(ValueError, "clock coverage"):
+            clock_check(values)
+
     def test_display_rounding(self):
         page = (ROOT / "nights.html").read_text(encoding="utf-8")
         p = records()

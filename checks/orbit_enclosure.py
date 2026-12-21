@@ -298,6 +298,35 @@ def scale_factor():
     return 5 * Box(low, high) / dot(q, q)
 
 
+def clock_check(shift):
+    """Enclose all 54 changes of projected mean in the fifteen-second clock control."""
+    expected = {-56, -54, -52, -48, -46, -2, 2, 4, 6}
+    check(set(shift) == expected, "clock coverage")
+    bodies = [Body(p) for p in STATES]
+    value = scale_factor()
+    errors = []
+    for day in sorted(expected):
+        frames = [stamp(o, day) for o in bodies]
+        changed = [stamp(o, box(day) - box(15) / 86400) for o in bodies]
+        keys = sorted(set().union(*frames, *changed))
+
+        def vector(frame):
+            return [frame.get(k, box(0)) * value for k in keys]
+
+        base = [vector(f) for f in frames]
+        contrasts = [sub(u, base[0]) for u in base[1:]]
+        for record, earlier, origin in zip(shift[day], changed, base, strict=True):
+            error = sub(vector(earlier), origin)
+            for direction, actual in zip(contrasts, record, strict=True):
+                x = dot(error, direction)
+                check(x.includes(actual, "0.0000000004"), "clock projection")
+                errors.append(
+                    max(abs(x.hi - box(actual).lo), abs(x.lo - box(actual).hi))
+                )
+    check(len(errors) == 54, "clock entries")
+    return max(errors) / S
+
+
 def run():
     from brightness import products
 

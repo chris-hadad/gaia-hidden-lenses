@@ -15,7 +15,7 @@ python3 -BS -W error checks/replay.py
 python3 -BS -W error checks/test_replay.py
 ```
 
-The standard library suffices. Expect eight tests and four
+The standard library suffices. Expect nine tests and four
 optional skips. The script constructs the orbits, makes the
 expected images on all 43 dates and checks the static figure
 and the numbers used in the calendar. It should give these
@@ -49,7 +49,7 @@ python3 -B -W error checks/test_replay.py --full
 python3 -B -W error checks/replay.py --full
 ```
 
-Expect twelve tests and the short results, followed by the
+Expect thirteen tests and the short results, followed by the
 orbit enclosures, adaptive four-night upper bound below .78,
 the [five-night intervals](../ADAPTIVE.md#the-cost-of-following-the-scores)
 and the [brightness, clock and missing-night controls](../BRIGHTNESS.md).
