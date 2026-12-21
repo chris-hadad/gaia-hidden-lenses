@@ -23,8 +23,10 @@ No endorsement is implied.
 
 ## Draft preprint
 
-Chris Hadad commissioned [the paper](paper/README.md) and
-directed the research. OpenAI Codex using GPT-6.3 Astra
+Chris Hadad commissioned [the paper](paper/README.md),
+directed the research and selected the questions with input
+from Codex. He reports reviewing the work throughout.
+OpenAI Codex using GPT-6.3 Astra
 developed the shared-rounding argument, the bound for changes
 of night, the neighborhood of orbits, the error certificates
 and independent calculations. It wrote the manuscript and

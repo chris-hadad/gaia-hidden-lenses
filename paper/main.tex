@@ -726,8 +726,10 @@ formal proof is claimed.
 If reading all images is cheap, the saving may have little practical
 value. Three known orbits are a substantial gift. More alternatives,
 different costs, a fitted response, or a discovery search would need a
-new analysis. Chris Hadad directed the research, set its constraints and
-commissioned this paper. OpenAI Codex using GPT-6.3 Astra developed the
+new analysis. Chris Hadad directed the research, selected the questions
+with input from Codex, set the constraints and commissioned this paper.
+He reports reviewing the work throughout. OpenAI Codex using GPT-6.3
+Astra developed the
 constructions, proofs, numerical checks, figure and manuscript. Other
 Codex instances contributed an early geometric analysis and internal
 critical review. No independent human validation or peer review is
@@ -735,33 +737,29 @@ implied. No survey images or object records enter this experiment.
 \newpage
 \section{Relation to earlier work}\label{app:prior}
 
-The earlier public note \cite{note} gives the fixed proof and the five-read
-rule for exact light. It left five versus six open with a brightness
-floor. Equations~\eqref{eq:scores}--\eqref{eq:policy} and Lemmas 3--4
-settle that question here. The same bounds give an explicit neighborhood
-and a way to certify a switch of actions without proving that its
-continuation values are monotone. Correlated quantization \cite{suresh}
-and monotonicity in dynamic programming \cite{jiang} have separate
-established uses.
+Finite gains are known. Harrow et al.\ \cite{harrow} give classical
+examples with two channel uses and equal prior odds. Sadahiro
+\cite{sadahiro} locates the first gain at three readings for a family
+of priors in a two-sensor problem. Here the dates cannot be repeated,
+both rivals imply the same answer and each has its own power requirement.
+The original note \cite{note} settles the two minima for exact light.
+Lemmas 3--4 settle the brightness-floor case using a coupled rounding
+and an increasing lower bound even when the policy value need not be
+monotone. Compare the distinct uses in \cite{suresh,jiang}.
 
-Adaptive gains are known. Three-way discrimination can improve in
-error exponent \cite{nav}. The distinction between choosing the
-measurement and choosing when to stop is central to \cite{nj}.
-Fixed-horizon verification, finite anomaly bounds, sequential composite
-testing, exponents and finite composite-error bounds are treated in
-\cite{knm,anomaly,desh,vij,vera}. The question here demands two
-integer minima on a nonrepeatable menu, a common decision for two
-rivals and a separate finite guarantee against each. The astronomical
+See \cite{nav,nj} on adaptive gains and stopping, \cite{knm,anomaly}
+on fixed-horizon verification, and \cite{desh,vij,vera} on sequential
+composite testing, exponents and finite error bounds. The astronomical
 motivation comes from recovery timing \cite{bk}, adaptive design
-\cite{loredo,hees}, stacking losses \cite{ger} and the need to evaluate
-competing links \cite{han}. We make no priority claim.
+\cite{loredo,hees}, stacking losses \cite{ger} and competing links
+\cite{han}. We make no priority claim.
 
 \begingroup\small
 % Keep the literal heading in the structure tree as well as the outline.
 \pdfbookmark[1]{References}{references}
 \patchcmd{\thebibliography}{\section*{\refname}}{\section*{References}}{}{}
 \begin{thebibliography}{99}
-\setlength{\itemsep}{1.8pt}
+\setlength{\itemsep}{1pt}
 \setlength{\parskip}{0pt}
 \bibitem{note} C. Hadad, research direction.
 \href{https://github.com/chris-hadad/gaia-hidden-lenses/tree/cac3baead2f1928603e0ff22a41f2406897d9c10}{Five nights or eight?}
@@ -802,6 +800,12 @@ to reach a scientific objective. \arxiv{1906.03099}, Sec.~2.
 Multi-year stacking searches for solar system bodies. \arxiv{2509.25428}, Sec.~3.
 \bibitem{han} T. Han et al. Eleven trans-Neptunian objects and eight candidates
 discovered by TESS. \arxiv{2611.18452v1}, Secs.~2.4--2.6.
+\bibitem{harrow} A. W. Harrow, A. Hassidim, D. W. Leung and J. Watrous.
+Adaptive versus non-adaptive strategies for quantum channel discrimination.
+\arxiv{0909.0256}, Sec.~5.
+\bibitem{sadahiro} A. Sadahiro.
+\href{https://hexagonmath.org/pdf/2612.04015v1}{Adaptive sensing and the purchase threshold under minimax regret}.
+Hexagon 2612.04015v1 (2026), Thm.~2.
 \end{thebibliography}
 \endgroup
 \end{document}
