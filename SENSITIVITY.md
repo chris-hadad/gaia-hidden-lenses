@@ -48,7 +48,7 @@ The brightnesses contribute 0.66279 and the positions 1.00580 to $D^2$. Thus **$
 
 With Gaussian errors, the projection along the whitened mean difference has unit variance and means $D$ apart. It contains the entire likelihood ratio for these two fixed alternatives. The best test at a 5% false alarm rate has power $\Phi(D-\Phi^{-1}(.95))$, about **36%**. Here $\Phi$ is the standard normal distribution function.
 
-The two masses have disjoint ranges of answers within 20% of each. Any estimate correct within 20% therefore gives a correct decision between the two hypotheses. Even the optimal equal-prior decision succeeds only $\Phi(D/2)=74.08\%$ of the time on average. No method can guarantee higher accuracy in **both** worlds using this experiment. [Repeat the arithmetic](checks/annual.py).
+The two masses have disjoint ranges of answers within 20% of each. Any estimate correct within 20% therefore gives a correct decision between the two hypotheses. Even the optimal equal-prior decision succeeds only $`\Phi(D/2)=74.08\%`$ of the time on average. No method can guarantee higher accuracy in **both** worlds using this experiment. [Repeat the arithmetic](checks/annual.py).
 
 This is a statement about repeated measurements of either of two specified skies on a fixed design. It is **not** the probability that the published estimate is correct, a survey error rate, or evidence that those skies have equal prior odds. Distributions of orbital parameters, selection into the catalogue, detector errors and other measurements could matter a great deal.
 

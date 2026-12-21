@@ -29,17 +29,17 @@ The first example changes $(b,c)$ from $(.001,200)$ to $(-.001,200)$. The second
 
 Six positions give twelve numbers. Allow both components of position and velocity to be unknown, together with one parallax coefficient multiplying the known annual motion. Let $X$ be that matrix of five columns. Write $P$ for the orthogonal projection removing their span.
 
-Stack the lensing displacements on the available dates into a vector $s$. Adding any ordinary motion to $s$ leaves the residual $Ps$ unchanged. The squared length $\|Ps\|^2$ divided by the noise variance is the information here for the amplitude of a fixed signal. A long apparent displacement parallel to an ordinary motion can have zero information.
+Stack the lensing displacements on the available dates into a vector $s$. Adding any ordinary motion to $s$ leaves the residual $Ps$ unchanged. The squared length $`\|Ps\|^2`$ divided by the noise variance is the information here for the amplitude of a fixed signal. A long apparent displacement parallel to an ordinary motion can have zero information.
 
 Let $s$ be the original prediction and $z$ the revised one. Use only the original direction, after removing ordinary motion on the dates that survive. Its expected score in mas is
 
-$$
+```math
  A=\frac{(Ps)^Tz}{\|Ps\|}.
-$$
+```
 
-If we knew the revised direction, we could get $B=\|Pz\|$ on those same dates. The difference $B-A$ is the cost of misdirection. A change of dates can recover something different. The detection probability at a one-sided 5% false alarm rate is $\Phi(A/.20-\Phi^{-1}(.95))$, with $\Phi$ the standard normal distribution function. Use the size-only reference 5% for a zero direction. All power comparisons here are separate model experiments. We made no tests on observed positions.
+If we knew the revised direction, we could get $`B=\|Pz\|`$ on those same dates. The difference $B-A$ is the cost of misdirection. A change of dates can recover something different. The detection probability at a one-sided 5% false alarm rate is $\Phi(A/.20-\Phi^{-1}(.95))$, with $\Phi$ the standard normal distribution function. Use the size-only reference 5% for a zero direction. All power comparisons here are separate model experiments. We made no tests on observed positions.
 
-On a common mask, $|A-\|Ps\||\le\|P(z-s)\|$. With a small change to the predicted curve, even a completely different closest date may have little effect. A change in whether the images can be separated removes this protection.
+On a common mask, $`|A-\|Ps\||\le\|P(z-s)\|`$. With a small change to the predicted curve, even a completely different closest date may have little effect. A change in whether the images can be separated removes this protection.
 
 ## The most costly cancellation
 
@@ -51,19 +51,19 @@ $$
  h_i=1/n+(t_i-\bar t)^2/\sum_j(t_j-\bar t)^2 .
 $$
 
-Allow a free two-coordinate offset on visit $i$. This is equivalent to removing it. Even if the parallax stays fixed at its full-fit value, readjusting position and velocity reduces squared residual length by $\|q_i\|^2/(1-h_i)$. Indeed the residual of a unit offset after removing the line is column $i$ of $I-H$. Its squared length is $1-h_i$, and its inner products with the two residual coordinates are the entries of $q_i$. Minimize over both offsets. Refitting parallax can only increase the loss.
+Allow a free two-coordinate offset on visit $i$. This is equivalent to removing it. Even if the parallax stays fixed at its full-fit value, readjusting position and velocity reduces squared residual length by $`\|q_i\|^2/(1-h_i)`$. Indeed the residual of a unit offset after removing the line is column $i$ of $I-H$. Its squared length is $1-h_i$, and its inner products with the two residual coordinates are the entries of $q_i$. Minimize over both offsets. Refitting parallax can only increase the loss.
 
-The denominators sum to $n-2$. Thus at least one loss is at least $\|q\|^2/(n-2)$. The [example in the reader](checks/seasons.py) shows sharpness for general two-coordinate signals, using a displacement entirely in the north direction and a parallax factor entirely east. The original squared length is four. Whichever visit is dropped, three remain in **squared length**. This is not a claim of sharpness for point lenses alone.
+The denominators sum to $n-2$. Thus at least one loss is at least $`\|q\|^2/(n-2)`$. The [example in the reader](checks/seasons.py) shows sharpness for general two-coordinate signals, using a displacement entirely in the north direction and a parallax factor entirely east. The original squared length is four. Whichever visit is dropped, three remain in **squared length**. This is not a claim of sharpness for point lenses alone.
 
 ## How close can any schedule get?
 
 Now allow the same total observing precision to be divided arbitrarily among the available dates. One precision unit gives standard deviation $\sigma$ in each coordinate, and $u$ units give $\sigma/\sqrt{u}$. Suppose the displacement $z(t)$ is known. For an ordinary path change $X(t)b$ put
 
-$$
+```math
  \delta=\min_b\max_t\|z(t)-X(t)b\|.
-$$
+```
 
-On a finite grid the very best distance in standard errors for six precision units is **$\sqrt6\,\delta/\sigma$**. This is a two-coordinate application of [classical optimal discrimination design](REFERENCES.md#design-and-testing).
+On a finite grid the very best distance in standard errors for six precision units is **$`\sqrt6\,\delta/\sigma`$**. This is a two-coordinate application of [classical optimal discrimination design](REFERENCES.md#design-and-testing).
 
 * Any one choice of $b$ gives a competing path on the whole grid. Its worst discrepancy times $\sqrt6/\sigma$ is an upper bound.
 * At the minimum, zero lies in the convex hull of the gradients of the largest squared discrepancies. Otherwise a direction decreasing them all would reduce the maximum. A minimizer exists by restricting to the space of fitted vectors on the grid. This is a closed finite-dimensional space.
@@ -75,11 +75,11 @@ For the revised second example, one such allocation gives 0.6355147 mas before d
 
 The upper bound still holds if later dates and precision depend on measurements already received. Assume independent Gaussian errors, a fixed available grid, a finite sequence of measurements and six precision units on **every** history. The schedule itself must follow the same rule under both explanations. No extra observations or information from whether a measurement is delivered.
 
-Fix the true path and one particular competing ordinary path. At step $i$, whiten the conditional errors using the chosen precision. Let $v_i$ be the resulting vector difference between the two means, known given previous readings. If $\sum\|v_i\|^2\le D^2$ on every history, add one extra independent Gaussian coordinate whose standardized mean difference is the square root of the remaining allowance. This can only help a test. With the extra coordinate the sum equals $D^2$ exactly.
+Fix the true path and one particular competing ordinary path. At step $i$, whiten the conditional errors using the chosen precision. Let $v_i$ be the resulting vector difference between the two means, known given previous readings. If $`\sum\|v_i\|^2\le D^2`$ on every history, add one extra independent Gaussian coordinate whose standardized mean difference is the square root of the remaining allowance. This can only help a test. With the extra coordinate the sum equals $D^2$ exactly.
 
-The log likelihood ratio now has the form $\sum v_i^T\epsilon_i\pm D^2/2$, where the $\epsilon_i$ are standard normal innovations under the respective explanations. Its random term has distribution $N(0,D^2)$. To see this, multiply each conditional characteristic function by $\exp(u^2\|v_i\|^2/2)$ at argument $u$. Each adjusted factor has conditional expectation one, and the total adjustment is deterministic. The usual Gaussian likelihood ratio bound follows. A variable stopping time with a fixed maximum can be padded by zero steps.
+The log likelihood ratio now has the form $\sum v_i^T\epsilon_i\pm D^2/2$, where the $\epsilon_i$ are standard normal innovations under the respective explanations. Its random term has distribution $N(0,D^2)$. To see this, multiply each conditional characteristic function by $`\exp(u^2\|v_i\|^2/2)`$ at argument $u$. Each adjusted factor has conditional expectation one, and the total adjustment is deterministic. The usual Gaussian likelihood ratio bound follows. A variable stopping time with a fixed maximum can be padded by zero steps.
 
-Take $D=\sqrt6\,\delta/\sigma$ and the best uniform competing path. This gives the same ceiling even with feedback. Related arguments appear in [adaptive Gaussian composition](REFERENCES.md#design-and-testing). This result depends on a **known** displacement template and an ordinary linear rival. Unknown companions can change [what the same positions mean](MASSES.md).
+Take $`D=\sqrt6\,\delta/\sigma`$ and the best uniform competing path. This gives the same ceiling even with feedback. Related arguments appear in [adaptive Gaussian composition](REFERENCES.md#design-and-testing). This result depends on a **known** displacement template and an ordinary linear rival. Unknown companions can change [what the same positions mean](MASSES.md).
 
 ## A retrospective check on real forecasts
 

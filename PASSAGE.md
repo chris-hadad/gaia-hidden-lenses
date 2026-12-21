@@ -86,18 +86,18 @@ For each $x$, evaluate the appropriate expression. The greatest positive value o
 
 Use the maximizing intermediate time together with the endpoints. Divide the signed weights by the sum of their absolute values. Allocate observing time in proportion to their **absolute** values. For example, clean data favour the geometric mean $\sqrt{PQ}$ in image coordinates, where $S'=m$. That puts the middle visit at an unlensed separation of **866.34 mas**.
 
-For the half-solar-mass example, the optimal worst-case distance between the explanations is exactly $\sqrt{N}\,\delta/\sigma$. The result extends to other endpoints whenever the comparison line constructed below stays positive and increasing. At 0, 50, 100 and 150 ppm under the ordered rule, $\delta$ is 0.07244, 0.05124, 0.03093 and 0.01139 mas, respectively.
+For the half-solar-mass example, the optimal worst-case distance between the explanations is exactly $`\sqrt{N}\,\delta/\sigma`$. The result extends to other endpoints whenever the comparison line constructed below stays positive and increasing. At 0, 50, 100 and 150 ppm under the ordered rule, $\delta$ is 0.07244, 0.05124, 0.03093 and 0.01139 mas, respectively.
 
 ### Why the three measurements suffice
 
 In the free case apply the first weight vector to the measured positions. Its mean on a straight path is at most zero since the middle retention is at least $u$ and the other two are at most one. The smallest signal mean is $u C-S/u$. In the ordered case use the inequality proved above. Normalizing gives the two table entries. Allocating precision as stated makes the standard deviation of the normalized contrast $\sigma/\sqrt N$.
 
-For the matching upper bound, we can construct a *single pair* whose measured positions are everywhere within $\delta$. No fixed measurement schedule can then separate those means by more than $\sqrt{N}\,\delta/\sigma$ in Gaussian distance.
+For the matching upper bound, we can construct a *single pair* whose measured positions are everywhere within $\delta$. No fixed measurement schedule can then separate those means by more than $`\sqrt{N}\,\delta/\sigma`$ in Gaussian distance.
 
 * With free leakage put $T=u C-\delta$. At every point $u S-T\le\delta$ and $u T-S\le\delta$. Reduce whichever path is higher until the measured positions match or its retained fraction reaches $u$.
 * With ordered leakage take the line through $P-\delta/u$ and $Q-\delta$. At every point $uT-S\le\delta$ by the definition of $\delta$. Up to a maximizing interior point use $v=u$ and $g=\min(1,(uT+\delta)/S)$. From there on use $g=1$ and $v=\max(u,(S-\delta)/T)$. The two pieces meet because $uT-S=\delta$ at the maximizer. Each gives a discrepancy of at most $\delta$. To see the ordering, the derivative of $(uT+\delta)/S$ has numerator $uT'S-(uT+\delta)S'$, decreasing by strict convexity. The ratio starts at $u$ and reaches at least one by the switch. Its clipped version cannot decrease before that point. The derivative of $(S-\delta)/T$ has increasing numerator $S'T-(S-\delta)T'$. The ratio starts at or below $u$ at the switch and ends at one. Its clipped version cannot decrease afterward.
 
-These formulas apply below the corresponding exact-copy threshold. Above it, use the copy at the threshold. The closest pair bounds every test of the stated false alarm probability by the Gaussian likelihood-ratio bound for those two means. The contrast attains it. If $\alpha$ is the one-sided false alarm probability, optimal worst-case power is $\Phi(\sqrt N\,\delta/\sigma-\Phi^{-1}(1-\alpha))$ with randomization allowed. The [program](checks/passage.py) verifies the two mixtures, ordering, contacts and zero-contrast line.
+These formulas apply below the corresponding exact-copy threshold. Above it, use the copy at the threshold. The closest pair bounds every test of the stated false alarm probability by the Gaussian likelihood-ratio bound for those two means. The contrast attains it. If $\alpha$ is the one-sided false alarm probability, optimal worst-case power is $`\Phi(\sqrt N\,\delta/\sigma-\Phi^{-1}(1-\alpha))`$ with randomization allowed. The [program](checks/passage.py) verifies the two mixtures, ordering, contacts and zero-contrast line.
 
 ## What the calculation leaves open
 

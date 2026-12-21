@@ -12,7 +12,7 @@ Here are two ways a measurement could be ambiguous. The first requires **two sta
 
 ## One point lens or two variable stars
 
-In the frame of the unlensed source, let $\mathbf u=(\tau,u_0)$ be the vector from lens to source in Einstein radii. Time $\tau$ is measured from closest approach in crossing times. Write $s=\|\mathbf u\|^2$ and $r$ for the angular Einstein radius. A dark point lens produces total light $A$ in units of the original source and a shift $\boldsymbol\delta$ of the unresolved centre of light.
+In the frame of the unlensed source, let $\mathbf u=(\tau,u_0)$ be the vector from lens to source in Einstein radii. Time $\tau$ is measured from closest approach in crossing times. Write $`s=\|\mathbf u\|^2`$ and $r$ for the angular Einstein radius. A dark point lens produces total light $A$ in units of the original source and a shift $\boldsymbol\delta$ of the unresolved centre of light.
 
 $$
 A=\frac{s+2}{\sqrt{s(s+4)}},\qquad
@@ -48,24 +48,24 @@ There is a second difficulty even with the target brightness known exactly. Supp
 
 Let $L$ be the distribution of the [two image offsets](COMPONENT.md) at $u=1$, with their fluxes divided by $A$. Denote its mean by $\delta$, variance by $V$, and set $h=\delta/2$. Let $B$ be a centred unit density. Use the following two candidate instrument responses, before applying the lens.
 
-$$
+```math
 K_1(x)=B(x+h)+H(x),\qquad
 K_0(x)=\int B(x+h-y)\,dL(y)-H(x).
-$$
+```
 
 Choose $H$ supported outside $|x|\le600$ mas, with integral zero and first and second raw moments $h,V/2$. Then both responses are centred and normalized with the same variance $\mathrm{Var}(B)+h^2+V/2$. Every image offset has magnitude less than 7 mas, so for $|x|\le520$ mas both $H(x)$ and $H(x-y)$ vanish. Consequently $K_1*L=K_0$ pointwise on that interval. Every integrated bin there agrees. The same background and unchanged neighbouring light can be added in both scenes.
 
 Here is an explicit choice that keeps both kernels positive. Use normalized Moffat densities proportional to $(1+x^2/b^2)^{-\beta}$. Take $B$ to be a mixture with weight $79/80$ at $(b,\beta)=(105,4.5)$ and weight $1/80$ at $(600,2)$. Call the second density $g$. Define
 
-$$
+```math
 E_d(x)=g(x)\left[\frac{x^2-d^2}{600^2+x^2}\right]_+^2.
-$$
+```
 
 Let $m_j,n_j$ be the integrals against $|x|^j$ of $E_{600},E_{1200}$ respectively. Put $b_0=n_0/m_0$, $a=h/m_1$ and $c=V/[2(n_2-b_0m_2)]$. The denominator in the last expression is positive since the ratio $E_{1200}/E_{600}$ grows with $|x|$. Then
 
-$$
+```math
 H=a\,\mathrm{sgn}(x)E_{600}+c(E_{1200}-b_0E_{600}).
-$$
+```
 
 The required moments follow by symmetry. The [code](checks/window_alias.py) integrates the moments with the substitution $x=600\tan t$. Both final responses have variance about 6,319.42 mas². The integrated absolute size of the tail adjustment alone is at most 0.000397. The central profiles differ too.
 

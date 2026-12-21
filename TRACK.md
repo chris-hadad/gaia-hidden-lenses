@@ -75,19 +75,19 @@ $$
 
 Scale $g$ by $L/M$. The required fraction, before adding a constant, is
 
-$$
+```math
 \frac{rM}{2L\sqrt a}\{\cos\theta+\cos(\varphi-\theta)\},
 \qquad \varphi=2\arctan(t/\sqrt a).
-$$
+```
 
 The moving cosine reaches one. Its range increases until $\theta_c=2\arctan(1/x)$, when it first reaches minus one as well. On $[0,\theta_c]$ the quantity $x\cos\theta+\sin\theta$ is at least $x$, its value at both endpoints. Thus the product of the range and $M$ on that interval is least at zero. On $[\theta_c,\pi/2]$ the range stays at two and $M$ is least at $\pi/2$.
 
 We need only the two endpoint constructions. The minimum half-range is
 
-$$
+```math
 H=\frac{r}{2L\sqrt a}
 \min\left\{\frac{x^2}{1+x^2}\sqrt{x^2+k},\ \sqrt{1+kx^2}\right\}.
-$$
+```
 
 The first choice has the fraction peak at closest approach. The second has it cross halfway there. Either can win for different intervals and impact parameters. The [numerical checks](checks/test_exchange.py) compute extrema by differentiating the original fractions. The [arithmetic checks](checks/exchange.py) compare polynomial coefficients exactly.
 
@@ -110,7 +110,7 @@ The bound is attainable when both spectra can be placed symmetrically about the 
 
 ### What if the observer moves?
 
-For a finite check, let every stellar track be a constant plus a velocity times $t$ plus a scalar multiple of one known two-coordinate parallax factor $P(t)$. Take $n$ in the same five-dimensional space $V$, with $D=2+\|n\|^2$. For $N$ complete vector measurements let $S$ have columns $1,t,t^2,P_x,P_y,tP_x,tP_y$, and let $K$ represent $g\mapsto\det(n,g)$ on $V$.
+For a finite check, let every stellar track be a constant plus a velocity times $t$ plus a scalar multiple of one known two-coordinate parallax factor $P(t)$. Take $n$ in the same five-dimensional space $V$, with $`D=2+\|n\|^2`$. For $N$ complete vector measurements let $S$ have columns $1,t,t^2,P_x,P_y,tP_x,tP_y$, and let $K$ represent $g\mapsto\det(n,g)$ on $V$.
 
 If $S$ has rank seven and $[\mathrm{diag}(D)S,K]$ has rank eleven, every exact pair has **both positions proportional to $n$**, with constant multipliers. Indeed determinants of any two stellar tracks are in the span of $S$ since $\det(P,P)=0$. The kernel of $K$ contains $n$, so its rank is at most four. The rank assumptions force rank four and disjoint column spaces for the two blocks. The determinant identity above forces $\det(n,g)=0$, so $g$ is a constant multiple of $n$. This multiple is nonzero, since $rn/D$ in $V$ would put all of $K$ in the first block’s span. Now $\det(b,g)=0$ gives the same proportionality for $b$.
 

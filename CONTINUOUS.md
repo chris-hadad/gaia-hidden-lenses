@@ -27,7 +27,7 @@ Consequently $f(t)\to0$ as $t\to+\infty$ implies $f$ vanishes identically. At an
 
 ### Step 1. The light determines a common dimensionless distance
 
-Write $r=S-L$ and $z=\|r\|^2/\theta^2$ in each model. The square of the brightness equals the squared baseline times
+Write $r=S-L$ and $`z=\|r\|^2/\theta^2`$ in each model. The square of the brightness equals the squared baseline times
 
 $$
  1+\frac{4}{z(z+4)} .
@@ -39,9 +39,9 @@ Cross-multiply the two models' denominators. The result is an equality of real-a
 
 Set $k=1/(z+2)$. Equal measured positions mean
 
-$$
+```math
  s\cdot(S_1-S_2)=-k\,s\cdot(r_1-r_2).
-$$
+```
 
 This analytic equality again extends to all times. The right side tends to zero, since $k$ decays quadratically while the separation grows at most linearly. By the fact above, the left side vanishes identically. In particular the projected secular velocities of the sources agree. The scan spans the plane, so the source velocities are equal.
 
@@ -49,13 +49,13 @@ Since $k>0$, the relative scan projections agree too. Subtract to obtain equal *
 
 ### Step 3. The reflected path cannot stay reflected
 
-The two relative velocities of the lines now equal the same nonzero vector $V$. The common limit of $z/t^2$ is $\|V\|^2/\theta^2$, so $\theta$ is the same in both models. Thus the vectors $r_1,r_2$ have equal lengths and equal scan projections.
+The two relative velocities of the lines now equal the same nonzero vector $V$. The common limit of $z/t^2$ is $`\|V\|^2/\theta^2`$, so $\theta$ is the same in both models. Thus the vectors $r_1,r_2$ have equal lengths and equal scan projections.
 
 For the perpendicular direction $n$, obtained by turning $s$ by a quarter turn, we have
 
-$$
+```math
  [n\cdot(r_1-r_2)]\, [n\cdot(r_1+r_2)]=0 .
-$$
+```
 
 One analytic factor must vanish identically. If it were the second, division by $t$ and recurrence would imply $n\cdot V=0$ for all times. That is impossible because the perpendicular directions span the plane. Hence the first factor vanishes, the two relative tracks agree, and so do the full source tracks. Finally $M=\theta^2/[8.144(\pi_L-\pi_S)]$ gives the assertion about mass.
 

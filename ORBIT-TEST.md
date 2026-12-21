@@ -36,11 +36,11 @@ Try a numerical inverse $M$ and a numerical solution $C_0$. The following check 
 
 For the map $C\mapsto C-ME(C)$, a sufficient Lipschitz constant is
 
-$$
+```math
  q=\|I-MA\|_\infty+\|M\|_\infty\,\frac{\sqrt2 a}{2r_*^2}.
-$$
+```
 
-Indeed the last two columns give a change at most $\sqrt2$ times the matrix change, and $\|Dh\|\le a/r_*^2$. If $q<1$ and $\|ME(C_0)\|<(1-q)e$, the map contracts the closed ball into itself. The matrix $M$ is invertible because $\|I-MA\|_\infty<1$. The fixed point therefore solves the original equations. At the solution the lighter separation exceeds the heavier one because the required correction points outward. This is why checking the heavier separation on the whole ball suffices.
+Indeed the last two columns give a change at most $\sqrt2$ times the matrix change, and $`\|Dh\|\le a/r_*^2`$. If $q<1$ and $`\|ME(C_0)\|\lt(1-q)e`$, the map contracts the closed ball into itself. The matrix $M$ is invertible because $`\|I-MA\|_\infty\lt1`$. The fixed point therefore solves the original equations. At the solution the lighter separation exceeds the heavier one because the required correction points outward. This is why checking the heavier separation on the whole ball suffices.
 
 ## Ruling out equality across a range of periods
 
@@ -50,29 +50,29 @@ $$
  S_i=\tfrac12 h(d_i),\qquad J_i=I+\tfrac12 Dh(d_i).
 $$
 
-If equality holds, then $S_i=b+vt_i+V_i-J_i U_i+\eta_i$. For a rectangle of possible frequencies let $R_g$ be the **largest** possible heavy-model orbit radius there. With $m_i=\|d_i\|-R_g>0$,
+If equality holds, then $S_i=b+vt_i+V_i-J_i U_i+\eta_i$. For a rectangle of possible frequencies let $R_g$ be the **largest** possible heavy-model orbit radius there. With $`m_i=\|d_i\|-R_g>0`$,
 
-$$
+```math
  \|\eta_i\|\le 2aR_g^2/m_i^3 .
-$$
+```
 
 To check the remainder, put $h(x)=k(r)x$, $k=(\sqrt{1+4a/r^2}-1)/2$ and $n=x/r$. Then $Dh=kI+rk' nn^T$. In a unit direction, the derivative of $nn^T$ has operator norm at most $1/r$. Use $|k'|\le2a/r^3$ and $|(rk')'|\le4a/r^3$ to bound the second derivative of $h$ by $8a/r^3$. Taylor's factor of one half and the mass factor of one half give the displayed bound.
 
 Choose six two-vectors $w_i$ with $\sum w_i=\sum t_i w_i=0$. Denote by $B_f$ the sampled two-column sine and cosine matrix and by $Jw$ the rows $J_i^T w_i$. For fixed frequencies a necessary inequality is
 
-$$
+```math
  \left|\sum_i w_i^T S_i\right|
  \le R(f)\|B_f^T w\|_*+R(g)\|B_g^T Jw\|_*
  +\sum_i\|w_i\|\,2aR_g^2/m_i^3 .
-$$
+```
 
 The star denotes the sum of singular values. This follows by taking the inner product of the six equations with $w$, eliminating the line, then using the duality between operator and nuclear norms. Any strict violation excludes the two frequencies. Different rectangles can use different directions.
 
 For a whole interval of half-width $s$ around $f_0$, rephase the basis at an arbitrary common time $c$. Bound the first nuclear norm by the larger of the two endpoint values of the **linearized** matrix $B_{f_0}^Tw\pm s B'_{f_0}{}^Tw$, plus
 
-$$
+```math
  2\pi^2s^2\sum_i(t_i-c)^2\|w_i\|.
-$$
+```
 
 The endpoint maximum follows from convexity. The remainder follows from the norm of the second derivative of each circular basis vector and the nuclear norm of a rank-one matrix. Use the same calculation with the second frequency and $Jw$, and the largest radius caps on the rectangle. Subdivide rectangles that are not yet excluded. This includes equal frequencies, arbitrarily close frequencies and the ends of the allowed ranges.
 

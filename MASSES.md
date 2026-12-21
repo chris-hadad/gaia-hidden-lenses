@@ -14,7 +14,7 @@ The foreground follows the same motion in both explanations. The background star
 
 ## The measurement
 
-Assume that both angular coordinates of the **brighter lensed image relative to the foreground star** can be measured. The foreground lies at the origin at each observation. Let $d$ point from it toward the unlensed source and let $r=\|d\|>0$. Write $\pi_L,\pi_S$ for foreground and background parallaxes in mas, $M$ for lens mass in solar units, and $a=8.144M(\pi_L-\pi_S)>0$ in mas squared. We use the usual [point-lens equation](REFERENCES.md#forecasts-and-orbital-calculations).
+Assume that both angular coordinates of the **brighter lensed image relative to the foreground star** can be measured. The foreground lies at the origin at each observation. Let $d$ point from it toward the unlensed source and let $`r=\|d\|>0`$. Write $\pi_L,\pi_S$ for foreground and background parallaxes in mas, $M$ for lens mass in solar units, and $a=8.144M(\pi_L-\pi_S)>0$ in mas squared. We use the usual [point-lens equation](REFERENCES.md#forecasts-and-orbital-calculations).
 
 $$
  y=F_a(d)=d+f_a(d),\qquad
@@ -23,9 +23,9 @@ $$
 
 At a given $y$, the **inverse** is particularly simple,
 
-$$
+```math
  d=y-\frac{a}{\|y\|^2}y.
-$$
+```
 
 It follows that for $0<\lambda\le1$,
 
@@ -86,14 +86,14 @@ $$
 
 The constant term does not contribute. Consequently the two recovered orbit radii are at most $(\sqrt2+4)B$ for $V$ and $(\sqrt2+4/\sqrt3)B$ for $U$. The latter is the norm bound for the linear update from six right sides to the next six values of $U$.
 
-Keep $\|U(t_j)\|\le3$ mas. Every point on every segment connecting two such choices is at least 157 mas from the foreground. The deflection length is at most $a/157$ there. Its derivative has operator norm at most $a/157^2$, obtained by differentiating in the radial and transverse directions. For $\lambda$ between .5 and 1 this gives
+Keep $`\|U(t_j)\|\le3`$ mas. Every point on every segment connecting two such choices is at least 157 mas from the foreground. The deflection length is at most $a/157$ there. Its derivative has operator norm at most $a/157^2$, obtained by differentiating in the radial and transverse directions. For $\lambda$ between .5 and 1 this gives
 
-$$
+```math
  B\le\frac{195.456}{2\cdot157},\qquad
- \|U_{\rm next}\|_{\max}<2.33\ \text{mas},\qquad
+ \|U_{\rm next}\|_{\max}\lt2.33\ \text{mas},\qquad
  \text{contraction factor}\le
- \left(\sqrt2+\frac4{\sqrt3}\right)\frac{195.456}{2\cdot157^2}<.015 .
-$$
+ \left(\sqrt2+\frac4{\sqrt3}\right)\frac{195.456}{2\cdot157^2}\lt.015 .
+```
 
 The update stays inside the ball and is a contraction. Its fixed point solves (1) exactly. The small printed difference in the replay comes from numerical rounding. A separate construction is made for each mass ratio. This does not give a single set of six measured points compatible with every mass ratio at once.
 
@@ -143,22 +143,22 @@ Keep the numerical reference path and relative parallax but change the source pa
 
 Remove just the constant and linear terms from the six displacements $f_a(d_j)$ and take the Euclidean norm. Half of this is **.4369 mas**. For (1) to hold, this quantity could not exceed
 
-$$
- \sqrt6\,\rho_{\max}\left(2+\frac{a}{2\cdot150^2}\right)<.17\ \text{mas}.
-$$
+```math
+ \sqrt6\,\rho_{\max}\left(2+\frac{a}{2\cdot150^2}\right)\lt.17\ \text{mas}.
+```
 
 The two orbits contribute at most the first term by the triangle inequality. The change of deflection along the small source orbit contributes the derivative term. Thus **no such copy** exists for these inputs and the specified restrictions. Other periods, eccentricity, free distances, extra light or a different reference trajectory are separate possibilities.
 
 ## How else could an observer tell?
 
-**Brightness.** Even when the positions agree, the brighter-image magnification at $y$ equals $1/(1-a^2/\|y\|^4)$. Stable, calibrated light could distinguish the models. In this example a change of just **6.31 parts per million** either way in each source's light about its own unknown baseline can also make the six brighter-image fluxes coincide. If $R$ is the largest divided by the smallest ratio of the two magnifications across the visits, the required fractional half-range is $(\sqrt R-1)/(\sqrt R+1)$. Each source can vary by a factor $(1+p)/(1-p)$ across visits, giving the squared factor for their ratio. This condition suffices by centring the ratio on its geometric mean. It assumes brightness can vary freely within the bound.
+**Brightness.** Even when the positions agree, the brighter-image magnification at $y$ equals $`1/(1-a^2/\|y\|^4)`$. Stable, calibrated light could distinguish the models. In this example a change of just **6.31 parts per million** either way in each source's light about its own unknown baseline can also make the six brighter-image fluxes coincide. If $R$ is the largest divided by the smallest ratio of the two magnifications across the visits, the required fractional half-range is $(\sqrt R-1)/(\sqrt R+1)$. Each source can vary by a factor $(1+p)/(1-p)$ across visits, giving the squared factor for their ratio. This condition suffices by centring the ratio on its geometric mean. It assumes brightness can vary freely within the bound.
 
-**A second viewpoint.** Two simultaneous, independently registered positions can cancel the unknown instantaneous source location. Write $B$ for the known projected observer displacement in astronomical units, signed so that the change in unlensed separation is $(\pi_L-\pi_S)B$. Define $G(y)=y/\|y\|^2$ and let $\Delta$ mean second minus first. The inverse equation gives
+**A second viewpoint.** Two simultaneous, independently registered positions can cancel the unknown instantaneous source location. Write $B$ for the known projected observer displacement in astronomical units, signed so that the change in unlensed separation is $(\pi_L-\pi_S)B$. Define $`G(y)=y/\|y\|^2`$ and let $\Delta$ mean second minus first. The inverse equation gives
 
-$$
+```math
  \Delta y=(\pi_L-\pi_S)B+a\,\Delta G,\qquad
  M=\frac{\det(B,\Delta y)}{8.144\det(\Delta y,\Delta G)}.
-$$
+```
 
 This ideal mass formula needs a nonsingular geometry and the brighter image identified in both frames at the same effective stellar time. Parallel image vectors or equal image radii make the denominator zero. A small observer separation can make it too small to measure. Independent information on the companion or the unlensed trajectory can be more valuable.
 

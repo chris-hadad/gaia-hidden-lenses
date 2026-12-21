@@ -14,9 +14,9 @@ A foreground object, the **lens**, bends the light of a more distant **source**.
 
 Write the apparent positions of the unlensed source and the foreground lens as $S$ and $L$. Use milliarcseconds (mas) for angles, solar masses for mass and astronomical units (au) for the observer's position. Let $\pi_S$ and $\pi_L$ be the parallaxes, with $\pi_L>\pi_S>0$. A larger parallax means a nearer object. Put
 
-$$
+```math
  \theta^2=8.144 M(\pi_L-\pi_S),\qquad r=S-L,\qquad z=\|r\|^2/\theta^2 .
-$$
+```
 
 For a single point lens of mass $M$, the magnification and unresolved light centre are
 
@@ -49,10 +49,10 @@ The required semimajor axis is now $0.25/(0.25+0.50)=1/3$ au in **each** system.
 
 Here are the inputs to reproduce the example. The observer travels on a one-year orbit with eccentricity $e=0.0167$. Define
 
-$$
+```math
  Y=\tfrac12\sqrt{1-e^2},\quad Z=\sqrt{3}\,Y,\quad
  R=(\cos\phi-e,Y\sin\phi),\quad R_z=Z\sin\phi.
-$$
+```
 
 The positive depth coordinate points away from us toward the star. Measure time in years. The observer anomaly satisfies $\phi-e\sin\phi=2\pi t$. For a fixed source direction in the distant-source approximation the barycentric arrival time is $t_B=t+R_z/c$, where $c$ is the speed of light in au per year. With $k=2\pi/c$ and $h=e-kZ$,
 

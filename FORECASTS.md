@@ -27,9 +27,9 @@ For all 823 rows with missing parallax, the two motion entries equal the two col
 
 **Radius check.** With parallaxes in mas and mass in solar masses, set
 
-$$
+```math
  a = \theta_E^2 = (2.854062733172987)^2\, M (\pi_L-\pi_S).
-$$
+```
 
 We used the coefficient in the authors’ [published software](https://github.com/jkluter/amlensing/blob/12b092ac7fa73e6be39e68e39a1498a29eb4210a/src/microlensing.py#L4-L18). Rule R recovers **every** listed Einstein radius to better than seven parts in one hundred million in relative terms. That is an arithmetic agreement, far more precise than the estimated masses.
 
@@ -56,7 +56,7 @@ The rule changes only $a$. If a revised $a$ is zero or negative, the adopted dis
 | Unchanged | 3,217 | 0 | 0 | 0 |
 | **Total** | **4,838** | **263** | **128** | **101** |
 
-**Why the third comparison is possible without trusting the separation.** Let $r=a_G/a_R$ lie between zero and one. The identity $h=2a/(\sqrt{D^2+4a}+D)$ bounds the ratio below by $r$. Writing $h=\sqrt{a}\,h(1,D/\sqrt{a})$ and using that $h(1,x)$ decreases bounds it above by $\sqrt r$. Therefore
+**Why the third comparison is possible without trusting the separation.** Let $r=a_G/a_R$ lie between zero and one. The identity $h=2a/(\sqrt{D^2+4a}+D)$ bounds the ratio below by $r$. Writing $`h=\sqrt{a}\,h(1,D/\sqrt{a})`$ and using that $h(1,x)$ decreases bounds it above by $\sqrt r$. Therefore
 
 $$
  r\le h(a_G,D)/h(a_R,D)\le\sqrt r .

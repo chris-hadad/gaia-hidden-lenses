@@ -123,13 +123,13 @@ The last expectation looks like another difficult integral. We can bound it by t
 
 For $h=bd/q>0$, take a small $\epsilon>0$ and set $r=\sqrt{2\ln(T/(\epsilon h))}$ when $T>\epsilon h$. A likelihood above $\epsilon h$ places the residual vector inside a ball of radius $r$. The region of the three parameters has volume at most
 
-$$
+```math
  \frac{4\pi r^3}{3\sqrt{\det(A^T A)}\,\|g_\perp\|},
-$$
+```
 
 where $g_\perp$ is the part of $g$ perpendicular to the two offset columns. This follows from the determinant for the three columns, with any mismatch perpendicular to their span making the allowed ball smaller.
 
-The offset columns are zero on the light rows. On the allowed region, $F\|g_\perp\|\ge Y-r$ by the triangle inequality on those rows. The offset prior density is bounded by $1/(2\pi\sigma^2)$ and the rate density by $c/F$, independently at fixed other parameters. Thus for $Y>r$, the chance under the binary prior of landing inside the allowed region is at most
+The offset columns are zero on the light rows. On the allowed region, $`F\|g_\perp\|\ge Y-r`$ by the triangle inequality on those rows. The offset prior density is bounded by $1/(2\pi\sigma^2)$ and the rate density by $c/F$, independently at fixed other parameters. Thus for $Y>r$, the chance under the binary prior of landing inside the allowed region is at most
 
 $$
  C=\min\left(1,\frac{2cr^3}{3\sigma^2\sqrt{\det(A^T A)}(Y-r)}\right).
