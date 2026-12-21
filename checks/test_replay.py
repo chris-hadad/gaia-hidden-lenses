@@ -67,6 +67,26 @@ class Study(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_page(page + "https:", records())
 
+    def test_display_rounding(self):
+        page = (ROOT / "nights.html").read_text(encoding="utf-8")
+        p = records()
+        canonical = verify_page(page, p)
+        # An independently evaluated entry falls on the other side of a decimal tie.
+        k = DAYS.index(-28)
+        p[k][1] = 0.41644965746155904
+        self.assertNotEqual(round(p[k][1], 9), canonical[k][1])
+        self.assertEqual(verify_page(page, p), canonical)
+        for value in (canonical[k][1] + 2e-9, math.nan):
+            p[k][1] = value
+            with self.assertRaisesRegex(ValueError, "nightly values differ"):
+                verify_page(page, p)
+        p[k][1] = canonical[k][1]
+        p[k][0] += 1
+        with self.assertRaisesRegex(ValueError, "wrong date"):
+            verify_page(page, p)
+        with self.assertRaisesRegex(ValueError, "different plotted data"):
+            verify_page(page.replace("0.416449658", "0.416449657"), records())
+
 
 @unittest.skipUnless(FULL, "add --full to check the numerical extension")
 class Extension(unittest.TestCase):

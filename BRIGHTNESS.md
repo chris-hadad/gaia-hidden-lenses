@@ -23,6 +23,25 @@ count as evidence for a different path. This is a failure of
 one fixed rule. An observer told the new brightness could
 recalculate the rule.
 
+## A clock error and a missing night
+
+Two [additional sensitivity checks](checks/timing_loss.py)
+also use the three-orbit problem. In each, the rule remains
+tuned to the original signals.
+
+* Move all actual exposure centers **15 seconds earlier**,
+  keeping the nominal filter clock. The calculated false-alarm
+  probability exceeds .01012 and power under A drops below .79845.
+* Suppose the first listed date, −56, is known to be unavailable.
+  Start A at −54 and append −44 at the end of its list. Use the
+  correct models for those nights but the same score updates and
+  thresholds. False alarms exceed .01040 and power under A
+  falls below .76315.
+
+These are numerical checks on the fixed procedure, not new
+thresholds for other calendars. They do not rule out a different
+rule after removing a night or correcting the clock.
+
 ## A six-night rule for a brightness floor
 
 Suppose each night's true flux is at least the reference

@@ -25,8 +25,8 @@ def short():
         len(rows) == 43 and all(isfinite(t) for row in rows for t in row),
         "nightly values",
     )
-    check(read("nights.svg") == svg(rows), "figure drift")
-    verify_page(read("nights.html"), rows)
+    display = verify_page(read("nights.html"), rows)
+    check(read("nights.svg") == svg(display), "figure drift")
     print("Reconstructed 43 nights. Figure and calendar data match.")
     print("Fixed seven, upper %.6f" % result["seven"]["maximum"])
     print("Fixed eight, lower %.6f" % min(result["eight"]["lower"]))
@@ -39,6 +39,7 @@ def extended():
     from orbit_enclosure import run as enclose
     from adaptive_bound import run
     from mismatch import run as dim
+    from timing_loss import run as timing
 
     box = enclose()
     check(box["maximum_bound"] < 4e-10 and box["dates"] == 43, "input check")
@@ -57,6 +58,11 @@ def extended():
         "For 0.01 mag less light, false alarm at least %.8f, powers at most %.8f and %.8f"
         % (other[0][0], other[1][1], other[2][1])
     )
+    for name, case in timing().items():
+        print(
+            "%s control, false alarm at least %.8f, power under A at most %.8f"
+            % (name, case[0][0], case[1][1])
+        )
 
 
 if __name__ == "__main__":

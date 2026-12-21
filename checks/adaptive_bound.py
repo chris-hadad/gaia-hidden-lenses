@@ -15,9 +15,15 @@ def terminal(n):
     return ((grid[:, None] >= 31) | (grid[None, :] >= 26)).astype(np.int64) * VALUE
 
 
-def probabilities(rows, extra=None):
+def probabilities(rows, extra=None, choices=ARM):
     """Backward assessment of one deterministic score policy. Exit from the box is a refusal."""
     g = np.arange(-N, N + 1)
+    check(
+        tuple(map(len, choices)) == (5, 4)
+        and len(set(choices[0] + choices[1])) == 9
+        and set(choices[0] + choices[1]).issubset(DAYS),
+        "date policy",
+    )
     choose_a = g[:, None] >= g[None, :]
     end = terminal(N)
     result = []
@@ -29,7 +35,7 @@ def probabilities(rows, extra=None):
                 False,
                 (0.0, 0.0) if extra is None else extra[day][truth],
             )
-            for arm in ARM
+            for arm in choices
             for day in arm
         }
         # i = number of observations already taken on the first arm. Date one always uses A.
@@ -37,11 +43,11 @@ def probabilities(rows, extra=None):
         for k in range(4, 0, -1):
             prev = {}
             for i in range(1, k + 1):
-                x = correlate(values[i + 1], kernels[ARM[0][i]])
-                y = correlate(values[i], kernels[ARM[1][k - i]])
+                x = correlate(values[i + 1], kernels[choices[0][i]])
+                y = correlate(values[i], kernels[choices[1][k - i]])
                 prev[i] = np.where(choose_a, x, y)
             values = prev
-        first = correlate(values[1], kernels[ARM[0][0]])
+        first = correlate(values[1], kernels[choices[0][0]])
         v = int(first[N, N]) / VALUE
         result.append([v - 5 * ERROR, v + 5 * ERROR])
     return result

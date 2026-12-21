@@ -1,36 +1,52 @@
 """Build the figure and check the plotted values against the pixel model."""
 
+from hashlib import sha256
 import json
 from pathlib import Path
-from math import sqrt
+from math import isfinite, sqrt
 
 from three_orbits import DAYS, check, measurements
 
 ROOT = Path(__file__).resolve().parents[1]
 MIXED = {-56, -54, -52, -48, -2, 2, 4, 6}
+DISPLAY_PIN = "575025211e96462118748bd17c5f1eb7c8c906ad77c63397776ddcfe1778adba"
+TOLERANCE = 1.5e-9
 
 
 def records():
-    return [
-        [d, round(a, 9), round(b, 9), round(c, 9)]
-        for d, (a, b, c) in zip(DAYS, measurements())
-    ]
-
-
-def values(rows):
-    return json.dumps(rows, separators=(",", ":"))
+    return [[d, a, b, c] for d, (a, b, c) in zip(DAYS, measurements(), strict=True)]
 
 
 def verify_page(page, rows):
-    token = "const nights = " + values(rows) + ";"
+    prefix = "const nights = "
     check(
-        page.count(token) == 1 and page.count("const nights =") == 1,
+        page.count(prefix) == 1 and page.count("const nights =") == 1,
         "different plotted data",
     )
+    token, end, _ = page.split(prefix, 1)[1].partition(";")
+    check(
+        end and sha256(token.encode("utf-8")).hexdigest() == DISPLAY_PIN,
+        "different plotted data",
+    )
+    original = json.loads(token)
+    check(len(original) == len(rows) == 43, "incomplete calendar")
+    for day, expected, actual in zip(DAYS, original, rows, strict=True):
+        check(
+            len(expected) == len(actual) == 4 and expected[0] == actual[0] == day,
+            "wrong date",
+        )
+        check(
+            all(
+                isfinite(x) and abs(x - y) <= TOLERANCE
+                for x, y in zip(actual[1:], expected[1:], strict=True)
+            ),
+            "nightly values differ",
+        )
     check(
         "<script src" not in page and "https:" not in page and "http:" not in page,
         "offline page should be self-contained",
     )
+    return original
 
 
 def svg(rows):
@@ -96,4 +112,5 @@ def svg(rows):
 if __name__ == "__main__":
     import sys
 
-    sys.stdout.buffer.write(svg(records()).encode("utf-8"))
+    rows = verify_page((ROOT / "nights.html").read_text(encoding="utf-8"), records())
+    sys.stdout.buffer.write(svg(rows).encode("utf-8"))
