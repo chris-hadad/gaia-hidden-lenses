@@ -25,8 +25,9 @@ Here $R_E$ is the projected Earth position in au at reception. Allow a constant 
 
 * **Null, lighter lens.** Parallax amplitude 0.0995–0.1005. Any rotation, either impact sign.
 * **Target, heavier lens.** Parallax amplitude 0.0495–0.0505. Either sign and any rotation from −3.75° to +3.75°.
-* Each observer has an unknown source brightness from .5 to 1.5 reference units. Allow an unknown level, trend and the prescribed pointing terms, with coefficient norm at most 100 per instrument. Allow a further additive mean error up to .002 at each measurement, and clock errors up to two minutes. See [the full schedule and noise model](checks/two_views/README.md#the-instruments).
-* With probability .90 the assigned packet arrives, otherwise only a flag. Delivery is independent of the measurement, with the same probability whether one or both curves are requested. Inside a delivered packet the fixed masks still apply.
+* Each instrument has an unknown source brightness from .5 to 1.5 reference units. Allow an unknown level, trend and the prescribed pointing terms, with coefficient norm at most 100 per instrument. Allow a further additive mean error up to .002 at each measurement.
+* Clock uncertainty of up to two minutes applies to the predicted **sky signal** at each visit. Keep the measured pointing, roll and drift columns, visit masks and covariance fixed at their recorded values. An error in those columns would need its own bound.
+* One measurement-independent decision delivers the **whole requested packet** with probability .90, otherwise only a flag. This probability applies whether one or both curves are requested. Conditional on delivery the errors are jointly Gaussian with the [specified covariance](checks/two_views/README.md#the-instruments) and independent across bands.
 * The false alarm allowance is 1% for a hypothetical search over 1,000 assigned slots with three decisions per slot. Each decision gets $\alpha=.01/3000$, even for a rare geometry. No reduction for selecting only favorable results. No assumption of independence between decisions.
 
 We compare the minimum power a test can guarantee for this entire target family when it must protect every null. A **lower** bound exhibits a working test. For an **upper** bound one allowed pair of indistinguishable or nearly indistinguishable laws suffices.
@@ -74,7 +75,9 @@ The limiting target has negative sign and centre −3.5°. The smallest gap is a
 
 ## What an individual satellite cannot promise
 
-The physical systems for the two separate tests are in [the example file](checks/two_views/examples.json). They use constant trajectory offsets within .000499, positive source fluxes, fitted responses and additional per-report errors no greater than .001999. The masses, clock and source-orbit equations are the same as in the [physical model](RIVALS.md#the-source-clock). Each opponent has its own orbit. Their error norms include every retained measurement in that instrument.
+The physical systems for the two separate tests are in [the example file](checks/two_views/examples.json). They use constant trajectory offsets within .0005, positive source fluxes, fitted responses and additional per-report errors no greater than .001999. Each uses the [same equations](RIVALS.md#the-source-clock) with its own orbit. Their error norms include every retained measurement in that instrument.
+
+The K2 pair has q values **.099501 and .050499**, and the Spitzer pair **.099501 and .049501**, rounded to six decimals. Each pair belongs to the specified intervals. Its ceiling applies to a test required to work throughout those intervals. The same ceilings have not been established for exactly .10 versus .05.
 
 | Record | Null angle | Target angle | Source scales | Distance |
 |---|---:|---:|---:|---:|

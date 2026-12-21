@@ -15,7 +15,7 @@ P_{\rm best}=\Phi\bigl(d-\Phi^{-1}(1-\alpha)\bigr).
 
 The log likelihood ratio is a linear score. Standardized to have mean zero and variance one under the lighter lens, it has mean d and variance one under the heavier lens. Thresholding this score gives the most powerful test for the two named laws. This proves a ceiling for any test required to work against **all** rivals that include this pair. It assumes the noise model. A large d provides no guarantee against different rivals.
 
-The [files of predicted systems](checks/two_views/examples.json) and [replay](checks/two_views/viewcheck.py) contain actual numbers for checking these examples. Each system has a dark point lens with parallax .285 milliarcseconds and angular Einstein radius 1.6 milliarcseconds. The source parallaxes are .125 and .205 milliarcseconds. The mass in solar units is the radius in milliarcseconds divided by 8.144 times the dimensionless parallax q. Each source is a point emitter. We stipulate its brightness by band. A stellar population, extinction or independent spectrum could further restrict those choices.
+The [example file](checks/two_views/examples.json) and [replay](checks/two_views/viewcheck.py) give the systems and calculations. Each has a dark point lens with parallax .285 milliarcseconds and angular Einstein radius 1.6 milliarcseconds. Nine pairs use q = .10 and .05, giving source parallaxes .125 and .205 milliarcseconds. The two [individual satellite opponents](JOINT-LIGHT.md#what-an-individual-satellite-cannot-promise) use nearby values within intervals and have slightly different sources and masses. The mass in solar units is the angular radius in milliarcseconds divided by the product of 8.144 and q. Each source is a point emitter. Its brightness is specified by band. A stellar population, extinction or independent spectrum could further restrict those choices.
 
 ## A bright event with matching velocities
 
@@ -36,7 +36,7 @@ The primary orbits with a semimajor axis of .54673 au. The closest physical sepa
 | Ground light | 0 |
 | Light at the near-Earth scanner | .03182 |
 | One-dimensional sky positions | .00965 |
-| K2-like light, peak factors 79.845 and 78.739 | .02719 |
+| K2-like light, peak source magnifications 79.845 and 78.739 | .02719 |
 | Spitzer-like light on the later wing | .00618 |
 | Combined by summing squares | **.04340** |
 
@@ -55,7 +55,7 @@ These are separate experiments, each added to the original comparison. An ordina
 
 ## Catching the peaks
 
-The 171-day **Both peaks** example has an unseen companion of .56549 solar masses in each model, again with matched orbital velocities. The four predicted maxima in the two satellite windows are all over fivefold. They lie on days 3 to 7.04 of the common artificial clock. For each profile the brightest retained measurement exceeds 99.96% of its continuous maximum.
+The 171-day **Both peaks** example has an unseen companion of .56549 solar masses in each model, again with matched orbital velocities. The four predicted peak source magnifications in the two satellite windows all exceed five. They lie on days 3 to 7.04 of the common artificial clock. Each maximum retained source magnification exceeds 99.96% of its continuous maximum. Background light dilutes the change in total detector flux.
 
 We checked the fraction by finding the smallest radius on a .01-day grid from day −600 to +600. Subtract a half step times an upper bound on the relative speed and a numerical guard. For affine Einstein time T, Earth radius one au, Earth angular frequency n, annual coefficient matrix M and light speed c in au per day, a speed bound is
 

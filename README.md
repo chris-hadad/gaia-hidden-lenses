@@ -21,7 +21,7 @@ A star brightens as a dark object passes in front of it. From Earth, two explana
 
 ![In a 171-day artificial event, both satellite windows catch the brightening. Fitting the source and background leaves the predicted light curves almost indistinguishable.](two-views.svg)
 
-In this example, both satellites catch over **99.96%** of each predicted peak. Even the star’s orbital radial velocity agrees under both explanations. Once the source’s brightness and the background can change between fits, the best possible chance of identifying the heavier lens is only **25.6%** at a 1% false alarm rate.
+In this example, both satellites catch over **99.96%** of each predicted peak source magnification. The star’s orbital radial velocity agrees under both explanations. Once the source’s brightness and the background can change between fits, the best possible chance of identifying the heavier lens is only **25.6%** at a 1% false alarm rate.
 
 In [a different experiment](JOINT-LIGHT.md), the two light curves together guarantee **at least 84.4%** power where neither alone can guarantee 80%. That comparison pays for many possible claims and missing observations. It needs very precise information about the shape of the event from Earth. We do not know whether a real event supplies it.
 

@@ -14,6 +14,8 @@ After that comparison we tested a wider range of directions, faster clock bounds
 
 The first independent angle check used a larger speed bound than the proposed calculation, which failed a numerical agreement check. Matching the two speed assumptions resolved the difference. We retained the larger allowance as well and checked every comparison. The [software](checks/two_views/README.md) computes the reported costs of the examples and repeats the angular verification. It does not estimate binary occurrence, perform a population analysis or certify a real instrument. Each earlier edition retains its original evidence and limitations.
 
+Review of the public draft clarified which clock shifts are covered, the common recording decision, the parallax intervals for the single-satellite opponents and the distinction between source magnification and measured flux. We also removed a line joining the two K2 windows in the fixed-calibration display. None of the numerical inputs or power calculations changed.
+
 ## Eighth edition, 16 December 2026 UTC
 
 The [previous example](SENSITIVITY.md) showed that two particular source binaries can fit the same measurements and imply different lens masses. We wanted to know how much of the distribution of possible binary systems contributes such support. These are calculations on one previously examined event. We have no new stellar observations or independent classification.

@@ -65,7 +65,7 @@ For Earth, K2 and Spitzer use circular periods of 365.25, 372.5 and 373 days. Th
 | K2 | 2,938 | 29 min | .20 | .02 | 2 |
 | Spitzer | 28 | 180 s | .05 | .02 | 2 |
 
-Each light band has its own reference source unit. Within a channel the covariance at two times is the correlated variance times the exponential of minus their absolute time difference divided by the correlation time. Add the white variance on the diagonal. The channels are independent.
+Each light band has its own reference source unit. Conditional on delivery, errors are jointly Gaussian and independent across channels. Within a channel the covariance at two times is the correlated variance times the exponential of minus their absolute time difference divided by the correlation time. Add the white variance on the diagonal. The two-minute clock allowance in the angular experiment shifts the predicted sky signal only. The recorded pointing and background columns, drift design, masks and covariance stay fixed.
 
 * Ground visits are on days −110 through 110 in four seasons starting one year before the central season. The scan gives eight pairs each year. K2 has 1,290 and 2,022 equally spaced centres on days −59.40 to −33.06 and −29.18 to 11.94. Spitzer has days −1 to 29. [The clock generator](viewcheck.py) specifies every mask and angle.
 * Apply independent levels and linear trends per ground season, in the Spitzer window and in each of three K2 segments. Split at the downlink interruption and day zero. Within each segment time is centred at its mean and divided by the span. Add three pairs of sine and cosine columns at multiples of the roll phase and one background column. The roll period is approximately 6.5 hours. [The design matrix](camera.py) gives the exact functions.

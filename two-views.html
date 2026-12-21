@@ -128,7 +128,7 @@ footer{margin-top:23px;padding:18px 0 32px;border-top:1px solid var(--line)}
 <p>For each lens mass a source star can move around a companion. Its apparent motion from Earth agrees under both explanations. At another observer the difference in projected position depends on the lens parallax. Total magnification depends on the length of the separation, so different positions can still give the same brightness.</p>
 <p>In the fitted setting, the source brightness, additional light and instrument response can differ between the two explanations. In the fixed setting each source contributes one unit at baseline, and both have the same response. The displayed ground and satellite curves have six units at baseline before the fitted changes. Flux is in units of a reference source in each band.</p>
 <p>The clock is in days from an arbitrary origin near the middle of 2016. Points are exposure averages. Lines join nearby retained visits. The K2 gap and separate pointing fits can interrupt the lines. Ground displays the central season. The full calculation uses four seasons. All viewing orbits, source systems, errors and losses are artificial.</p>
-<p>This page evaluates fixed pairs. The study also tests a family spanning all rival directions with independent recording losses. Its 84.4% lower bound has a different meaning.</p>
+<p>This page evaluates fixed pairs after the stated visit masks. The study’s separate 84.4% guarantee allows every rival direction and requires a 90% chance of receiving the entire two-band record, independently of the noise. Two separate independent 90% returns would give only 81% joint delivery.</p>
 </details>
 </main>
 <footer><span>Chris Hadad · AI-assisted research · Model calculations only</span>
@@ -140,8 +140,8 @@ footer{margin-top:23px;padding:18px 0 32px;border-top:1px solid var(--line)}
 const $=id=>document.getElementById(id);
 const cases=JSON.parse($('cases').textContent);
 const captions={
- overlap:["171 days.","Both satellites catch over 99.96% of each peak. But the shorter wing barely changes. Try fixing the light calibration."],
- velocity:["107 days.","K2 catches a nearly eightyfold brightening. Spitzer starts late. Even the two source stars’ radial velocities agree."],
+ overlap:["171 days.","Both satellites catch over 99.96% of each peak source magnification. The plots include background light. Try fixing the light calibration."],
+ velocity:["107 days.","The source alone brightens nearly eightyfold at K2. Background light dilutes the change in total flux. Spitzer starts late. Even the radial velocities agree."],
  crossing:["180 days.","The two models predict peak times several days apart. Other source orbits can challenge this favorable comparison."],
  late:["240 days.","The later peak lies outside both satellite windows. A slope and an unknown source brightness can absorb most of the difference."]
 };
@@ -226,7 +226,7 @@ function chart() {
     let path='';
     rows.forEach((o,i)=>{
       const k=i?rows[i-1]:o;
-      const jump=!i||o.i-k.i>(site==='k2'?6:site==='spitzer'?1:5)||(o.g!==k.g&&$('mode').value==='fitted');
+      const jump=!i||(site==='k2'&&o.t-k.t>.15)||o.i-k.i>(site==='k2'?6:site==='spitzer'?1:5)||(o.g!==k.g&&$('mode').value==='fitted');
       const px=x(o.t),py=draw(key==='d'&&!largest?0:o[key]);
       path+=(jump?'M':'L')+px.toFixed(2)+' '+py.toFixed(2);
       if(site==='spitzer') markup+='<circle fill="var(--'+col+')" cx="'+px+'" cy="'+py+'" r="'+(key==='a'?3.4:2.4)+'"/>';
