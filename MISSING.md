@@ -54,7 +54,7 @@ Below this value the faster population has both the smaller density and the narr
 For either clock in its own units the squared speed is 1 + e cos E. The unmatched fraction is the probability of the symmetric strip
 
 ```math
- |e\cos E|<h,\qquad h={d^2-1\over d^2+1} .
+ |e\cos E| \lt h,\qquad h={d^2-1\over d^2+1} .
 ```
 
 By symmetry the term in the time weight that is odd in e cos E integrates to zero on the strip. Its probability is the ratio of ordinary areas,
