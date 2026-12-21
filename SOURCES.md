@@ -23,6 +23,16 @@ Khushalani](https://arxiv.org/abs/astro-ph/0008348) describe the
 short-arc distance and radial velocity ambiguities and how
 they change recovery timing.
 
+Adaptive observing has a history in astronomy too.
+[Loredo](https://arxiv.org/abs/astro-ph/0409386) gives a Bayesian
+design approach with a simulated orbital application.
+[Hees and colleagues](https://arxiv.org/abs/1906.03099) use
+Fisher information to schedule observations for a particular
+physical question and consider lost measurements. The issue
+here is how many dated images a rule needs for a specified
+pair of error requirements, even if another rule could use
+the same archive differently.
+
 Our question grew out of asking what one space sector and
 a separate ground season might predict. The [ZTF camera
 description](https://www.ztf.caltech.edu/ztf-camera.html)
