@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Two views of one brightening · Gaia microlensing</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f5f0;--card:#fffefa;--ink:#103441;--muted:#48626c;--line:#d2dcd8;--first:#007462;--second:#b54122;--wash:#e5efea;--mark:#0a5358;--inverse:#fff;--focus:#874aff;--track:#dae4df;--band:#ebece5}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--mark);text-underline-offset:3px}
+main,header,footer{width:min(1150px,94%);margin-inline:auto}
+header,footer,.tools,.row,.key,.read,.headline{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--line);font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(36px,5vw,59px)/1.06 Georgia,serif;letter-spacing:-.034em;margin:10px 0 13px}
+h2{font:normal 26px/1.18 Georgia,serif}
+h3{font-size:17px}
+.headline{margin:29px 0 24px;align-items:flex-end}
+.eyebrow{font-weight:700;color:var(--first);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+.lead{max-width:760px;font-size:17px;color:var(--muted)}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,select{min-height:40px;border:1px solid var(--line);border-radius:7px;padding:7px 12px;background:var(--card);font-weight:600;font-size:14px}
+button:hover,select:hover{border-color:var(--mark)}
+button[aria-pressed=true]{color:var(--inverse);background:var(--mark);border-color:var(--mark)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.choices{display:flex;gap:6px;flex-wrap:wrap}
+.tools{margin-bottom:12px}
+.panel{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(300px,1fr);gap:16px}
+.card{min-width:0;border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+.situation{padding:14px 17px;margin-bottom:16px;background:var(--wash);border-left:4px solid var(--first);border-radius:3px 9px 9px 3px}
+.situation strong{margin-right:4px}
+.note,footer,details{font-size:14px;color:var(--muted)}
+.key{font-size:14px;margin:17px 0 5px;justify-content:flex-start;gap:6px 19px}
+.key span{display:flex;align-items:center;gap:6px}
+.key span::before{content:"";width:24px;border-top:3px solid}
+.key .second::before{border-top-style:dashed}
+.first{color:var(--first)}.second{color:var(--second)}
+#chart{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+#chart text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--muted)}
+#chart text.accent{font-weight:650;fill:var(--ink)}
+.read{justify-content:flex-start;gap:10px 24px;padding:11px 0 0;font-size:14px}
+.read strong{display:block;font-size:19px}
+.controls{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+label, .label{font-size:14px;font-weight:650}
+input[type=range]{width:100%;height:28px;accent-color:var(--mark);margin:4px 0;display:block}
+output{color:var(--first);font-weight:700}
+.number{font:500 48px/1.3 Georgia,serif;letter-spacing:-.03em;display:block;color:var(--ink);margin-top:10px}
+.meter{height:9px;background:var(--track);border-radius:8px;margin:9px 0 15px;position:relative}
+.meter div{height:100%;border-radius:8px;background:var(--first)}
+.meter:after{content:"";position:absolute;left:80%;top:-4px;width:2px;height:17px;background:var(--ink)}
+#status{font-size:15px;font-weight:600}
+.stack{display:grid;gap:10px}
+.stack select{width:100%;margin-top:4px}
+#parts{display:grid;gap:4px;margin-top:11px}
+.band{font-size:14px;display:grid;grid-template-columns:87px 1fr 57px;gap:8px;align-items:center}
+.bar{height:6px;background:var(--track);border-radius:3px}.bar i{display:block;height:100%;background:var(--mark);border-radius:3px}
+.band b{text-align:right;font-size:14px}
+details{margin:15px 0 0}summary{cursor:pointer;color:var(--mark);font-weight:bold}
+details p{padding-top:10px;max-width:88ch}
+footer{margin-top:23px;padding:18px 0 32px;border-top:1px solid var(--line)}
+@media(prefers-color-scheme:dark){:root{--paper:#0f232c;--card:#152f38;--ink:#edf4ed;--muted:#b7cdd1;--first:#68dfc7;--second:#ffab87;--line:#35525c;--wash:#193e44;--mark:#8de0d8;--inverse:#092c35;--focus:#d7aeff;--track:#2e4c54;--band:#203a42}}
+@media(max-width:850px){.panel{grid-template-columns:1fr}.headline{margin-top:20px}#reset{font-size:13px}.card{padding:18px}nav{gap:12px}.read{justify-content:space-between}}
+@media(max-width:580px){main,header,footer{width:94%}header{gap:9px;padding:12px 0}.headline{margin-bottom:17px}h2{font-size:23px}.lead{font-size:16px}.tools,.tools .choices{display:grid;grid-template-columns:1fr 1fr;width:100%}.tools{grid-template-columns:1fr}.tools button{padding:7px 4px}.tools label{display:grid;grid-template-columns:1fr;gap:3px}.card{padding:14px}.read{gap:8px 12px}.read strong{font-size:16px}.key{font-size:13px}.situation{font-size:15px}#chart text{font-size:11px}.band{grid-template-columns:80px 1fr 56px}.choices button{padding:6px 9px}.number{font-size:42px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="35" height="26" viewBox="0 0 35 26" aria-hidden="true"><ellipse cx="16" cy="13" rx="14" ry="7.5" transform="rotate(-27 16 13)" fill="none" stroke="var(--first)" stroke-width="1.8"/><circle cx="16" cy="13" r="4" fill="currentColor"/><circle cx="28" cy="6" r="3.5" fill="var(--second)"/></svg>Gaia microlensing · 09</div>
+<nav><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/TWO-VIEWS.md">Study</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/checks/two_views/README.md">Reproduce</a></nav>
+</header>
+<main>
+<div class="headline">
+<div><p class="eyebrow">Synthetic experiment</p>
+<h1>Two views of one brightening</h1>
+<p class="lead">One lens weighs twice as much as the other. The two explanations predict the same light from Earth. Can a satellite tell them apart?</p></div>
+<button type="button" id="reset">Reset</button>
+</div>
+<noscript>This calculator requires JavaScript. The study has a static figure and all four comparisons.</noscript>
+<div class="tools">
+<div class="choices" id="events" role="group" aria-label="Artificial event">
+<button type="button" data-case="overlap" aria-pressed="true">Both peaks</button>
+<button type="button" data-case="velocity" aria-pressed="false">High peak</button>
+<button type="button" data-case="crossing" aria-pressed="false">Clear shift</button>
+<button type="button" data-case="late" aria-pressed="false">Late event</button>
+</div>
+<label>Light calibration <select id="mode"><option value="fitted">Fit source and background</option><option value="known">Fix both exactly</option></select></label>
+</div>
+<p class="situation" id="story"></p>
+<div class="panel">
+<section class="card" aria-labelledby="chartTitle">
+<div class="row"><h2 id="chartTitle">Predicted light</h2>
+<div class="choices" id="instruments" role="group" aria-label="Displayed instrument">
+<button type="button" data-site="k2" aria-pressed="true">K2</button>
+<button type="button" data-site="spitzer" aria-pressed="false">Spitzer</button>
+<button type="button" data-site="earth" aria-pressed="false">Ground</button>
+</div></div>
+<div class="key"><span class="first">1.965 solar masses</span><span class="second">3.929 solar masses</span></div>
+<svg viewBox="0 0 600 340" id="chart" role="img" aria-label="Predicted flux and difference by time"></svg>
+<label class="row" for="time"><span>Retained visit</span><output id="day" for="time"></output></label>
+<input type="range" min="0" max="1" value="0" id="time">
+<div class="read"><div class="first">Lighter lens<strong id="a"></strong></div><div class="second">Heavier lens<strong id="b"></strong></div><div>Difference<strong id="diff"></strong></div></div>
+<p class="note controls" id="caption"></p>
+</section>
+<section class="card" aria-labelledby="decisionTitle">
+<h2 id="decisionTitle">How often could we tell?</h2>
+<p class="note">Best power for these two fixed explanations, using all four instruments and every retained visit.</p>
+<div aria-live="polite"><output class="number" id="power" for="mode noise tail"></output><span id="status"></span></div>
+<div class="meter" aria-hidden="true"><div id="fill"></div></div>
+<div class="stack">
+<label for="tail">False alarm allowance
+<select id="tail"><option value="single">1% for one test</option><option value="search">1% divided by 3,000</option></select></label>
+<div><label class="row" for="noise"><span>Multiply all errors</span><output id="amount" for="noise"></output></label>
+<input type="range" min="25" max="300" value="100" step="5" id="noise"></div>
+</div>
+<div class="controls"><h3>Where the separation comes from</h3><p class="note">Each bar shows its share of squared separation. Numbers are in noise units.</p>
+<div id="parts"></div>
+</div>
+<details><summary>What is being compared?</summary>
+<p>The calculation includes the ground light, the brightness in a near-Earth instrument’s G band, its sky scans and both satellite curves. The chart selector changes only the displayed instrument.</p>
+<p>Power is the probability of rejecting the lighter lens when the heavier one is true. This calculation gives the test the two complete mean records. Other orbits or calibration errors can only make a guaranteed distinction harder.</p>
+</details>
+</section>
+</div>
+<details class="card"><summary>How this model works</summary>
+<p>For each lens mass a source star can move around a companion. Its apparent motion from Earth agrees under both explanations. At another observer the difference in projected position depends on the lens parallax. Total magnification depends on the length of the separation, so different positions can still give the same brightness.</p>
+<p>In the fitted setting, the source brightness, additional light and instrument response can differ between the two explanations. In the fixed setting each source contributes one unit at baseline, and both have the same response. The displayed ground and satellite curves have six units at baseline before the fitted changes. Flux is in units of a reference source in each band.</p>
+<p>The clock is in days from an arbitrary origin near the middle of 2016. Points are exposure averages. Lines join nearby retained visits. The K2 gap and separate pointing fits can interrupt the lines. Ground displays the central season. The full calculation uses four seasons. All viewing orbits, source systems, errors and losses are artificial.</p>
+<p>This page evaluates fixed pairs. The study also tests a family spanning all rival directions with independent recording losses. Its 84.4% lower bound has a different meaning.</p>
+</details>
+</main>
+<footer><span>Chris Hadad · AI-assisted research · Model calculations only</span>
+<nav><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md">Gaia guide</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md">Cosmology</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md">Infrared</a><a href="https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/README.md">Wide pairs</a></nav>
+</footer>
+<script type="application/json" id="cases">{"crossing":{"fitted":{"earth":0.0,"g":0.2772298609,"k2":49.0293429156,"scan":0.0090858446,"spitzer":54.0072834373},"known":{"earth":0.0,"g":0.2772298609,"k2":253.0265624234,"scan":0.0090858446,"spitzer":280.6432452181},"response":{"earth":{"difference":[1.6568745187441178e-18,-1.3993203042969137e-18,-1.5167263840960178e-17,1.1232979846585107e-17,2.755825984643156e-18,-9.37793909792282e-18,-2.0028266864705633e-18,-3.9951777073695174e-18],"left":0.5,"right":0.5},"k2":{"difference":[0.08962251293959349,0.20573048847403488,0.0002007753887538755,-0.0002933230190988508,-0.0001545130801798068,-0.00010271797748582815,-0.0001600570001768797,-2.334210283197529e-05,0.007514884480494792,0.5838458013773695,-0.04935520839112608,-0.010247089769735006,0.0034055322814954443,0.004307234254608577,-0.005262660486826363,0.003573771154037579,-0.0012980360669892258,-0.2680008187543732,-1.1227162410677596,-0.26824205264529105,-0.004793123652022958,-0.002696642155340635,0.00036382802337910265,-0.0002639455963394813,-0.0010502881689387453,-0.0017863776591741608,0.3626973478358763],"left":0.5,"right":0.5},"scan":{"difference":[0.0,0.0,0.0,0.0],"left":1.0,"right":1.0},"spitzer":{"difference":[-1.5254329689397914,0.22534461190683647],"left":0.5,"right":0.5}},"stars":[{"affine":[0.07654544534186401,0.06647858173565946],"blend":[3.0,-2.0,0.4,-0.3,0.2,0.3],"lens":0.285,"orbit":{"a":0.0,"comp":0.0,"delta":-1.5707963267948966,"ecc":9.897484639292362e-05,"first":[0.0,0.0,0.0],"period":365.25,"phase":-0.03935054453162379,"second":[0.0,0.0,0.0]},"q":0.1,"theta":1.6,"velocity":[0.005555555555555557,0.0]},{"affine":[0.07654544534186401,0.06647858173565946],"blend":[3.0,-2.0,0.4,-0.3,0.2,0.3],"lens":0.285,"orbit":{"a":0.3902439024390245,"comp":0.5146995525263693,"delta":-1.5707963267948966,"ecc":6.0350516164122955e-05,"first":[0.3902439024390245,2.0826341733313122e-18,2.3804617485012814e-17],"period":365.25,"phase":-0.03935054453162379,"second":[2.3895547300436166e-17,-0.03401199716981783,-0.38875890585900386]},"q":0.05,"theta":1.6,"velocity":[0.005555555555555557,0.0]}]},"late":{"fitted":{"earth":0.0,"g":0.2432324376,"k2":0.0079626184,"scan":0.0097267941,"spitzer":0.0114711269},"known":{"earth":0.0,"g":0.2432324376,"k2":15.0286766117,"scan":0.0097267941,"spitzer":19.919495732},"response":{"earth":{"difference":[-7.384458683401987e-18,-1.4938336643469728e-17,-1.6974948867867885e-16,-2.685747069210732e-16,-1.9687244852802545e-17,3.374932211318541e-17,8.099360143438941e-19,-1.1033597866778689e-17],"left":0.5000000000000001,"right":0.5},"k2":{"difference":[-0.1561571782561595,-0.013370573799214176,6.278195020941942e-07,-5.658115917049241e-07,-3.6628780671933965e-08,-1.2658722694345785e-07,-3.778454563705318e-07,1.8177146446671498e-07,1.338514990788159e-05,-0.17168771495582874,-0.013861790612733927,-6.629214966986494e-07,2.0146229801959304e-07,3.591167504652631e-07,-4.2899962801342274e-07,2.853503088354641e-07,-7.221355556675266e-08,-1.4923596416910546e-05,-0.18170870243998224,-0.006525688517126917,-1.9275689068806359e-07,-9.941632821402279e-08,-1.8173356343110801e-07,-8.028575867078747e-08,1.2656103794165271e-07,5.1141673937548106e-08,-7.064502850185386e-05],"left":0.714857628412181,"right":0.5},"scan":{"difference":[0.0,0.0,0.0,0.0],"left":1.0,"right":1.0},"spitzer":{"difference":[-0.3105456945875255,0.011387558839541978],"left":0.8702863176110809,"right":0.5}},"stars":[{"affine":[-0.37874874984068024,-0.2345383420104858],"blend":[3.0,-2.0,0.4,-0.3,0.2,0.3],"lens":0.285,"orbit":{"a":0.0,"comp":0.0,"delta":-1.5707963267948966,"ecc":9.897484639292362e-05,"first":[0.0,0.0,0.0],"period":365.25,"phase":-0.03935054453162379,"second":[0.0,0.0,0.0]},"q":0.1,"theta":1.6,"velocity":[3.0839528461809905e-19,0.004166666666666667]},{"affine":[-0.37874874984068024,-0.2345383420104858],"blend":[3.0,-2.0,0.4,-0.3,0.2,0.3],"lens":0.285,"orbit":{"a":0.3902439024390245,"comp":0.5146995525263693,"delta":-1.5707963267948966,"ecc":6.0350516164122955e-05,"first":[0.3902439024390245,2.0826341733313122e-18,2.3804617485012814e-17],"period":365.25,"phase":-0.03935054453162379,"second":[2.3895547300436166e-17,-0.03401199716981783,-0.38875890585900386]},"q":0.05,"theta":1.6,"velocity":[3.0839528461809905e-19,0.004166666666666667]}]},"overlap":{"fitted":{"earth":0.0,"g":0.1729741135,"k2":0.5772467961,"scan":0.0100124375,"spitzer":1.5580083805},"known":{"earth":0.0,"g":0.1729741135,"k2":129.9692334858,"scan":0.0100124375,"spitzer":93.46099096},"response":{"earth":{"difference":[1.2743302385090523e-19,1.4883273250357831e-18,2.4556393344876154e-17,2.300511197929047e-17,1.2182601486134252e-18,1.0435684085054625e-17,-9.386477687510195e-19,-2.5207912130882027e-18],"left":0.5,"right":0.5},"k2":{"difference":[-0.7352154044475637,-0.24544266270866122,-2.1119993441990664e-05,1.5267742746625168e-05,-2.4950373141291627e-06,2.935243974692058e-06,1.195355150864574e-05,-7.515101920837002e-06,-0.00034310339380946587,-1.0140915436535025,-0.1999868940677307,-0.00017475457629318735,-8.600746323217537e-05,-2.3095493855801802e-05,-5.419383930381732e-05,7.125248013378386e-05,3.6845999908016314e-05,-0.004548904425266522,-1.2385446607032449,-0.24165240325526469,0.00013510028173250286,7.533298275080989e-05,1.3787391231987298e-05,2.1395198714572105e-05,7.466428600103855e-06,3.3325672267543815e-05,-0.003576155459621298],"left":0.8759804334962837,"right":0.5},"scan":{"difference":[0.0,0.0,0.0,0.0],"left":1.0,"right":1.0},"spitzer":{"difference":[-0.9450038137962965,-0.3112902938453889],"left":0.8612586134472829,"right":0.5}},"stars":[{"affine":[-0.08253131437797989,0.06690817548111444],"blend":[3.0,-2.0,0.4,-0.3,0.2,0.3],"lens":0.285,"orbit":{"a":0.41942679300524444,"comp":0.5654867508963013,"delta":-1.5707963267948966,"ecc":0.00014048754839089567,"first":[-0.08778713820832355,-0.41013687112457575,-3.3812848315044363e-17],"period":365.25,"phase":-0.03935054453162379,"second":[-0.03574578363106297,0.007651153234237729,0.4178307432745769]},"q":0.1,"theta":1.6,"velocity":[0.002679155154831432,0.005179479297422778]},{"affine":[-0.08253131437797989,0.06690817548111444],"blend":[3.0,-2.0,0.4,-0.3,0.2,0.3],"lens":0.285,"orbit":{"a":0.41942679300524444,"comp":0.5654867508963013,"delta":-1.5707963267948966,"ecc":0.00014048754839089567,"first":[0.33671515962907117,-0.2500834580027901,-3.3812848315044363e-17],"period":365.25,"phase":-0.03935054453162379,"second":[-0.021796209531135924,-0.02934665983186801,0.4178307432745769]},"q":0.05,"theta":1.6,"velocity":[0.002679155154831432,0.005179479297422778]}]},"velocity":{"fitted":{"earth":0.0,"g":0.0318245909,"k2":0.027194173,"scan":0.0096509353,"spitzer":0.0061753012},"known":{"earth":0.0,"g":0.0318245909,"k2":41.4596070332,"scan":0.0096509353,"spitzer":0.952917643},"response":{"earth":{"difference":[-1.3090432255141084e-18,-4.96618753713878e-18,-2.8050080384642003e-16,4.170841959386516e-16,-3.880483050431358e-19,1.3552855039083988e-18,-1.3889881713969944e-19,2.7321115614060785e-18],"left":0.5000000000000001,"right":0.5},"k2":{"difference":[-0.0024040408325055975,-0.003495258723336716,-1.8799963039720512e-06,3.235938760745709e-06,1.860237809011904e-06,1.2505197871137184e-06,1.67059254896568e-06,4.803907118913722e-07,-7.261773696145357e-05,-0.008679658483299676,0.0038931418546913153,-5.825743763351149e-07,-4.456876191699936e-06,-1.7351050409554618e-06,-6.989697121534083e-07,1.5207618024750307e-06,-1.211299725194656e-06,-3.433297312312123e-05,-0.006126521658820332,0.0013913175925993752,1.166837041822453e-08,7.3058327318551975e-09,-1.806618352523898e-08,-6.68487481245784e-09,1.759720636434678e-08,1.54951187214111e-08,-8.677263712265331e-06],"left":0.5,"right":0.5069778759861214},"scan":{"difference":[0.0,0.0,0.0,0.0],"left":1.0,"right":1.0},"spitzer":{"difference":[-0.020945205775042896,0.009506171085833634],"left":0.5097296419185283,"right":0.5}},"stars":[{"affine":[0.10051231645532321,-0.28546194707176326],"blend":[3.0,-2.0,0.4,-0.3,0.2,0.3],"lens":0.285,"orbit":{"a":0.546731086642742,"comp":0.812862295055929,"delta":-1.5707963267948966,"ecc":0.00015308747107268614,"first":[0.07456764305405027,-0.5416221447752272,-4.9931350654183535e-17],"period":365.25,"phase":-0.03935054453162379,"second":[-0.04720548031646455,-0.006498998315318053,0.5446506033644334]},"q":0.1,"theta":1.6,"velocity":[0.00047994194725644636,-0.009333333333333332]},{"affine":[0.10051231645532321,-0.28546194707176326],"blend":[3.0,-2.0,0.4,-0.3,0.2,0.3],"lens":0.285,"orbit":{"a":0.546731086642742,"comp":0.812862295055929,"delta":-1.5707963267948966,"ecc":0.00015308747107268614,"first":[0.435711977471982,-0.33025740535074827,-4.9931350654183535e-17],"period":365.25,"phase":-0.03935054453162379,"second":[-0.028783829461258834,-0.037974801020621514,0.5446506033644334]},"q":0.05,"theta":1.6,"velocity":[0.00047994194725644636,-0.009333333333333332]}]}}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cases=JSON.parse($('cases').textContent);
+const captions={
+ overlap:["171 days.","Both satellites catch over 99.96% of each peak. But the shorter wing barely changes. Try fixing the light calibration."],
+ velocity:["107 days.","K2 catches a nearly eightyfold brightening. Spitzer starts late. Even the two source stars’ radial velocities agree."],
+ crossing:["180 days.","The two models predict peak times several days apart. Other source orbits can challenge this favorable comparison."],
+ late:["240 days.","The later peak lies outside both satellite windows. A slope and an unknown source brightness can absorb most of the difference."]
+};
+const pi=Math.PI, rad=x=>pi*x/180, year=365.25, delay=499.004783836/86400;
+let example='overlap', site='k2', rows=[], frame;
+function position(t,band) {
+  const [p,lag]=band==='k2'?[372.5,-52.7]:band==='spitzer'?[373,-94.4]:[year,0];
+  const a=(p/year)**(2/3), phase=rad(90+lag)+2*pi*(t-93.6)/p;
+  let z=phase;
+  for(let j=0;j<6;j++) z=phase-2*pi*delay*a*Math.cos(rad(5))*Math.cos(z)/p;
+  return [a*Math.sin(z),a*Math.sin(rad(5))*Math.cos(z)];
+}
+function mag(star,t,r) {
+  const {first:a,second:b,period,ecc:e,phase,delta}=star.orbit, n=2*pi/period;
+  const mean=n*t+phase+delta;
+  let E=mean;
+  for(let j=0;j<6;j++) {
+    const c=Math.cos(E),s=Math.sin(E);
+    E-=(E-e*s+n*delay*(a[2]*c+b[2]*s)-mean)/(1-e*c+n*delay*(b[2]*c-a[2]*s));
+  }
+  const u=[0,1].map(i=>star.affine[i]+t*star.velocity[i]+star.q*r[i]+(star.lens/star.theta-star.q)*(a[i]*Math.cos(E)+b[i]*Math.sin(E)));
+  const x=u[0]**2+u[1]**2;
+  return (x+2)/Math.sqrt(x*(x+4));
+}
+function calendar(k) {
+  const times=[];
+  if(k==='k2') {
+    for(const [a,b,n] of [[-59.4,-33.06,1290],[-29.18,11.94,2022]]) for(let i=0;i<n;i++) times.push(a+(b-a)*i/(n-1));
+    return times.map((t,i)=>({t,i,g:t < -30?0:(t<=0?1:2)})).filter(({i,t})=>i%13!==3&&i%41!==2&&Math.abs(t+27)>.5);
+  }
+  if(k==='spitzer') return Array.from({length:31},(_,i)=>({t:i-1,i,g:0})).filter(r=>r.i%11!==3);
+  for(let j=221;j<442;j++) if(j%9<6&&j%37!==4) times.push({i:j,t:j-331,g:1});
+  return times;
+}
+function generate(which,band,mode) {
+  const law=cases[which], p=law.response[band], known=mode==='known', times=calendar(band);
+  const sections={};
+  for(const g of new Set(times.map(v=>v.g))) {
+    const vals=times.filter(v=>v.g===g).map(v=>v.t);
+    sections[g]=[vals.reduce((a,b)=>a+b,0)/vals.length,vals.at(-1)-vals[0]];
+  }
+  const long=band==='k2', dt=(long?1740:band==='earth'?110:180)*Math.sqrt(.6)/172800;
+  return times.map(({t,i,g})=>{
+    const [centre,width]=sections[g], j=g*(long?9:2), c=p.difference;
+    let adjust=c[j]+c[j+1]*(t-centre)/width;
+    if(long) {
+      const phi=2*pi*(24*t/6.5+.025*Math.sin(t))*(g===2?-1:1);
+      for(let m=1;m<=3;m++) adjust+=c[j+2*m]*Math.sin(m*phi)+c[j+2*m+1]*Math.cos(m*phi);
+      adjust+=c[j+8]*Math.cos(2*pi*t/16.7+.7);
+    }
+    const means=law.stars.map((star,s)=>{
+      let sum=0;
+      for(const [h,w] of [[-dt,5],[0,8],[dt,5]]) sum+=w*mag(star,t+h,position(t+h,band))/18;
+      return 6+(sum-1)*(known?1:(s?p.right:p.left))+(known?0:(.5-s)*adjust);
+    });
+    return {t,i,g,a:means[0],b:means[1],d:means[1]-means[0]};
+  });
+}
+function signed(x,digits) { return (x<0?'−':x>0?'+':'')+Math.abs(x).toFixed(digits); }
+function chart() {
+  const svg=$('chart'), w=Math.max(236,Math.round(svg.getBoundingClientRect().width)), h=336;
+  const xl=61, xr=w-12, t0=rows[0].t,t1=rows.at(-1).t;
+  const x=t=>xl+(xr-xl)*(t-t0)/(t1-t0);
+  const m=Math.min(...rows.map(v=>Math.min(v.a,v.b))), M=Math.max(...rows.map(v=>Math.max(v.a,v.b)));
+  const top=M+.05*(M-m), bottom=m-.05*(M-m), d=Math.max(...rows.map(v=>Math.abs(v.d)));
+  const largest=d<1e-9?0:d, scale=largest||1;
+  const y=v=>32+143*(top-v)/(top-bottom), z=v=>259-43*v/scale;
+  const text=(cx,cy,label,where='end',cls='')=>'<text text-anchor="'+where+'" class="'+cls+'" x="'+cx+'" y="'+cy+'">'+label+'</text>';
+  let markup=text(1,16,'Flux  ·  reference units','start','accent')+text(1,202,'Heavier minus lighter  ·  expanded scale','start','accent');
+  for(const value of [bottom,(bottom+top)/2,top]){
+    markup+='<path stroke="var(--line)" d="M'+xl+' '+y(value)+'H'+xr+'"/>'+text(xl-6,y(value)+4,value.toFixed(top-bottom<1?2:1));
+  }
+  for(const value of largest?[scale,0,-scale]:[0]){
+    const label=value===0?'0':signed(value,scale<.001?5:(scale<.01?4:scale<.1?3:2));
+    markup+='<path stroke="var(--line)" d="M'+xl+' '+z(value)+'H'+xr+'"/>'+text(xl-5,z(value)+4,label);
+  }
+  const labels=site==='k2'?[-50,-30,-10,10]:site==='spitzer'?[0,10,20,28]:[-100,-50,0,50,100];
+  for(const t of labels) markup+=text(x(t),322,String(t).replace('-','−'),'middle');
+  if(site==='k2') for(const [l,r] of [[-33.06,-29.18],[-27.5,-26.5]]) for(const [u,v] of [[32,175],[216,302]])
+    markup+='<rect x="'+x(l)+'" y="'+u+'" width="'+(x(r)-x(l))+'" height="'+(v-u)+'" fill="var(--band)"/>';
+  for(const [key,col,draw,thick] of [['a','first',y,3.4],['b','second',y,2.1],['d','ink',z,1.8]]) {
+    let path='';
+    rows.forEach((o,i)=>{
+      const k=i?rows[i-1]:o;
+      const jump=!i||o.i-k.i>(site==='k2'?6:site==='spitzer'?1:5)||(o.g!==k.g&&$('mode').value==='fitted');
+      const px=x(o.t),py=draw(key==='d'&&!largest?0:o[key]);
+      path+=(jump?'M':'L')+px.toFixed(2)+' '+py.toFixed(2);
+      if(site==='spitzer') markup+='<circle fill="var(--'+col+')" cx="'+px+'" cy="'+py+'" r="'+(key==='a'?3.4:2.4)+'"/>';
+    });
+    markup+='<path fill="none" stroke="var(--'+col+')" stroke-width="'+thick+'" '+(key==='b'?'stroke-dasharray="7 5"':'')+' d="'+path+'"/>';
+  }
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.innerHTML=markup+'<g id="cursor"></g>';
+  frame={x,y,z,xl,xr,t0,t1,largest};
+  move();
+}
+function move(){
+  const v=rows[Number($('time').value)], {x,y,z,largest}=frame;
+  const digit=largest<.01?6:4;
+  $('day').textContent='Day '+signed(v.t,site==='k2'?2:0);
+  $('time').setAttribute('aria-valuetext',$('day').textContent);
+  $('a').textContent=v.a.toFixed(digit);
+  $('b').textContent=v.b.toFixed(digit);
+  $('diff').textContent=largest?signed(v.d,digit):'0';
+  const px=x(v.t);
+  $('cursor').innerHTML='<path stroke="var(--muted)" stroke-dasharray="3 4" d="M'+px+' 32V175M'+px+' 216V302"/>'+
+    [[y(v.a),'first',5],[y(v.b),'second',3.5],[z(largest?v.d:0),'ink',3.5]].map(([py,c,r])=>'<circle cx="'+px+'" cy="'+py+'" fill="var(--'+c+')" r="'+r+'" stroke="var(--card)"/>').join('');
+}
+function cdf(x){
+  const z=Math.abs(x), t=1/(1+.2316419*z);
+  const tail=.3989422804014327*Math.exp(-z*z/2)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+1.330274429*t))));
+  return x<0?tail:1-tail;
+}
+function risk(){
+  const scale=Number($('noise').value)/100;
+  $('amount').textContent=scale.toFixed(2)+'×';
+  $('noise').setAttribute('aria-valuetext',scale.toFixed(2)+' times the assigned error');
+  const v=cases[example][$('mode').value],total=Math.hypot(...Object.values(v))/scale;
+  const p=cdf(total-($('tail').value==='single'?2.3263478740408408:4.504062242310633));
+  $('power').textContent=p>.9999?'>99.99%':p<.0001?'<0.01%':(p*100).toFixed(2)+'%';
+  $('status').textContent=(p>=.8?'Meets':'Below')+' the 80% benchmark';
+  $('fill').style.width=(p*100)+'%';
+  $('power').dataset.probability=String(p);
+  $('parts').innerHTML=[['earth','Ground'],['g','G light'],['scan','Sky scan'],['k2','K2'],['spitzer','Spitzer']].map(([k,s])=>{
+    const d=v[k]/scale,part=100*(d/total)**2;
+    return '<div class="band"><span>'+s+'</span><div class="bar"><i style="width:'+part+'%"></i></div><b>'+(d===0?'0':d<.001?'&lt;.001':d<10?d.toFixed(3):d.toFixed(1))+'</b></div>';
+  }).join('');
+}
+function update(preserve=false){
+  const old=Number($('time').value);
+  rows=generate(example,site,$('mode').value);
+  $('time').max=rows.length-1;
+  $('time').value=preserve?Math.min(old,rows.length-1):rows.reduce((best,v,i)=>v.a>rows[best].a?i:best,0);
+  const msg=captions[example];
+  $('story').innerHTML='<strong>'+msg[0]+'</strong> '+msg[1];
+  $('caption').textContent=(site==='earth'?'The ground predictions agree. Only the central season is shown. ':site==='k2'?'Shading marks gaps in K2 coverage. ':'Spitzer visits are roughly a day apart. ')+
+    'Move the slider to inspect '+rows.length.toLocaleString('en-US')+' retained visits. The lower plot changes scale with the difference.';
+  $('chart').setAttribute('aria-label',site+' light for '+msg[0]+' Two mass predictions, followed by the difference in flux.');
+  document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===example));
+  document.querySelectorAll('[data-site]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.site===site));
+  chart();risk();
+}
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{example=b.dataset.case;update();});
+document.querySelectorAll('[data-site]').forEach(b=>b.onclick=()=>{site=b.dataset.site;update();});
+$('time').oninput=move;$('noise').oninput=risk;$('tail').onchange=risk;$('mode').onchange=()=>update(true);
+$('reset').onclick=()=>{example='overlap';site='k2';$('noise').value=100;$('tail').value='single';$('mode').value='fitted';update();};
+$('chart').onclick=e=>{
+  const {xl,xr,t0,t1}=frame,rect=$('chart').getBoundingClientRect();
+  const day=t0+(t1-t0)*(e.clientX-rect.left-xl)/(xr-xl);
+  $('time').value=rows.reduce((a,r,i)=>Math.abs(r.t-day)<Math.abs(rows[a].t-day)?i:a,0);move();
+};
+window.addEventListener('resize',()=>{if(rows.length)chart();});
+update();
+</script>
+</body>
+</html>

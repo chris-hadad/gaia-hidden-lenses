@@ -1,15 +1,33 @@
 # Gaia microlensing
 
-**Branch `main`** · **[Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)**
+**Branch `main`** · [Cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md) · [Wide stellar pairs](https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/README.md)
 
-[All 8 editions](#gaia-study-guide) · [Offline models](#try-the-gaia-models) · [Checks](checks/README.md)
+[All 9 editions](#gaia-study-guide) · [Offline models](#try-the-gaia-models) · [Checks](checks/README.md)
 
 **When can different explanations fit the same measurements?**
 
 - **Gaia observations.** [Two models of one event](SENSITIVITY.md) fit closely with lenses weighing **5.23 and 8.00 times the Sun’s mass**. Both assume an unseen companion to the background star. Neither confirms one.
 - **Cosmology forecast.** [Two histories of dark energy](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/MATCH.md) predict **exactly the same 13 distance ratios**. Only one density rises and then falls. This idealized test uses synthetic distances at DESI redshifts.
 
-On GitHub, open the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/main). Choose `main` for Gaia or `cosmology` for distances.
+Use the links above or the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/main). Each branch has its own study guide.
+
+## Can a second view tell two lens masses apart?
+
+**Ninth edition · 21 December 2026 · Artificial systems**
+
+[The comparison](TWO-VIEWS.md) · [What perfect light identifies](TWO-CURVES.md) · [Physical rivals](RIVALS.md) · [Check the numbers](checks/two_views/README.md)
+
+A star brightens as a dark object passes in front of it. From Earth, two explanations can give exactly the same light. In one, the lens weighs twice as much. Would a telescope elsewhere see the difference?
+
+![In a 171-day artificial event, both satellite windows catch the brightening. Fitting the source and background leaves the predicted light curves almost indistinguishable.](two-views.svg)
+
+In this example, both satellites catch over **99.96%** of each predicted peak. Even the star’s orbital radial velocity agrees under both explanations. Once the source’s brightness and the background can change between fits, the best possible chance of identifying the heavier lens is only **25.6%** at a 1% false alarm rate.
+
+In [a different experiment](JOINT-LIGHT.md), the two light curves together guarantee **at least 84.4%** power where neither alone can guarantee 80%. That comparison pays for many possible claims and missing observations. It needs very precise information about the shape of the event from Earth. We do not know whether a real event supplies it.
+
+**Try it.** Download [Two views of one brightening](two-views.html) using **Download raw file** on GitHub. Open the file locally. Change the telescope, fix the light calibration, and watch how the distinction changes. The [research history](PROVENANCE.md) separates the new model tests from the earlier observations.
+
+---
 
 ## Can a hidden orbit change how much a lens weighs?
 
@@ -35,6 +53,8 @@ The result depends on the assumed population and measurement errors. We do not k
 
 ## Gaia study guide
 
+**9** · [What can another observer add?](#can-a-second-view-tell-two-lens-masses-apart)
+
 **8** · [How much can the odds change?](#can-a-hidden-orbit-change-how-much-a-lens-weighs)
 
 **7** · [Can two masses fit one event?](#can-an-orbit-hide-the-mass-of-a-gravitational-lens)
@@ -57,6 +77,7 @@ The result depends on the assumed population and measurement errors. We do not k
 
 [Download the Gaia branch (ZIP)](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/main.zip), unzip it and open any of the HTML files in a browser. For just one model, follow its file link on GitHub, choose **Download raw file** and open the saved file locally. No installation is needed.
 
+- [Two views](two-views.html) · Compare the light from three locations.
 - [Lens mass calculator](weights.html) · Change the assumed chance of a companion.
 - [Annual orbits](annual.html) · Move the observer and watch the two predictions separate.
 - [Six visits](masses.html) · Change one observing date.
@@ -271,14 +292,14 @@ There is another ambiguity even with perfectly measured total light. Two stars m
 
 ## Challenge the result
 
-From the root of the Gaia branch (`main`), run the offline audit with Python 3.10 or newer. For the latest mass estimates, also [reproduce the probability curves](checks/README.md#how-much-does-an-orbit-change-the-estimate).
+From the root of the Gaia branch (`main`), [check the new satellite examples](checks/two_views/README.md) with Python 3.10 or newer. For the earlier Gaia measurements and orbital estimates, the [original audit](checks/README.md) and [probability curves](checks/README.md#how-much-does-an-orbit-change-the-estimate) have separate commands.
 
 ```sh
-python3 -BS checks/replay.py
+python3 -BS checks/two_views/viewcheck.py
 ```
 
 The [full reproduction](checks/README.md) starts with ESA’s public files and recomputes the measurements. A useful challenge would measure the two sources’ brightnesses separately at the times of the predicted exchange. For the detector study, test other window classes or an independent calibration of the image origins, with the same time periods and all incomplete visits reported. The [component test](COMPONENT.md) also needs an independently measured profile before a small displacement can be trusted.
 
 Chris Hadad directed the project. OpenAI Codex developed the analysis, software and text and performed internal checks. No external review or priority claim. [AI assistance](AI-ASSISTANCE.md) · [Evidence and limitations](PROVENANCE.md) · [ESA/Gaia/DPAC credits](REFERENCES.md)
 
-[Back to the Gaia overview](#gaia-microlensing) · [Browse all eight editions](#gaia-study-guide) · [Switch to cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
+[Back to the Gaia overview](#gaia-microlensing) · [Browse all nine editions](#gaia-study-guide) · [Switch to cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)

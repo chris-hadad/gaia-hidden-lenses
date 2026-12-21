@@ -2,6 +2,16 @@
 
 [Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
 
+## Two-view photometry
+
+The ninth edition uses original artificial systems and methods. The following sources describe actual instruments and earlier science. We used no survey products to construct the new examples. No claim of endorsement, priority or permission to redistribute the original observations.
+
+* [Calchi Novati and Scarpetta](https://arxiv.org/abs/1512.09141) develop satellite parallax for moving observers, including the K2 and Spitzer geometry. [Gould](https://arxiv.org/abs/1905.06770) explains how partial light curves produce arcs in parallax space.
+* [Poindexter et al.](https://arxiv.org/abs/astro-ph/0506183) examine source orbital motion. [Woźniak and Paczyński](https://arxiv.org/abs/astro-ph/9702194) analyse blending. [Eastman et al.](https://arxiv.org/abs/1005.4415) distinguish astronomical time conventions.
+* [Henderson et al.](https://arxiv.org/abs/1512.09142) give the planned K2 campaign. [The mission summary](https://keplergo.github.io/KeplerScienceWebsite/k2-c9.html) and [McDonald et al., §2](https://arxiv.org/pdf/2107.02746#page=2) distinguish the actual windows. We used the published extraction intervals for the artificial grid. [Zhu et al.](https://arxiv.org/abs/1704.08692) and [Poleski et al.](https://arxiv.org/abs/1805.05734) discuss fitting pointing and light. [Zang et al.](https://arxiv.org/abs/1803.09184) discuss source colours.
+* [Kim et al., §§3–5](https://arxiv.org/pdf/1801.08166#page=7) describe the ground selection near the K2 campaign and distinguish consent for events reported by other surveys. [Yee et al.](https://arxiv.org/abs/1505.00014) discuss target selection and observing choices for space parallax.
+* [Zhu et al.](https://arxiv.org/abs/1709.09959) demonstrate the three-observer experiment. [Rybicki et al.](https://arxiv.org/abs/2407.13740) study the Spitzer sample and predict Gaia signals. [Koshimoto and Bennett](https://arxiv.org/abs/1905.05794) examine possible systematic errors and [Dang et al.](https://arxiv.org/abs/2006.07388) study photometric decorrelation.
+
 ## Gaia data
 
 This work uses observations from the European Space Agency’s [Gaia mission](https://www.cosmos.esa.int/gaia), processed by the [Gaia Data Processing and Analysis Consortium](https://www.cosmos.esa.int/web/gaia/dpac/consortium). DPAC funding comes from national institutions, especially those participating in the Gaia Multilateral Agreement. We thank the mission, archive and processing teams. No endorsement by ESA, the authors or DPAC is implied.

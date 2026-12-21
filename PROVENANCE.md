@@ -4,6 +4,16 @@
 
 [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Ninth edition, 21 December 2026 UTC
+
+[Two views](TWO-VIEWS.md) asks which mass alternatives a satellite light curve could exclude. All events, orbits, scans, recording losses, instrument responses and noise levels in this edition are synthetic. Only campaign descriptions, methods, rights statements and published aggregate conclusions inform the experiment. We did not match objects or load earlier measurements to calculate these results.
+
+Before the main comparison we specified the two masses, observing windows, ground trigger, competing fits, impact signs, error allowances and one reserved artificial K2 curve. The planned comparison and the reserved curve passed for a particular shape near maximum. The curve supplied a check on a known simulation. It provides no additional evidence about real stars.
+
+After that comparison we tested a wider range of directions, faster clock bounds, calibrated light, different source mixtures and shorter orbits. We looked for deliberately difficult cases, including equal orbital radial velocities and bright peaks in both windows. These searches gave the explicit examples. The [angular guarantee](JOINT-LIGHT.md) arose after we found that the near-Earth records alone might poorly constrain direction. We derived it from bounds on the model means and noise. We did not reuse the reserved curve to calibrate it.
+
+The first independent angle check used a larger speed bound than the proposed calculation, which failed a numerical agreement check. Matching the two speed assumptions resolved the difference. We retained the larger allowance as well and checked every comparison. The [software](checks/two_views/README.md) computes the reported costs of the examples and repeats the angular verification. It does not estimate binary occurrence, perform a population analysis or certify a real instrument. Each earlier edition retains its original evidence and limitations.
+
 ## Eighth edition, 16 December 2026 UTC
 
 The [previous example](SENSITIVITY.md) showed that two particular source binaries can fit the same measurements and imply different lens masses. We wanted to know how much of the distribution of possible binary systems contributes such support. These are calculations on one previously examined event. We have no new stellar observations or independent classification.
