@@ -3,6 +3,11 @@
 [Study guide](README.md) · [Experiment](EXPERIMENT.md)
 · [Computation](checks/adaptive_bound.py) · [Numerical checks](ERRORS.md)
 
+This page gives the original rule with known brightness.
+The [draft paper](paper/five-nights.pdf) gives another
+five-night rule for a known minimum brightness and arbitrary
+nightly increases. [New calculations](paper/README.md).
+
 A and B lead to the same choice of location next year. They
 are easiest to distinguish from the reference at different times.
 The rule keeps both explanations in play and spends the next

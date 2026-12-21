@@ -1,0 +1,807 @@
+\pdfsetrandomseed 132024\relax
+\DocumentMetadata{lang=en-US,tagging=on}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,etoolbox}
+\usepackage[textwidth=430pt,textheight=690pt,top=65pt,footskip=30pt]{geometry}
+\definecolor{ink}{HTML}{172E3D}
+\definecolor{teal}{HTML}{00675E}
+\definecolor{rust}{HTML}{A73920}
+\definecolor{grid}{HTML}{BCCBCD}
+\usepackage{hyperref}
+\tagpdfsetup{role/new-attribute={enumerate}{/O /List /ListNumbering /Decimal}}
+\renewcommand{\HyperRaiseLinkDefault}{26pt}
+\hypersetup{pdftitle={Five nights or eight? A finite adaptivity gap for predicting a moving point},
+pdfauthor={Chris Hadad},pdfsubject={Draft preprint on finite statistical decision theory},
+pdfkeywords={controlled sensing, composite testing, orbit prediction, adaptive design},
+colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,bookmarksnumbered=true}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\pr}{\mathbb{P}}
+\newcommand{\head}[1]{\par\medskip\noindent\textsf{\textbf{\color{teal}#1}}\quad}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\paperrepo}{\href{https://github.com/chris-hadad/gaia-hidden-lenses/tree/moving-objects/paper}{paper and executable checks}}
+\newcommand{\draft}{Draft preprint, pending outside review and submission}
+\newcommand{\stamp}{21 December 2026}
+\setlength{\parskip}{3pt plus .4pt minus .4pt}
+\setlength{\parindent}{1.1em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\makeatletter
+\def\ps@motion{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\sffamily\footnotesize\color{ink}Five nights or eight?\hfill Draft 1\quad\textbar\quad\stamp\hfill\thepage}
+\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.2ex plus -.3ex minus -.2ex}{1ex}{\large\sffamily\bfseries\color{ink}}}
+\makeatother
+\pagestyle{motion}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Five nights or eight?}{title}
+\noindent{\sffamily\small\bfseries\color{teal}\draft}\par
+\vspace{9pt}
+\noindent{\sffamily\bfseries\fontsize{26}{29}\selectfont Five nights or eight?\par}
+\noindent{\sffamily\fontsize{16}{20}\selectfont A finite adaptivity gap for predicting a moving point\par}
+\vspace{5pt}
+\noindent Chris Hadad\quad\textbar\quad\stamp\quad\textbar\quad
+\hyperref[sec:credit]{Research direction and AI contributions}\par
+\medskip
+
+\noindent\textbf{Abstract.}
+Three possible orbits lead to two places next year. One rival resembles
+the reference in mid-season, the other near the ends. We give a Gaussian
+image experiment in which reading five of 43 archived nights suffices to
+predict the destination if each choice may use earlier readings. Choosing
+all dates in advance takes eight nights, even with randomization. Both
+numbers are minimal at 1\% false alarms and 80\% power against each rival.
+They remain minimal when the source can be arbitrarily brighter on every
+night at fixed noise. The key is to round two scores with one random
+number, then bound the chance of success in a different pair of coordinates
+for each truth. The proof combines a sorting bound, a relaxation of
+adaptive testing and finite computations with explicit errors.
+
+\medskip
+\noindent\input{calendar.tex}\par
+\noindent{\small\textbf{Figure 1.} Each mark compares one alternative with the
+reference at the stipulated brightness. A large distance makes that rival
+easier to see. Dark ticks indicate a working fixed calendar. Empty intervals
+contain no available readings.}\par
+\medskip
+
+\noindent\textbf{Theorem 1.}
+In the experiment of Section~\ref{sec:model} and Appendix~\ref{app:orbits},
+the minimum hard budgets are five adaptive and eight fixed readings.
+This holds both for exact light levels and for a known lower limit on
+each night's flux. Power below means the infimum over the rivals and
+allowed fluxes. The upper bounds use just the floor cases.
+\begin{center}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Design & Nights & False alarms & Worst-case power\\
+\midrule
+Any fixed mixture & 7 & At most .01 required & At most .79025\\
+Two fixed projections & 8 & Below .00950 & Above .8229\\
+Any adaptive policy & 4 & At most .01 required & Below .780\\
+Shared random rounding & 5 & Below .00989 & Above .80140\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The three paths are given, the images are synthetic and every night
+costs one. Identifying a real target, estimating the background and acquiring
+images in chronological order are separate problems.
+
+\newpage
+\section{Two answers from three trajectories}\label{sec:model}
+
+Each night in the menu supplies a registered array of independent
+unit-variance Gaussian pixels. Different nights are independent.
+The possible means are the three vectors $m_0,m_A,m_B$ for that night.
+Each includes motion during the shutter, light travel time, pixel integration
+and the observer's rotation. The subtracted background is known.
+Appendix~\ref{app:orbits} defines all numbers in the experiment.
+The mean under truth $h$ is $f_t m_h$ on date $t$. Either all $f_t=1$,
+or the factors are arbitrary fixed numbers in $[1,\infty)$, unknown to
+the rule and allowed to differ across dates and hypotheses.
+
+The two answers are discs of radius one arcsecond on the tangent plane,
+centered at the reference and A positions on day 365. The centers are
+more than $20.99$ arcseconds apart. B is within $10^{-6}$ arcsecond of A.
+Let $R$ denote reporting the second disc. We require, uniformly in the
+permitted light levels,
+\[
+ \alpha=\pr_0(R)\le .01,\qquad
+ \beta_A=\pr_A(R)\ge .80,\qquad \beta_B=\pr_B(R)\ge .80 .
+\]
+There is no prior on the orbit. Report exactly one answer. A fixed
+policy samples a list independently of the data and can apply any test
+to it. An adaptive policy can use the complete past to choose a fresh
+night, stop or decide. Both can use independent randomness. A budget
+bounds the number of distinct nights on every path. Reading a previously
+seen value again supplies no new noise. Neither policy gets a free image.
+An archive makes day $+4$ before day $-52$ a legitimate choice.
+
+\head{Two numbers per reading.}
+Write $Y$ for the array after subtracting $m_0$, and set
+$a=m_A-m_0$, $b=m_B-m_0$, $x=\norm{a}^2$, $y=\norm{b}^2$,
+$c=a^\top b$. The scores and their covariance matrix are
+\begin{equation}\label{eq:scores}
+ \ell_A=a^\top Y-x/2,\qquad
+ \ell_B=b^\top Y-y/2,\qquad
+ G=\begin{pmatrix} x&c\\ c&y\end{pmatrix}.
+\end{equation}
+At the floor they are log likelihood ratios to 0. Their means start at
+$(-x/2,-y/2)$ and gain the corresponding column of $G$ under A or B.
+The orthogonal complement is common independent noise. It can be simulated
+on demand, so the pair suffices even for adaptive decisions at the floor.
+Above the floor we merely use these two statistics. Other pixels may then
+carry information. Every converse allows the full arrays.
+
+\head{Why the reversal matters.}
+On days $-6,-4,-2,2,4,6,8,12$ the concatenated shifts have lengths
+about $.120$ for A and $5.037$ for B. Take instead the first four
+available dates and the last four. The lengths become $4.306$ and $.708$.
+Even an oracle naming the hard rival leaves little information on the wrong
+set of dates. A fixed policy can hedge by mixing dates. An adaptive one
+can first learn which rival deserves more readings.
+
+\head{Where the example came from.}
+We constructed the orbits after exploring short-arc derivatives and
+matching the two return positions over 13 displacement scales and 72
+angles per scale \cite{note}. Thresholds and lists were also explored.
+The final probabilities are integrals under the specified laws. No random
+realization was selected for success. The frequency of this geometry in
+nature is unknown. The earlier public note \cite{note} left the minimum
+at five or six adaptive reads with a flux floor. We resolve this case
+with a new rule that also works at the exact brightness. The value of
+adaptation itself is well established \cite{nav,nj,anomaly}.
+
+\newpage
+\section{A common price rules out every fixed seven}\label{sec:fixed}
+
+For a fixed list concatenate $a,b$ over its dates and put
+$X=\sum x$, $Y_*=\sum y$, $D=\sum(x+y-2c)$. Here and in the six-night
+comparison, a standardized projection uses the stacked reference-subtracted
+observations dotted with a concatenated unit direction. We first work at
+the brightness floor.
+
+\head{Lemma 2 (two rivals, one false-alarm price).}
+For any $p>1$, let $\Phi,\phi$ be the standard normal distribution
+function and density. Define
+\[
+ z_s=\sqrt{s}/2-\log(p)/\sqrt{s},\qquad
+ H_p(s)=\Phi(z_s)-p\Phi(z_s-\sqrt{s}),\qquad H_p(0)=0.
+\]
+Any rejection rule, including a randomized one, satisfies
+\begin{equation}\label{eq:price}
+ \frac{\beta_A+\beta_B}{2}
+ \le \frac{p\alpha}{2}+\frac{H_p(X)+H_p(Y_*)}{2}
+           +\Phi(-\sqrt D/2).
+\end{equation}
+
+\noindent\textit{Proof.}
+Split the rejection event according to which rival has the larger
+likelihood. Under either rival, routing to the other costs at most
+$\Phi(-\sqrt D/2)$ by projection along $a-b$ (split an identical pair
+by a fair coin). For the part assigned to A, its probability under A
+minus $p$ times its null probability is bounded by the integral of
+the positive part of the density difference. The likelihood cutoff
+$p$ attains this integral, giving $H_p(X)$ by one normal projection.
+Indeed, under A the log ratio is normal with mean $X/2$ and variance
+$X$, while under 0 its mean is $-X/2$. Repeat for B. The two null
+charges sum to $p\alpha$ before averaging.\nobreak\hfill$\square$
+
+\head{Turn the bound into a sort.}
+Take $p=20$. The derivative of $H_p(s)/2$ is
+$\phi(z_s)/(4\sqrt s)$. Its logarithmic derivative changes sign from
+positive to negative at $2\sqrt{1+\log^2 p}-2$. Consequently a tangent
+in the concave region with nonnegative intercept majorizes the entire
+function. Indeed it dominates on the concave part and at zero, hence
+also on the intervening convex interval. Use tangents $l_1,l_2$ at
+$10.3,12.3$. Their intercepts exceed $.0632,.1288$. Sorting the
+individual contributions to $D$ from smallest and largest bounds every
+seven-date sum between $12.33$ and $22.33$. The last term in
+\eqref{eq:price} is convex in $D>0$ by differentiation. Use its secant
+$l_3$ on that interval.
+
+Write $l_i(s)=u_i s+v_i$. Sum the seven largest of the 43 numbers
+$u_1x+u_2y+u_3(x+y-2c)$ and add $\sum v_i$. The result is below
+$.69025$ (Appendix~\ref{app:numbers}). Shorter lists may be padded.
+Condition on the initial random seed, using the conditional size in
+\eqref{eq:price}. On averaging, the charge becomes $10\alpha$.
+Thus even a policy spending its entire
+false-alarm allowance on a few lists obeys the same bound. The smaller
+power cannot exceed the average.
+
+\head{Eight suffice.}
+On $-56,-54,-52,-48,-2,2,4,6$ reject if either standardized
+projection along $a,b$ reaches $2.53,2.67$, respectively. Their lengths
+exceed $3.4565,3.6260$. Summing the two null tails gives less than
+$.00950$. The correct projection alone gives power above $.8229$ for
+each rival. The signs in Section~\ref{sec:five} only improve these
+inequalities with more light.
+\newpage
+\section{Five readings despite unknown brightness}\label{sec:five}
+
+A larger signal can change which image gets read next. Checking just
+the signs of the final projections misses this effect. Here a common
+random offset lets us order two quantities at once, the evidence for
+the true rival and its lead over the other rival.
+
+\head{The policy.}
+Keep two integer scores $S=T=0$. The A list is
+$(-56,-54,-52,-48,-46)$ and the B list is $(2,4,-2,6)$.
+Read $-56$ first. For each of the remaining four choices take the
+next unused A date if $S-T\ge 2$, otherwise the next unused B date.
+After \emph{each} read, including the first, draw a fresh independent
+$U$ uniform on $[0,1)$. Use the \emph{same} $U$ for both updates
+\begin{equation}\label{eq:policy}
+ S\gets S+\lfloor10\ell_A+U\rfloor,\qquad
+ T\gets T+\lfloor10\ell_B+U\rfloor .
+\end{equation}
+Report the second disc after five reads if $S\ge29$ or $T\ge27$.
+There is no clipping or upper exit. The scores are exact in the model.
+Missing or nonfinite inputs invalidate the calculation. The first choice
+ensures neither list can run out.
+
+\begin{center}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}rcrrrl@{}}
+\toprule
+Day & $(\ell_A,\ell_B)$ & $U$ & $S$ & $T$ & Next action\\
+\midrule
+$-56$ & $(.14,.03)$    & .65 & 2  & 0  & A on equality\\
+$-54$ & $(-.43,.18)$   & .50 & $-2$ & 2 & B\\
+$2$   & $(.33,-.14)$   & .10 & 1 & 0 & B again\\
+$4$   & $(.81,-.27)$   & .30 & 9 & $-3$ & A\\
+$-52$ & $(2.02,0)$     & .70 & 29 & $-3$ & Second disc\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These are invented scores for tracing the rule. On the first night,
+$1.4+.65$ rounds down to 2 while $.3+.65$ rounds down to 0.
+
+\head{Lemma 3 (a shared rounding offset).}
+Suppose a change adds $(r,s)$ to the two inputs of the floors before
+the uniform draw. If $r\ge0$ and $r\ge s$, the new pair can be coupled
+to the old one so that neither the first rounded value nor the rounded
+first-minus-second difference decreases. The swapped assertion also holds.
+
+\noindent\textit{Proof.}
+Use the same uniform if $s\le0$. If $s>0$, use
+$U'=(U-s)\bmod 1$ for the shifted pair. It is uniform and
+$U'+s=U+j$ for a nonnegative integer $j$. The second value grows
+by $j$, the first by at least $j$. This coupling compares laws only.
+The actual rule never uses the unknown changes.\hfill$\square$
+
+\head{Apply the lemma.}
+On all nine dates the following six inner products are positive
+(the smallest exceeds $.00017$):
+\[
+ -a^\top m_0,\quad -b^\top m_0,\quad a^\top m_A,\quad b^\top m_B,
+ \quad (a-b)^\top m_A,\quad (b-a)^\top m_B .
+\]
+Under 0 extra light lowers both scores with the same uniform. Under A
+use Lemma 3 with $(r,s)=10(f_t-1)(a^\top m_A,b^\top m_A)$.
+Under B exchange the roles. This orders increments for any \emph{given}
+next date. A separate step handles changes of date.
+
+\newpage
+\section{Bounds that allow the policy to switch}\label{sec:dp}
+\head{Lemma 4 (a lower bound on success).}
+Use coordinates in which the actual increment at a given action can
+be coupled above a nominal increment, conditional on the past.
+The three pairs used here, in order $0,A,B$, are
+\[
+ (-S,-T),\qquad (S,S-T),\qquad (T,T-S).
+\]
+Use a square of integers $[-M,M]^2$ with $M=110$. Extend any
+nonnegative increasing table by zero if either coordinate is too
+low, otherwise cap each coordinate at $M$. This extension is increasing.
+Index separate tables by the list counts. At the end use the indicators
+of $-x<29$ and $-y<27$ jointly under 0, $x\ge29$ under A, and
+$x\ge27$ under B, with $(x,y)$ denoting the corresponding coordinates.
+Each extension understates or equals success. A correct report by
+the other score under a rival gets no credit.
+
+At a previous step and grid point $z$, average the appropriate extended
+next table at $z$ plus the \emph{nominal} increment for the policy's action.
+If a capped point represents several possible actions, take the smallest
+of these averages. Call the result $F(z)$. Replace it by
+\[
+                  V(z)=\min_{w\ge z}F(w)
+\]
+in the coordinatewise order. This is the greatest increasing minorant.
+For the null coordinates the switching difference is $y-x$.
+When $y=M$ and $y-x<2$ allow either action. Otherwise the comparison
+is unambiguous. For A compare $y$ with 2, for B compare $-y$ with 2.
+The very first action is prescribed.
+
+\noindent\textit{Proof.}
+Take any actual history inside or above the square and cap its coordinates
+to $z$. The true current pair dominates $z$. For the action actually
+taken, the increment coupling and monotonicity of the extended next
+table give at least its nominal average at $z$. Minimizing over possible
+actions at a cap and then over $w\ge z$ only lowers this guarantee.
+Below the square zero is safe. Induction from the terminal indicators
+proves the bound, without assuming that the policy's own continuation
+probability is monotone.\hfill$\square$
+
+\head{Numerical certificate.}
+Appendices~\ref{app:numbers}--\ref{sec:credit} bound integration and
+summation errors. The three success probabilities exceed
+$.99011,.80313,.80140$. Thus the five-read policy works
+uniformly for the brightness class. Independent rounding of the two
+scores would require another argument. Even keeping the common offset
+\emph{unchanged} in both worlds can lose the lead. Inputs $.1,.9$
+at offset zero give a tie, whereas adding $.3,.2$ puts the second ahead.
+
+\head{A shorter proof with one extra reading.}
+On $-56,-54,2$, project along $a-b$ and standardize. At or above $.68$
+take $-52,-48,-46$, otherwise take $-2,4,6$. Test the chosen rival on
+its six dates at cutoff $2.58$. Bound size by the sum of the tails
+of both potential tests before selection, $2\Phi(-2.58)<.00989$.
+At the floor the signed pilot means (use the negative for B) exceed $2.0551,.9424$
+and the test means exceed $3.7434,3.6093$. For each rival the correlation
+is its signed pilot mean divided by its test mean. Conditional success
+on the full test increases with the signed pilot. Thus simultaneous
+success is at least the product of the two marginal probabilities,
+$\Phi(2.0551-.68)\Phi(3.7434-2.58)$ or
+$\Phi(.9424+.68)\Phi(3.6093-2.58)$, using the stated lower bounds.
+Both exceed $.8034$. The signs in Section~\ref{sec:five} preserve
+the bounds, since extra light can only help the right pilot choice and
+its own projection, and can only reduce either null projection.
+
+\newpage
+\section{Why no four-reading strategy suffices}\label{sec:lower}
+
+Return to the floor. Pad early stops to four actions and even allow
+a fresh independent copy of a night on every request. This more
+informative experiment contains the original one. Let $L_A,L_B$ be
+likelihood ratios relative to 0 on the entire transcript. They are
+products of the nightly likelihood ratios. Random seeds have the same
+law under each truth and the action kernels given the history cancel.
+
+\head{Lemma 5 (rounding for a converse).}
+For $0<w<1$ and $\lambda>0$ the weighted miss probability plus
+the price of a false alarm satisfies
+\begin{equation}\label{eq:lower}
+ 1-w\beta_A-(1-w)\beta_B+\lambda\alpha
+ \ \ge\ \E_0\min\{\lambda,wL_A+(1-w)L_B\}.
+\end{equation}
+Replace each log increment by any lower quantization. Set the payoff
+to zero on leaving a chosen domain. Divide by $\lambda$. A lower
+bound for every policy is obtained by averaging backward under 0
+and minimizing over all actions at each state.
+
+\noindent\textit{Proof.}
+For each transcript, even a randomized final decision costs at least
+the smaller price inside the expectation. Downward rounding lowers
+both likelihood products. Given any unrounded history and action,
+the next observation under 0 has exactly that action's nominal law.
+Inductively the relaxed cost is bounded below by the continuation
+table at the rounded sums. Averaging it for the actual action cannot
+beat the minimum over actions. This remains true after conditioning
+on every unrounded pixel, provided it belongs to the past.
+\hfill$\square$
+
+\head{Numbers for this menu.}
+Use $w=.525$, $\lambda=8.6$. In integer tenths take
+$\lfloor10\ell_i\rfloor$ and kill the cost if either increment exceeds
+180 in absolute value or either sum exceeds 220 in absolute value.
+At the terminal pair $(s,t)$ use
+\[
+ V_0(s,t)=\min\left\{1,\frac{21e^{s/10}+19e^{t/10}}{344}\right\}.
+\]
+For the null increment law $K_j$ on date $j$, compute
+\[
+ V_{h+1}(s,t)=\min_j\sum_{u,v=-180}^{180}
+     K_j(u,v)V_h(s+u,t+v),\quad h=0,1,2,3,
+\]
+extending $V_h$ by zero outside the box. The
+normalized value at the origin exceeds $.03562$ after error allowances.
+Thus at size .01 the smaller power is at most
+$1+8.6(.01-.03562)<.780$. This finishes Theorem~1.
+It neither identifies an optimal adaptive rule nor requires solving
+for its exact power.
+
+\head{What the improvement costs.}
+Light above a known floor is different from an unknown lower limit.
+The argument uses background-dominated noise independent of the signal.
+Photon noise, saturation, missed visits, fitted backgrounds or shared
+templates can break the comparison. A free earlier observation can
+change the evidence before choosing the first night. For a
+data-independent calendar, extra independent Gaussian images used
+only for inference add their squared distances to $X,Y_*$ in the two
+tangents, with the old split still available. This adjustment does
+not cover using those images to decide which dates to read.
+
+\newpage
+\section{A neighborhood and three failure tests}\label{sec:transfer}
+
+\head{Lemma 6 (how much calibration error can matter).}
+Change each night's whitened mean by a fixed vector, possibly different
+under each truth. For at most $k$ distinct reads let $\delta^2$ bound
+the sum of the $k$ largest squared changes for that truth. If an event
+has probability $p$ before the change, its new probability lies between
+\[
+ B_{-\delta}(p)\quad\text{and}\quad B_\delta(p),
+ \qquad B_u(p)=\Phi(\Phi^{-1}(p)+u),
+\]
+with endpoints defined by continuity. This is the Gaussian experiment
+case of adaptive composition \cite{smith}.
+
+\noindent\textit{Proof.}
+Simulate the transcript from one $N(h\delta,1)$ draw, with $h=0,1$
+indexing old and new worlds. Given the past, let the unused draw have
+mean $hD$ and unit variance. For a requested shift of length $d\le D$,
+rotate this draw and a fresh independent standard normal into independent
+normals with means $hd$ and $h\sqrt{D^2-d^2}$. Use the first along
+the shift, adding the old mean and fresh orthogonal noise, and keep
+the second. If $D=0$ use fresh noise. Induct and apply the normal
+likelihood-ratio test to the original scalar.\hfill$\square$
+
+\noindent With exact light, both minima survive $\delta=.006$ on the
+top eight. Use the older five-night rule below with size below $.00981$
+and power above $.80170$. Transferred bounds give size below $.009969$
+and power above $.80002$. The eight-night test still exceeds $.818$
+at size below $.00966$. For the converses allow the old size to rise
+to $B_\delta(.01)$, add $10$ or $8.6$ times this increase to $.79025$
+or $.780$, then apply $B_\delta$ to the resulting power. The ceilings
+stay below $.794$ and $.784$.
+
+For the brightness class use $\delta=.004$ on the \emph{floor images}.
+Each signed product in Section~\ref{sec:five}, divided by the contrast
+norm, exceeds $.006$. Thus even the changed floor images $m'_h$
+have the required signs. Compare $f_t m'_h$ to
+$m_h+(f_t-1)m'_h$. The latter has the favorable increments of
+Lemma~3, and only $m'_h-m_h$ remains to transfer. The new size is below
+$.009997$ and power above $.80028$. Apply the converses at the changed
+floor. Appendices~\ref{app:orbits}--\ref{app:numbers} give continuous
+families in all six initial coordinates with these guarantees.
+
+\head{A rule that breaks.}
+The original five-night rule \cite{note} uses both lists, starts on A,
+chooses A for $S\ge T$, uses $U=1/2$ in \eqref{eq:policy}, and ends at
+$S\ge31$ or $T\ge26$. It returns the reference at once on either
+absolute increment above 180 or sum above 220. Hold this rule fixed.
+\begin{center}
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Change & False alarms above & A power below\\
+\midrule
+Dimming by .01 magnitude (factor $10^{-.004}$) & .01022 & .79724\\
+True shutter nodes 15 seconds earlier & .01012 & .79845\\
+Remove $-56$, append $-44$ to A & .01040 & .76315\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Dimming also puts B below $.79731$. Missing reference light
+can favor a rival. The last case uses the correct model for the new
+dates. None rules out a redesigned policy.
+\newpage
+\appendix
+\section{A complete specification of the images}\label{app:orbits}
+
+Time is in uniform days. Let $k=.01720209895$,
+$s=\pi/648000$ and $c_* = 299792.458\cdot86400/149597870.7$ in au
+and day units. In ecliptic axes let $n_*$ point toward longitude
+$8^\circ$, latitude $5^\circ$, and let the columns of $E$ be its
+east and north unit vectors. In order $0,A,B$ the rows below give
+exact offsets $p$ (arcseconds), rates $g$ (arcseconds per day),
+geocentric range $d$ (au) and dimensionless radial coefficient $w$.
+\begin{center}\small
+\tagpdfsetup{table/header-rows={1}}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input & 0 & A & B\\
+\midrule
+$p_1$ & 4.409999999999869 & 4.421798570624447 & 5.71480678786404\\
+$p_2$ & $-3.779999999999994$ & $-3.7893742597500015$ & $-3.7669114125791454$\\
+$g_1$ & $-74.508$ & $-74.50570951820632$ & $-74.50686027412317$\\
+$g_2$ & 1.701 & 1.7051262006384442 & 1.7045798698640848\\
+$d$ & 39.25 & 39.23921971992755 & 39.244052196698824\\
+$w$ & .14 & .059668812089352555 & .03678471711721598\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Set $q=n_*+sEp$, $n=q/\norm q$, $O=(1,0,0)$, $V=(0,k,0)$.
+At emission for geocentric reception at zero, set
+\[
+ r_0=O+dn,\qquad
+ v_0=(I-nn^\top)(V+dsEg/\norm q)+wnk/\sqrt{\norm{r_0}} .
+\]
+Propagate $\ddot r=-k^2r/\norm r^3$. At reception $t$, put
+$\psi=(2\pi+k)t$, $b=33^\circ$, $i=23.44^\circ$,
+$R=6371/149597870.7$ and take the observer at
+\[
+ o(t)=(\cos kt,\sin kt,0)+R\,R_x(-i)
+ (\cos b\cos\psi,\cos b\sin\psi,\sin b)^\top ,
+\]
+where $R_x$ denotes right-handed rotation. Solve
+$u=t+(d-\norm{r(u)-o(t)})/c_*$ and set $z=r(u)-o(t)$.
+Project to $E^\top z/(s\,n_*^\top z)$.
+The day-365 positions are approximately $(5488.5472,215.9596)$
+and $(5509.4673,217.7899)$ for 0 and both rivals, respectively.
+
+The available days are the following 43 integers.
+\[
+\begin{gathered}
+ -56,-54,-52,-48,-46,-44,-42,-38,-36,-34,-32,-28,-26,-24,-22,-18,\\
+ -6,-4,-2,2,4,6,8,12,14,16,18,22,24,26,28,32,34,36,38,42,44,46,48,52,54,56,58 .
+\end{gathered}
+\]
+Average three images at offsets $-10,0,10$ seconds. Integrate a
+circular Gaussian with $\sigma=2/\sqrt{8\log2}$ arcseconds over
+unit pixels centered at integer coordinates. Keep the same $13$ by
+$13$ square at all three nodes of a given orbit and date, centered
+by rounding the mean position to the nearest integer on each axis
+(half up). Elsewhere the signal is zero. Observe the same field
+under every truth, padding with independent noise as needed. Multiply
+by $5\cdot10^{-.4}/\sum_{j=-6}^6 p_j^2$, where $p_j$ is the mass of
+a centered one-dimensional Gaussian of this width in pixel $j$.
+This models magnitude 21.4 with a five-unit point at 20.4.
+
+\head{A physical neighborhood.}
+Move each $r_0,v_0$ in Euclidean balls of radii $10^{-8}$ au
+and $10^{-10}$ au/day, resetting $d=\norm{r_0-O}$. Allow an additional
+relative change of either sign up to $10^{-4}$ in each floor flux.
+The changed orbits are still prograde ellipses, with initial radii
+between 40 and 41 au, eccentricities below $.25$ and perihelia
+above 37 au. Interval checks use energy and angular momentum.
+
+\newpage
+\section{Geometric errors and the short bounds}\label{app:numbers}
+
+\head{From initial states to images.}
+The speed on any such ellipse is below $.0041$ au/day. For lengths
+above 37 au the force has Lipschitz constant $L=2k^2/37^3$.
+For two radial vectors expand squared distance as squared radial
+difference plus the product of radii times squared distance between
+unit directions. Apply this identity also to the inverse-square
+force. Over elapsed times of absolute value at most $T$, integrating
+twice bounds the maximum separation by
+\[
+ M_T=\frac{10^{-8}+10^{-10}T}{1-LT^2/2}.
+\]
+For each shutter take $T=61$, for the return take 366. These bounds
+include the light-time correction, whose magnitude is below one day
+by the orbital size and observer radius. At two corresponding emission
+times the separation is at most
+$(M_T+.0041\cdot10^{-8}/c_*)/(1-.0041/c_*)$ by the reverse triangle
+inequality. The initial projection depth exceeds 39 au, with transverse
+offset below $.01$ au. Motion and observer change cost at most
+$366\cdot .0041+2.001$ au. The projection derivative norm on the
+joining segment is below $6100$ arcseconds/au, since depth exceeds
+35 and transverse norm is below 3.52 au. Hence the shifts stay below
+$.0001$ arcsecond in the archive and $.0003$ at return. Both prescribed
+discs still give the right answers.
+
+A unit Gaussian image translated by $h$ changes in integrated absolute
+difference by at most $\sqrt{2/\pi}\norm h/\sigma$ by integrating the
+directional derivative. Pixel binning cannot increase this. Truncation
+loses below $10^{-10}$ per image, even across a rounding boundary.
+Indeed the three nodes span less than $.04$ arcsecond by the projection
+bound and relative speed below $.023$ au/day, leaving at least 5.9
+arcseconds to each outer edge. Apply the four normal tails. The flux
+scale is below 6.5, hence each floor vector changes in Euclidean norm
+by less than $6.5(.0001+.0001+2\cdot10^{-10})<.0014$.
+Multiplication by $\sqrt8$ gives less than $.004$. A population may
+include any or all of the three neighborhoods. The lower bounds require
+a triple, one member of each, with floor light allowed. This small
+radius illustrates stability, with no claim of instrumental tolerance.
+
+\head{Computational inputs.}
+The check uses intervals with endpoints in $10^{-38}\mathbb Z$.
+Multiplication, division and integer square roots round out.
+Machin's formula and the series for $\operatorname{atanh}$ enclose
+$\pi,\log2,\log20$. Integer powers bracket the flux roots.
+For semimajor axis $a_*$, radius $r=\norm{r_0}$ and
+$\nu=k/a_*^{3/2}$, the eccentric-anomaly increment $D$ solves
+\[
+ D-(1-r/a_*)\sin D+\frac{r_0^\top v_0}{k\sqrt{a_*}}(1-\cos D)=\nu u .
+\]
+The coefficients on $r_0,v_0$ are $1-a_*(1-\cos D)/r$ and
+$u-(D-\sin D)/\nu$. Twice each residual bounds its root error
+for both Kepler and light time, since both derivatives exceed $.75$.
+Trigonometric terms through degrees 60 and 61 at arguments below four
+in absolute value cost less than $10^{-38}$ in remainder. The check
+encloses stamp choices, pixel integrals, all Gram entries, signs and
+changed means. The seven-date $D$ of Section~\ref{sec:fixed} ranges
+from $12.34279$ to $22.31113$ with outward rounding. Sorting upper
+endpoints of the 43 support weights gives a total bound including
+size below $.790243$. The slopes are about $.024808,.018978,-.003050$.
+
+\newpage
+\section{Certifying the probability sums}\label{app:integer}
+
+\head{One rounded increment.}
+Write the score variances as $a\ge b$, swapping axes if needed, with
+covariance $c$ and correlation $\rho$. Direct checks give $a\ge .6$,
+$\rho^2\le .5$ and smallest eigenvalue above $.00025$. Integrate the
+standardized first coordinate over four panels per tenth-wide bin.
+At each of three Gauss nodes per panel, use conditional normal CDF
+differences. At first score $u$, for means $m,n$ the conditional mean
+is $n+c(u-m)/a$ and variance $b-c^2/a$. Use edges at half
+tenths for nearest rounding and integer tenths for flooring.
+For a panel of standardized width $h$, $h/\sqrt{1-\rho^2}<.046$.
+
+For any grid payoff in $[0,1]$, on each panel expand the joint
+density in its first coordinate about the midpoint to degree five.
+The payoff on that panel depends only on the second coordinate. The
+integral and positive quadrature of the remainder together cost at most
+$h^6/1920$ times the integral of the absolute sixth derivative on the
+panel, by the integral remainder and radius $h/2$. Summing panels and
+conditioning instead on the second coordinate bounds the total by
+$.046^6\sqrt{6!}/1920<1.4\cdot10^{-10}$. Here the $L^1$ norm of
+the $j$th derivative of a standard normal density is at most $\sqrt{j!}$
+by Hermite orthogonality and Cauchy--Schwarz. Indeed the derivative
+is the density times a signed Hermite polynomial of squared Gaussian
+norm $j!$. This argument controls the entire weighted sum at once.
+
+\head{Common offset.}
+Averaging over $U$ in \eqref{eq:policy} is equivalent to adding the
+same uniform shift on $[-.05,.05]$ to both unrounded scores before
+nearest rounding. Integrate this scalar shift with 20-point Gauss--Legendre
+quadrature. On rescaling the integral to $[0,1]$, its mean direction
+has whitened norm bounded by $.1\sqrt{2/.00025}<9$. Differentiating
+the density, the derivative of order $2n$ of any such average with
+a fixed bounded payoff is bounded by $9^{2n}\sqrt{(2n)!}$.
+The Gauss remainder at $n=20$ is therefore at most
+\[
+ \frac{9^{2n}(n!)^4}{(2n+1)((2n)!)^{5/2}}<10^{-9}.
+\]
+Bracket all distinct roots by integer signs of the Legendre polynomial.
+On $[0,1]$ the transformed weight for root $x$ on $[-1,1]$ is
+$(1-x^2)/(nP_{n-1}(x))^2$. Use lower endpoints for positive weights.
+For each node map the resulting indices into the two coordinates
+for the current truth by the integer maps in Lemma~4. Keep only
+increments with both original and transformed indices in $[-180,180]$.
+This is an omission in a lower sum, never an exit in the policy.
+
+\head{Integer evaluation.}
+For the orbit integral, anchor the normal CDF every $1/8$ from zero.
+With density coefficients $c_0=\phi(a),c_1=-ac_0$ at an anchor,
+$jc_j=-ac_{j-1}-c_{j-2}$. Integrate 24 terms. The remainder per step
+is below $10^{-34}$ since $\sup|\phi^{(24)}|\le23!!/\sqrt{2\pi}$
+by the normal Fourier integral. Use symmetry and the nearest anchor.
+For fast conditional evaluations take $Q=10^{10}$ and anchor at
+hundredths to 8. Evaluate degree five for density and CDF with
+fixed-point Horner arithmetic. The sixth derivatives are below ten
+in absolute value by the same Fourier bound. Taylor and tail clipping
+cost under $.001/Q$ each. Density anchors use integer powers of
+enclosed exponentials at $-1/128$ and $-1/20000$, with 20 and 12
+Taylor terms respectively.
+
+\newpage
+\section{Audit trail and limits}\label{sec:credit}
+
+Each standardized argument is affine in at most two bin indices
+of absolute value at most 181. Flooring its coefficients in units of
+$10^{-14}$ with error below two units each, then flooring the result
+in units of $1/Q$, costs below $1.08/Q$. Both functions are
+1-Lipschitz. Horner coefficient errors are below $2/Q$, each
+multiplication loses less than $1/Q$ and the local argument is at most
+$.01$. Thus $6/Q$ suffices per evaluation. Subtract six units from
+the density and twelve from each CDF difference, cutting negatives
+to zero. All retained masses are lower bounds for the positive
+quadrature sums. Ranges are checked. Horner products are bounded by
+$2Q^2/100$ and accumulating a cell costs less than $.06Q^2<2^{63}$.
+Discarding extra cells on a floating estimate can only reduce the sum.
+
+\head{Propagation.}
+Use $10^{12}$ units for probability and $10^8$ for values, flooring
+products after summation. Zero-pad to the full convolution width.
+Pack nonnegative integers as digits in base $10^{21}$. The reversed
+kernel gives correlation by integer multiplication. No carry is
+possible because each coefficient is at most $10^{20}$. Extend the
+high edges for Lemma 4 before correlation. For its lower bounds,
+omitted mass and floors cannot inflate success. Subtract $10^{-8}$
+per step for both quadratures. The three computed integers before
+this allowance are $99011695,80313875,80141219$.
+For the original policy and converse, retained mass exceeds
+$1-3\cdot10^{-7}$ in every kernel. Applying the same quadrature
+bound to a payoff and its complement covers both error directions,
+including all discarded cells. Allow $4\cdot10^{-7}$ per step
+including flooring of the value. Suprema, minima and probability
+averages are nonexpansive in maximum norm. The four-read calculation
+starts with a lower enclosure using a Taylor bound for $e^{.1}$.
+Its successive origin values in the same units are
+$10082297,7578560,5268686,3562708$.
+
+\head{Independent check.}
+The \paperrepo{} include the exact inputs and a claim index. A separate
+implementation integrates the force equation, brackets light time, uses
+the bivariate normal correlation integral \cite{plackett} and Fourier
+convolutions, propagates the original rule forward and bounds failure
+for the new rule. The three latter success calculations agree within
+$.000002$. These comparisons test implementation error. The inequalities
+use the interval and integer arguments above, assuming correct execution
+of the arithmetic and array operations. No simulation or machine-checked
+formal proof is claimed.
+
+\head{Interpretation and credit.}
+If reading all images is cheap, the saving may have little practical
+value. Three known orbits are a substantial gift. More alternatives,
+different costs, a fitted response, or a discovery search would need a
+new analysis. Chris Hadad directed the research, set its constraints and
+commissioned this paper. OpenAI Codex using GPT-6.3 Astra developed the
+constructions, proofs, numerical checks, figure and manuscript. Other
+Codex instances contributed an early geometric analysis and internal
+critical review. No independent human validation or peer review is
+implied. No survey images or object records enter this experiment.
+\newpage
+\section{Relation to earlier work}\label{app:prior}
+
+The earlier public note \cite{note} gives the fixed proof and the five-read
+rule for exact light. It left five versus six open with a brightness
+floor. Equations~\eqref{eq:scores}--\eqref{eq:policy} and Lemmas 3--4
+settle that question here. The same bounds give an explicit neighborhood
+and a way to certify a switch of actions without proving that its
+continuation values are monotone. Correlated quantization \cite{suresh}
+and monotonicity in dynamic programming \cite{jiang} have separate
+established uses.
+
+Adaptive gains are known. Three-way discrimination can improve in
+error exponent \cite{nav}. The distinction between choosing the
+measurement and choosing when to stop is central to \cite{nj}.
+Fixed-horizon verification, finite anomaly bounds, sequential composite
+testing, exponents and finite composite-error bounds are treated in
+\cite{knm,anomaly,desh,vij,vera}. The question here demands two
+integer minima on a nonrepeatable menu, a common decision for two
+rivals and a separate finite guarantee against each. The astronomical
+motivation comes from recovery timing \cite{bk}, adaptive design
+\cite{loredo,hees}, stacking losses \cite{ger} and the need to evaluate
+competing links \cite{han}. We make no priority claim.
+
+\begingroup\small
+% Keep the literal heading in the structure tree as well as the outline.
+\pdfbookmark[1]{References}{references}
+\patchcmd{\thebibliography}{\section*{\refname}}{\section*{References}}{}{}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.8pt}
+\setlength{\parskip}{0pt}
+\bibitem{note} C. Hadad, research direction.
+\href{https://github.com/chris-hadad/gaia-hidden-lenses/tree/cac3baead2f1928603e0ff22a41f2406897d9c10}{Five nights or eight?}
+Public research note, 21 December 2026, revision \texttt{cac3baea}.
+\bibitem{nav} S. Nitinawarat, G. Atia and V. V. Veeravalli.
+Controlled sensing for multihypothesis testing. \arxiv{1205.0858v6}, Sec.~V.
+\bibitem{nj} M. Naghshvar and T. Javidi.
+Sequentiality and adaptivity gains in active hypothesis testing. \arxiv{1211.2291}.
+\bibitem{knm} D. Kartik, A. Nayyar and U. Mitra.
+Fixed-horizon active hypothesis testing. \arxiv{1911.06912}.
+\bibitem{anomaly} D. Kartik, A. Nayyar and U. Mitra.
+Testing for anomalies: Active strategies and non-asymptotic analysis.
+\arxiv{2005.07696}, Thm.~2.
+\bibitem{desh} A. Deshmukh, S. Bhashyam and V. V. Veeravalli.
+Sequential controlled sensing for composite multihypothesis testing. \arxiv{1910.12697}.
+\bibitem{vij} S. Vijayan and H. Mandal.
+PDE-based bounds on optimal exponents in active simple hypothesis testing.
+\arxiv{2610.36657}.
+\bibitem{vera} E. Vera-Sig\"uenza and A. R. Esposito.
+Finite sample bounds for composite hypothesis testing. \arxiv{2608.28068v2}.
+\bibitem{suresh} A. T. Suresh, Z. Sun, J. Ro and F. Yu.
+\href{https://proceedings.mlr.press/v162/suresh22a.html}{Correlated quantization for distributed mean estimation and optimization}.
+PMLR 162, 20856--20876 (2022).
+\bibitem{jiang} D. R. Jiang and W. B. Powell.
+An approximate dynamic programming algorithm for monotone value functions.
+\arxiv{1401.1590v6}.
+\bibitem{smith} A. Smith and A. Thakurta.
+Fully adaptive composition for Gaussian differential privacy. \arxiv{2210.17520}, Thm.~1.
+\bibitem{plackett} R. L. Plackett.
+\href{https://doi.org/10.1093/biomet/41.3-4.351}{A reduction formula for normal multivariate integrals}.
+Biometrika 41, 351--360 (1954).
+\bibitem{bk} G. Bernstein and B. Khushalani.
+Orbit fitting and uncertainties for Kuiper Belt objects. \arxiv{astro-ph/0008348}, Sec.~4.
+\bibitem{loredo} T. J. Loredo. Bayesian adaptive exploration. \arxiv{astro-ph/0409386}.
+\bibitem{hees} A. Hees et al. An adaptive scheduling tool to optimize measurements
+to reach a scientific objective. \arxiv{1906.03099}, Sec.~2.
+\bibitem{ger} A. Geringer-Sameth, N. Golovich and K. Iwabuchi.
+Multi-year stacking searches for solar system bodies. \arxiv{2509.25428}, Sec.~3.
+\bibitem{han} T. Han et al. Eleven trans-Neptunian objects and eight candidates
+discovered by TESS. \arxiv{2611.18452v1}, Secs.~2.4--2.6.
+\end{thebibliography}
+\endgroup
+\end{document}

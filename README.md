@@ -2,6 +2,8 @@
 
 **A test of three artificial orbits** · [Try the calendar](#try-the-calendar) · [Reproduce the result](checks/README.md)
 
+[**Read the draft preprint**](paper/five-nights.pdf) · [Source and new checks](paper/README.md) · [Proof index](paper/PROOF.md)
+
 One faint body could be following any of three paths. On the same
 night next year, two of the paths lead to almost exactly the same
 place. The third leads somewhere else. An archive contains 43 useful
@@ -12,6 +14,13 @@ to look?
 Those are the minimum numbers in this particular experiment.
 The cost is the number of distinct nights read from the archive.
 The order can run backward in time.
+
+**New in the paper.** Five still suffice if any night can be
+brighter than a known minimum and the background noise stays
+fixed. The new rule adds the same random number to two scores
+before rounding them. It guarantees over 80.14% power for each
+rival with fewer than 0.989% false alarms. The original rule
+below assumes known light. [What changed](paper/PROOF.md).
 
 ![Different nights distinguish different orbits. The first alternative is easiest to see early, the second near the middle. A mixed calendar samples both regions.](nights.svg)
 
@@ -28,16 +37,16 @@ choose its nights.
 | Using earlier readings | Even four with fully adaptive choices give less than 78% | A five-night rule gives at least 80.16% |
 | Using one decision after three readings | The same seven-night limit applies to choices fixed in advance | A simple six-night rule gives at least 80.34%, even with changes in brightness above the specified floor |
 
-The first two rows assume known light levels. The last row gives
-a more forgiving rule. The noise law still has to hold. An error
+The first two rows describe the original comparison with known
+light levels. The last row gives a simpler alternative. An error
 of **0.01 magnitude** in the wrong direction breaks both guarantees
-of the particular five-night rule. [What survives calibration error](BRIGHTNESS.md).
+of the original five-night rule. [What survives calibration error](BRIGHTNESS.md).
 
 ## Why the timing matters
 
 One rival hides near the middle of the season. The other hides near
 the ends. Measuring only the easiest part of either track can make
-the other almost impossible to distinguish. The five-night rule
+the other almost impossible to distinguish. The original five-night rule
 keeps two scores, one for each rival. Whichever is ahead tells
 the rule which set of nights to use next. The final decision
 accounts for how those scores changed the choice.

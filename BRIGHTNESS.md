@@ -113,9 +113,14 @@ The bounds therefore hold for arbitrary nightly increases
 within the stated noise law. The eight-night fixed rule has
 the same favorable test signs. The seven-night obstruction
 survives because the constant-brightness case is still allowed.
-Thus the wider class needs **five or six** adaptive nights
-and exactly eight fixed nights. The five-night rule has not
-been proved sufficient for this larger class.
+This argument left the adaptive minimum at **five or six**.
+The [draft preprint](paper/five-nights.pdf) settles it at
+**five**, compared with exactly eight fixed nights. The
+new rule changes the choice threshold and rounds the two
+increments with a common random offset. Its proof allows a
+brighter image to change which night is read next.
+[Check the new result](paper/PROOF.md). The simpler rule in
+this section makes just one intermediate choice.
 
 ## Size of an additional error
 

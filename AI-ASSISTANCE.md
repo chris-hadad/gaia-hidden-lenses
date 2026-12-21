@@ -20,3 +20,15 @@ are included. The optional extended computation relies on
 NumPy installed separately. Research papers and mission teams
 are credited for prior work and instrument information.
 No endorsement is implied.
+
+## Draft preprint
+
+Chris Hadad commissioned [the paper](paper/README.md) and
+directed the research. OpenAI Codex using GPT-6.3 Astra
+developed the shared-rounding argument, the bound for changes
+of night, the neighborhood of orbits, the error certificates
+and independent calculations. It wrote the manuscript and
+software and prepared the plot and PDF. Separate Codex instances
+reviewed the mathematics and reading materials internally.
+These checks do not establish independent human validation.
+The paper is a draft pending outside review and submission.
