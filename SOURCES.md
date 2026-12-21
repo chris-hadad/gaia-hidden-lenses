@@ -27,7 +27,7 @@ There is substantial prior work on combining two missions. [Makarov](https://arx
 
 [Álvarez-Esteban and colleagues, Proposition 2](https://arxiv.org/pdf/1205.1950#page=5) connect common retained distributions with total variation. [Inouzhe Valdes](https://arxiv.org/abs/2611.33039) studies finite-sample certification of contamination. We applied the common-mass principle to a specific population of Kepler orbits. The analytic disk calculation followed two numerical integrations. The bound on the unrounded projected velocity and the one-historical-star extension also followed the initial design. We make no priority claim.
 
-An internal design review caught a missing ordinary-only control in the risk calculation and required a separate justification of the second mass-ratio branch. The exposure patterns, joint errors, occurrence limits, synthetic tests and interpretations here remain our assumptions and calculations.
+An internal design review caught a missing ordinary-only control in the risk calculation and required a separate justification of the second mass-ratio branch. The result review required an explicit Gaussian error law and clarification that the old-only upper bound discloses velocities in common ordinary-clock units. The exposure patterns, joint errors, occurrence limits, synthetic tests and interpretations here remain our assumptions and calculations.
 
 ## What changed in the third study
 

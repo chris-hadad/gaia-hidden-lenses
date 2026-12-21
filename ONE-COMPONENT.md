@@ -89,7 +89,7 @@ Add both reconstruction costs to the upper bound on the square root of Q. Square
 
 Keep the geometric admission bit and, on return, both coordinates of the old position and slope. Do not reveal the numerical modern position or any modern-motion flag. An all-ordinary pair of parents suffices to give a ceiling. Here are details for [the calculation](checks/baseline/early_motion.py).
 
-At the old epoch use stationarity to pair a true position and opposite velocities. The two signs are equally likely before the modern cut. Reveal the old physical state except this sign, and all the independent modern noise and the shared trend. For a linear orbit, conditional on the position error the remaining old slope noise has minimum SD above .69 km/s. At a standardized ordinary velocity length squared w the two symmetric Gaussian mixtures have Hellinger loss at most
+At the old epoch use stationarity to pair a true position and opposite velocities. The two signs are equally likely before the modern cut. Reveal the common old position and the unordered pair of **ordinary-clock** velocities {v, −v} under both laws. Keep the sign hidden. Internally the faster law uses {dv, −dv}, with d = 1.15. Revealing the actual speed would give away extra information. Also reveal the independent modern noise and shared trend. For a linear orbit, conditional on the position error the remaining old slope noise has minimum SD above .69 km/s. At a standardized ordinary velocity length squared w the two symmetric Gaussian mixtures have Hellinger loss at most
 
 ```math
  B(w)={\cosh w+\cosh(d^2w)-2\cosh(dw)\over

@@ -29,6 +29,8 @@ Here f is 2π times the elapsed years since 2000. G adds a colour column 0.32 ti
 
 The diagonal weights use a per-star SD of 3.05, .085 and .047 mas for H, E and G respectively, times 1 + 0.18 cos(2a+f). Only the colour coefficient has a penalty in the matrix Λ. Keep the two positions and two motions at each epoch. A static parallax in these columns is fitted out. Changing parallax, a nonlinear sky frame and imperfect common-motion removal need separate calibration.
 
+The scan errors, colour deviations, added old-slope noise, differential trend and extra registration error in the [one-star version](ONE-STAR.md) are jointly centered Gaussian and independent of the orbits. Their independent coordinates and scans share only the terms specified below. Draw them afresh for each system.
+
 For simulated errors inflate the per-star scan SDs by 1.10, 1.37 and 1.20 respectively. Correlation .12 between the two stars makes the differential scan SD √1.76 times a single one. Shared recent scans have correlation .60 across releases. Draw independent true colour deviations from the stated prior. Add .20 mas/year of independent error per H slope per star, and a common differential trend per pair with SD .006 mas/year, zero at 2017.5. Use independent systems. These joint values are **assumptions**. [Brandt](https://arxiv.org/abs/2105.11662) describes actual cross-calibration for EDR3. It does not calibrate our model.
 
 | Relative measurement error, m/s per coordinate | Longer | Shorter |

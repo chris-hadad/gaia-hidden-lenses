@@ -31,7 +31,7 @@ Keep the derived position, the recent relative position, and the recent relative
 
 Use the [two-orbit model](TWO-MISSIONS.md), the same amplitude labels and the corresponding host mass, .6 for A and .4 for B. Only one hidden pair per system. The wide motion has coefficients .4 and −.6 on A and B respectively. Reverse the light axes on B to couple the two placements to the same apparent relative perturbation on G. The recent selection and rejection probabilities then agree. The fit still has to pay for the real curvature of both components.
 
-Before adding the shared differential trend, let C be the covariance of the four recent B parameters, D that of the difference between the recent stars and F that of the old A position including a stipulated .20 mas of independent registration noise per coordinate. With K the horizontal stack of −I and T times I, the covariance blocks for the derived position and the recent difference are
+Before adding the shared differential trend, let C be the covariance of the four recent B parameters, D that of the difference between the recent stars and F that of the old A position including a stipulated independent, centered Gaussian registration error of SD .20 mas per coordinate. With K the horizontal stack of −I and T times I, the covariance blocks for the derived position and the recent difference are
 
 ```math
  \begin{pmatrix}
