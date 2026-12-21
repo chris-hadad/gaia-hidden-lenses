@@ -43,8 +43,7 @@ There is a second difficulty even with the target brightness known exactly. Supp
 
 [Run the numerical check](checks/window_alias.py) with the standard library. Both directions of a $4/3$ mas shift are included.
 
-<details>
-<summary>Construction and positivity check</summary>
+### Construction and positivity check
 
 Let $L$ be the distribution of the [two image offsets](COMPONENT.md) at $u=1$, with their fluxes divided by $A$. Denote its mean by $\delta$, variance by $V$, and set $h=\delta/2$. Let $B$ be a centred unit density. Use the following two candidate instrument responses, before applying the lens.
 
@@ -70,8 +69,6 @@ H=a\,\mathrm{sgn}(x)E_{600}+c(E_{1200}-b_0E_{600}).
 The required moments follow by symmetry. The [code](checks/window_alias.py) integrates the moments with the substitution $x=600\tan t$. Both final responses have variance about 6,319.42 mas². The integrated absolute size of the tail adjustment alone is at most 0.000397. The central profiles differ too.
 
 Inside 600 mas the responses are positive mixtures. In the tails, $|E_d'|\le |g'|$ by differentiating the expression above. The maximum shift of any translated copy of $g$ in the construction is $\ell=\max(|h|,\max_{y\in\mathrm{supp}(L)}|y-h|)$. For $|x|>600$, each translated derivative points downhill away from the centre. Its magnitude is at least $(1-\ell/600)\exp(-3\ell/600)|g'(x)|$ by bounding the ratio of the linear factors in the derivative and the log slope of $(600^2+x^2)^{-3}$. Including the mixture weight gives a factor greater than 0.01191. The adjustment contributes at most $|a|+|c|(1+b_0)<0.01056$. Both tails therefore decrease to zero and remain positive.
-
-</details>
 
 This example lets the target response differ between hypotheses. It would fail if an independent calibration fixed that shape. A second star known to have the same profile, a wider aperture or a response tied across many dates could also expose the difference. The calculation says what assumptions need testing. It gives no evidence that either constructed profile describes Gaia.
 
