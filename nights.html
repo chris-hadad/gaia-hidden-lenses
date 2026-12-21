@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Five nights or eight? · Try a calendar</title>
+<style>
+:root{--bg:#f7f6f1;--fg:#162e3c;--paper:#fffefa;--ink:#425666;--rail:#c9d1cf;--a:#00675e;--b:#a73920;--wash:#eeeede;--em:#16374b;--on:#fff;--ring:#6e53a5}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1b23;--fg:#edf6f7;--paper:#102831;--ink:#bcd0d8;--rail:#42616c;--a:#69dfc3;--b:#ffab8d;--wash:#293e43;--em:#b9e9f5;--on:#0c212a;--ring:#d7b8ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:36px clamp(14px,4vw,44px) 64px}
+h1,h2,h3,p{margin:0}
+h1{font:600 clamp(2.35rem,6.6vw,4.9rem)/1.08 Georgia,serif;letter-spacing:-.036em;margin:12px 0 16px}
+h2{font-size:1.35rem;line-height:1.25;letter-spacing:-.02em}
+p{max-width:74ch;margin:8px 0 12px}
+.eyebrow{font-weight:700;letter-spacing:.13em;font-size:.76rem;color:var(--a);text-transform:uppercase}
+.intro{font-size:clamp(1rem,2.2vw,1.18rem);max-width:65ch}
+small,.caption{color:var(--ink);font-size:.9rem}
+.panel{background:var(--paper);border:1px solid var(--rail);border-radius:18px;padding:clamp(14px,3vw,28px);margin-top:24px}
+.toolbar,.legend,.spread{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.toolbar{margin:18px 0 8px;gap:8px}
+.legend{gap:20px;font-size:.95rem;font-weight:650}
+.a{color:var(--a)}.b{color:var(--b)}
+button{min-height:42px;padding:8px 14px;border:1px solid var(--rail);border-radius:9px;background:var(--paper);color:var(--fg);font:600 .95rem/1.3 system-ui;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--ink);background:var(--wash)}
+button[aria-pressed=true],button.picked{background:var(--em);color:var(--on);border-color:var(--em)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+button:disabled{color:var(--ink);cursor:default;background:var(--bg)}
+#plot{display:block;width:100%;height:263px;margin:8px 0;color:var(--ink)}
+text{fill:currentColor;font-size:13px;font-variant-numeric:tabular-nums}
+#pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(49px,1fr));gap:6px}
+#pick button{padding:6px 2px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rail);padding:17px 0;margin:18px 0 8px;gap:14px}
+.big{font-weight:650;letter-spacing:-.04em;display:block;font-size:clamp(1.55rem,3.8vw,2.15rem);font-variant-numeric:tabular-nums}
+#selection,.note{font-size:.93rem;color:var(--ink);min-height:1.6em}
+#verdict{font-weight:650}
+aside{border-left:3px solid var(--a);padding-left:15px;margin:20px 0 8px}
+details{margin:16px 0 0}
+summary{cursor:pointer;font-weight:600;min-height:42px}
+table{border-collapse:collapse;font-size:.92rem;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:7px;border-top:1px solid var(--rail)}
+td:first-child,th:first-child{text-align:left}
+input[type=range]{width:100%;margin:0;accent-color:var(--a);min-height:32px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:600;display:block;min-width:0}
+#order{line-height:1.6;overflow-wrap:anywhere}
+.output{margin-top:16px;padding:12px 15px;background:var(--wash);border-radius:12px}
+footer{margin-top:24px;color:var(--ink)}
+@media(max-width:550px){main{padding-top:22px}.summary{grid-template-columns:1fr 1fr}.summary div:last-child{grid-column:1 / -1}.controls{grid-template-columns:1fr;gap:8px}.toolbar button{padding:7px 11px}.legend{gap:12px}#plot{height:229px}}
+</style>
+</head>
+<body><main>
+<div class="eyebrow">Artificial orbits · 43 nights</div>
+<h1>Five nights or eight?</h1>
+<p class="intro">One orbit predicts a different destination from the other two. To challenge it, you need a calendar that can catch both alternatives. Try choosing the nights in advance, then see how the choice can change as you learn.</p>
+<noscript>This local page needs JavaScript. The study guide and the static figure describe all results without it.</noscript>
+<section class="panel" aria-labelledby="fixedTitle">
+<div class="spread"><h2 id="fixedTitle">Choose up to eight nights</h2><div class="legend"><span class="a">● &nbsp;Orbit A</span><span class="b">◆ &nbsp;Orbit B</span></div></div>
+<p class="caption">Height shows how far a night's image is from the reference in units of noise. Higher means easier to distinguish. Shading marks your dates.</p>
+<div id="presets" class="toolbar">
+<button data-set="center">Center</button><button data-set="ends">Ends</button><button data-set="mixed">Mixed</button><button data-set="seven">Seven nights</button><button data-set="empty">Clear</button>
+</div>
+<svg id="plot" role="img" aria-label="Image separation by day for A and B. Values are listed below the date buttons."></svg>
+<div class="spread"><strong id="count">0 of 8 selected</strong><small>Days from midseason</small></div>
+<p id="selection"></p>
+<div id="pick" role="group" aria-label="Dates in days from midseason"></div>
+<div aria-live="polite" aria-atomic="true">
+<div class="summary">
+<div><small>Distance to A</small><span class="big a" id="da"></span></div>
+<div><small>Distance to B</small><span class="big b" id="db"></span></div>
+<div><small>Worst power lies between</small><span id="power" class="big"></span></div>
+</div>
+<p id="verdict"></p>
+</div>
+<p class="caption">Target of 80% power with at most 1% false alarms. The lower bound uses a 0.6% and 0.4% split, or a 1% random choice if that does better. The upper bound gives the test advance knowledge of the harder rival. The gap is uncertainty about the best rule for these dates. Display values are rounded.</p>
+<details><summary>Read all nightly distances</summary><table><thead><tr><th scope="col">Day</th><th scope="col">A</th><th scope="col">B</th><th scope="col">Selected</th></tr></thead><tbody id="nightRows"></tbody></table></details>
+</section>
+<section class="panel" aria-labelledby="learn">
+<h2 id="learn">Follow the five-night rule</h2>
+<p>Start with day −56. Each reading changes both scores. If A leads or ties, take the next unused early date. If B leads, take the next unused date near the middle. Reading can move backward in an archive.</p>
+<p class="note" id="order"></p>
+<div class="controls"><label for="ia">A increment <output id="va" for="ia"></output><input id="ia" type="range" min="-60" max="60" step="1" value="-14"></label>
+<label for="ib">B increment <output id="vb" for="ib"></output><input id="ib" type="range" min="-60" max="60" step="1" value="2"></label></div>
+<div class="toolbar"><button id="add" class="picked">Use these increments</button><button id="restart">Start over</button></div>
+<div class="output" aria-live="polite"><strong id="next"></strong><div id="scores"></div></div>
+<p class="caption">These are invented score changes in tenths of a natural log likelihood, not measurements or random trials. The sliders cover a small part of the possible range. On the fifth night report the alternative if A reaches 3.1 or B reaches 2.6. The full rule refuses extreme values as specified in the study.</p>
+</section>
+<aside><strong>What the calculations establish</strong><p>For these three orbits with known flux and Gaussian errors, five adaptive nights suffice and four cannot. No seven choices made in advance reach the goal, even with randomization. Eight fixed nights suffice. The example assumes the possible orbits are already known.</p></aside>
+<footer class="caption">Offline companion to the moving-objects study. Read the included guide for proofs, calibration limits, credits and code.</footer>
+</main>
+<script>
+"use strict";
+const nights = [[-56,3.498259135,0.08035444,0.341341601],[-54,3.20447833,0.038350124,0.173541006],[-52,2.911710001,0.026492185,0.01828314],[-48,2.330663793,0.094545119,-0.239116754],[-46,2.067707919,0.169481857,-0.34493141],[-44,1.820932685,0.269987117,-0.424970712],[-42,1.582423569,0.396224252,-0.48444474],[-38,1.154399161,0.703544738,-0.561116114],[-36,0.965665749,0.881960626,-0.574943803],[-34,0.80134178,1.056472988,-0.582319066],[-32,0.650355367,1.260964425,-0.563753291],[-28,0.416449658,1.631986442,-0.513130488],[-26,0.318378416,1.8337893,-0.475833338],[-24,0.241655082,2.01902106,-0.432318783],[-22,0.181600269,2.191636452,-0.378763186],[-18,0.091940919,2.502759609,-0.282220809],[-6,0.003735739,3.134646419,-0.032954823],[-4,0.001708707,3.186832559,-0.008378514],[-2,0.000844211,3.23019152,0.010191137],[2,0.000523606,3.249233192,0.027882635],[4,0.000592619,3.236499607,0.026822123],[6,0.000781032,3.192763825,0.019623865],[8,0.001302638,3.143586498,0.005968548],[12,0.004824936,2.99803293,-0.038958865],[14,0.009024653,2.902247189,-0.069150096],[16,0.015707899,2.802350364,-0.102221908],[18,0.026025501,2.661077992,-0.141368158],[22,0.059833954,2.377768022,-0.225036121],[24,0.086219891,2.216146643,-0.263660669],[26,0.118929485,2.036962512,-0.310975158],[28,0.161451049,1.85364172,-0.345598553],[32,0.271973134,1.469708258,-0.418013301],[34,0.338441334,1.287777535,-0.444155288],[36,0.420109115,1.099326096,-0.453032954],[38,0.513370702,0.909383204,-0.466141084],[42,0.728448577,0.576114006,-0.440181437],[44,0.849237899,0.432776033,-0.411644389],[46,0.968842441,0.311708695,-0.362705732],[48,1.116967871,0.205383594,-0.294496002],[52,1.415485543,0.074391962,-0.120359914],[54,1.563196514,0.049284906,-0.005626966],[56,1.721571986,0.052838047,0.123353324],[58,1.892783231,0.08464167,0.269637156]];
+const presets={center:[-6,-4,-2,2,4,6,8,12],ends:[-56,-54,-52,-48,52,54,56,58],mixed:[-56,-54,-52,-48,-2,2,4,6],seven:[-56,-54,-52,-2,2,4,6],empty:[]};
+const $=id=>document.getElementById(id);
+const selected=new Set();
+const fmt=n=>String(n).replace("-","−");
+function cdf(x){
+ const t=1/(1+.2316419*Math.abs(x));
+ const q=.3989422804014327*Math.exp(-.5*x*x)*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));
+ return x<0?q:1-q;
+}
+function bounds(a,b){
+ const low=Math.min(cdf(a-2.5121443279304616),cdf(b-2.6520698079021954));
+ return [Math.max(.01,low),Math.max(.01,cdf(Math.min(a,b)-2.3263478740408408))];
+}
+function plot(){
+ const panel=$("plot"), w=panel.clientWidth,h=panel.clientHeight,x=d=>34+(d+60)*(w-49)/120,y=z=>h-40-z*(h-58)/2;
+ panel.replaceChildren();
+ const create=(name,attrs,s)=>{const e=document.createElementNS(panel.namespaceURI,name);for(const k in attrs)e.setAttribute(k,attrs[k]);if(s!==undefined)e.textContent=s;panel.append(e);};
+ for(const day of selected)create("rect",{x:x(day)-Math.max(2,(w-43)/120*.9),y:9,width:Math.max(4,(w-43)/120*1.8),height:h-41,fill:"var(--wash)"});
+ for(let v=0;v<=2;v+=.5){create("line",{x1:32,x2:w-9,y1:y(v),y2:y(v),stroke:"var(--rail)"});create("text",{x:25,y:y(v)+5,"text-anchor":"end"},String(v));}
+ for(const day of w<420?[-56,-28,0,28,56]:[-56,-42,-28,-14,0,14,28,42,56])create("text",{x:x(day),y:h-12,"text-anchor":"middle"},fmt(day));
+ const r=Math.min(5.2,Math.max(1.8,w/145));
+ for(const [day,a,b] of nights){
+  const mark={stroke:selected.has(day)?"var(--fg)":"none","stroke-width":1.25};
+  create("circle",{cx:x(day),cy:y(Math.sqrt(a)),r,fill:"var(--a)",...mark});
+  const dx=x(day),dy=y(Math.sqrt(b)),sz=r*1.27;
+  create("polygon",{points:[[dx,dy-sz],[dx+sz,dy],[dx,dy+sz],[dx-sz,dy]].map(p=>p.join(",")).join(" "),fill:"var(--b)",...mark});
+ }
+}
+function refresh(){
+ let a=0,b=0;const order=[];
+ for(const [day,x,y] of nights){
+  const on=selected.has(day),btn=$("d"+day);
+  btn.setAttribute("aria-pressed",String(on));btn.disabled=!on&&selected.size===8;
+  $("r"+day).textContent=on?"Yes":"";
+  if(on){a+=x;b+=y;order.push(day);}
+ }
+ for(const el of document.querySelectorAll("[data-set]"))el.setAttribute("aria-pressed",String(order.join()==presets[el.dataset.set].join()));
+ const A=Math.sqrt(a),B=Math.sqrt(b),[lo,hi]=bounds(A,B);
+ $("count").textContent=selected.size+" of 8 selected";
+ $("selection").textContent=order.length?order.map(fmt).join("  ·  ")+(order.length===8?"   —   Deselect a date to change it.":""):"Choose dates below or try a preset.";
+ $("da").textContent=A.toFixed(3);$("db").textContent=B.toFixed(3);
+ $("power").textContent=(lo*100).toFixed(1)+"% – "+(hi*100).toFixed(1)+"%";
+ $("verdict").textContent=lo>=.80001?"This fixed choice reaches the target.":hi<.79999?"Even knowing the harder rival, this fixed choice falls short.":selected.size<8?"The joint bound rules out every fixed choice of seven nights or fewer.":"These two bounds leave the answer open.";
+ plot();
+}
+function select(name){selected.clear();for(const d of presets[name])selected.add(d);refresh();}
+for(const [day,a,b] of nights){
+ const el=document.createElement("button");el.type="button";el.id="d"+day;el.textContent=fmt(day);
+ el.setAttribute("aria-label","Day "+day+", A "+Math.sqrt(a).toFixed(2)+", B "+Math.sqrt(b).toFixed(2));
+ el.addEventListener("click",()=>{if(selected.has(day))selected.delete(day);else if(selected.size<8)selected.add(day);refresh();});
+ $("pick").append(el);
+ const tr=document.createElement("tr");
+ for(const v of [fmt(day),Math.sqrt(a).toFixed(4),Math.sqrt(b).toFixed(4),""]){const e=document.createElement("td");e.textContent=v;tr.append(e);}
+ tr.lastChild.id="r"+day;$("nightRows").append(tr);
+}
+for(const el of document.querySelectorAll("[data-set]"))el.addEventListener("click",()=>select(el.dataset.set));
+select("mixed");window.addEventListener("resize",plot);
+const chain=[[-56,-54,-52,-48,-46],[2,4,-2,6]];
+let tally=[0,0],used=[0,0],dates=[];
+function label(){
+ $("va").textContent=fmt((Number($("ia").value)/10).toFixed(1));
+ $("vb").textContent=fmt((Number($("ib").value)/10).toFixed(1));
+}
+function update(){
+ const decline=tally.some(x=>Math.abs(x)>220),done=dates.length===5||decline;
+ const j=tally[0]>=tally[1]?0:1;
+ $("order").textContent="Dates read  ·  "+(dates.length?dates.map(fmt).join("  →  "):"None yet");
+ $("scores").textContent="A  "+fmt((tally[0]/10).toFixed(1))+"   ·   B  "+fmt((tally[1]/10).toFixed(1));
+ $("next").textContent=decline?"Outside the score grid. Keep the reference.":done?(tally[0]>=31||tally[1]>=26?"Report the alternative direction.":"Keep the reference direction."):"Next reading on day "+fmt(chain[j][used[j]])+"  ·  "+(dates.length+1)+" of 5";
+ for(const el of [$("add"),$("ia"),$("ib")])el.disabled=done;
+}
+$("add").addEventListener("click",()=>{const j=tally[0]>=tally[1]?0:1;dates.push(chain[j][used[j]++]);tally[0]+=Number($("ia").value);tally[1]+=Number($("ib").value);update();});
+$("restart").addEventListener("click",()=>{tally=[0,0];used=[0,0];dates=[];$("ia").value=-14;$("ib").value=2;label();update();});
+for(const id of ["ia","ib"])$(id).addEventListener("input",label);
+label();update();
+</script>
+</body>
+</html>

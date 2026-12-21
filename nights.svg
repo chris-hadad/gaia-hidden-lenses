@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="500" viewBox="0 0 1060 500" role="img" aria-labelledby="t d">
+<title id="t">Which nights distinguish each orbit?</title>
+<desc id="d">Separation from the reference in noise units for each night. A is strong early. B peaks near day zero. Eight selected dates span both periods.</desc>
+<rect width="1060" height="500" fill="#f7f6f1" rx="16"/>
+<g font-family="system-ui,sans-serif" fill="#162e3c">
+<text x="36" y="44" font-size="27" font-weight="700">How much can one night tell us?</text>
+<text x="37" y="77" font-size="19">Distance from the reference image, in noise units</text>
+<circle cx="710" cy="43" r="6.5" fill="#00675e"/><text x="727" y="50" font-size="20">Orbit A</text>
+<path d="M865 35l8 8-8 8-8-8z" fill="#aa3920"/><text x="882" y="50" font-size="20">Orbit B</text>
+<rect x="111.125" y="100" width="79.75" height="318" fill="#e6e6d7"/>
+<rect x="502.625" y="100" width="79.75" height="318" fill="#e6e6d7"/>
+<path d="M93 344.0H963" stroke="#bcc6c4"/>
+<text x="76" y="350.0" text-anchor="end" font-size="18">0</text>
+<path d="M93 283.0H963" stroke="#bcc6c4"/>
+<text x="76" y="289.0" text-anchor="end" font-size="18">0.5</text>
+<path d="M93 222.0H963" stroke="#bcc6c4"/>
+<text x="76" y="228.0" text-anchor="end" font-size="18">1</text>
+<path d="M93 161.0H963" stroke="#bcc6c4"/>
+<text x="76" y="167.0" text-anchor="end" font-size="18">1.5</text>
+<path d="M93 100.0H963" stroke="#bcc6c4"/>
+<text x="76" y="106.0" text-anchor="end" font-size="18">2</text>
+<text x="93.0" y="377" text-anchor="middle" font-size="17">−60</text>
+<text x="238.0" y="377" text-anchor="middle" font-size="17">−40</text>
+<text x="383.0" y="377" text-anchor="middle" font-size="17">−20</text>
+<text x="528.0" y="377" text-anchor="middle" font-size="17">0</text>
+<text x="673.0" y="377" text-anchor="middle" font-size="17">20</text>
+<text x="818.0" y="377" text-anchor="middle" font-size="17">40</text>
+<text x="963.0" y="377" text-anchor="middle" font-size="17">60</text>
+<circle cx="122.00" cy="115.82" r="5.6" fill="#00675e"/>
+<circle cx="136.50" cy="125.61" r="5.6" fill="#00675e"/>
+<circle cx="151.00" cy="135.82" r="5.6" fill="#00675e"/>
+<circle cx="180.00" cy="157.75" r="5.6" fill="#00675e"/>
+<circle cx="194.50" cy="168.57" r="5.6" fill="#00675e"/>
+<circle cx="209.00" cy="179.37" r="5.6" fill="#00675e"/>
+<circle cx="223.50" cy="190.53" r="5.6" fill="#00675e"/>
+<circle cx="252.50" cy="212.92" r="5.6" fill="#00675e"/>
+<circle cx="267.00" cy="224.11" r="5.6" fill="#00675e"/>
+<circle cx="281.50" cy="234.79" r="5.6" fill="#00675e"/>
+<circle cx="296.00" cy="245.61" r="5.6" fill="#00675e"/>
+<circle cx="325.00" cy="265.27" r="5.6" fill="#00675e"/>
+<circle cx="339.50" cy="275.16" r="5.6" fill="#00675e"/>
+<circle cx="354.00" cy="284.03" r="5.6" fill="#00675e"/>
+<circle cx="368.50" cy="292.01" r="5.6" fill="#00675e"/>
+<circle cx="397.50" cy="307.01" r="5.6" fill="#00675e"/>
+<circle cx="484.50" cy="336.54" r="5.6" fill="#00675e"/>
+<circle cx="499.00" cy="338.96" r="5.6" fill="#00675e"/>
+<circle cx="513.50" cy="340.46" r="5.6" fill="#00675e"/>
+<circle cx="542.50" cy="341.21" r="5.6" fill="#00675e"/>
+<circle cx="557.00" cy="341.03" r="5.6" fill="#00675e"/>
+<circle cx="571.50" cy="340.59" r="5.6" fill="#00675e"/>
+<circle cx="586.00" cy="339.60" r="5.6" fill="#00675e"/>
+<circle cx="615.00" cy="335.53" r="5.6" fill="#00675e"/>
+<circle cx="629.50" cy="332.41" r="5.6" fill="#00675e"/>
+<circle cx="644.00" cy="328.71" r="5.6" fill="#00675e"/>
+<circle cx="658.50" cy="324.32" r="5.6" fill="#00675e"/>
+<circle cx="687.50" cy="314.16" r="5.6" fill="#00675e"/>
+<circle cx="702.00" cy="308.18" r="5.6" fill="#00675e"/>
+<circle cx="716.50" cy="301.93" r="5.6" fill="#00675e"/>
+<circle cx="731.00" cy="294.98" r="5.6" fill="#00675e"/>
+<circle cx="760.00" cy="280.38" r="5.6" fill="#00675e"/>
+<circle cx="774.50" cy="273.03" r="5.6" fill="#00675e"/>
+<circle cx="789.00" cy="264.92" r="5.6" fill="#00675e"/>
+<circle cx="803.50" cy="256.59" r="5.6" fill="#00675e"/>
+<circle cx="832.50" cy="239.87" r="5.6" fill="#00675e"/>
+<circle cx="847.00" cy="231.57" r="5.6" fill="#00675e"/>
+<circle cx="861.50" cy="223.92" r="5.6" fill="#00675e"/>
+<circle cx="876.00" cy="215.06" r="5.6" fill="#00675e"/>
+<circle cx="905.00" cy="198.85" r="5.6" fill="#00675e"/>
+<circle cx="919.50" cy="191.47" r="5.6" fill="#00675e"/>
+<circle cx="934.00" cy="183.93" r="5.6" fill="#00675e"/>
+<circle cx="948.50" cy="176.15" r="5.6" fill="#00675e"/>
+<path d="M122.00 302.42l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M136.50 313.11l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M151.00 317.14l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M180.00 299.49l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M194.50 286.77l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M209.00 273.61l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M223.50 260.21l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M252.50 234.67l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M267.00 222.43l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M281.50 211.60l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M296.00 200.00l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M325.00 181.15l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M339.50 171.79l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M354.00 163.65l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M368.50 156.39l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M397.50 143.99l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M484.50 121.00l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M499.00 119.21l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M513.50 117.73l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M542.50 117.09l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M557.00 117.52l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M571.50 119.01l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M586.00 120.69l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M615.00 125.76l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M629.50 129.16l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M644.00 132.77l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M658.50 137.98l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M687.50 148.88l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M702.00 155.38l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M716.50 162.88l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M731.00 170.90l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M760.00 189.10l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M774.50 198.55l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M789.00 209.08l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M803.50 220.66l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M832.50 244.40l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M847.00 256.74l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M861.50 268.89l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M876.00 281.71l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M905.00 303.72l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M919.50 309.92l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M934.00 308.96l7 7-7 7-7-7z" fill="#aa3920"/>
+<path d="M948.50 301.51l7 7-7 7-7-7z" fill="#aa3920"/>
+<rect x="118.0" y="396" width="8" height="20" rx="1" fill="#172e3d"/>
+<rect x="132.5" y="396" width="8" height="20" rx="1" fill="#172e3d"/>
+<rect x="147.0" y="396" width="8" height="20" rx="1" fill="#172e3d"/>
+<rect x="176.0" y="396" width="8" height="20" rx="1" fill="#172e3d"/>
+<rect x="190.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="205.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="219.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="248.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="263.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="277.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="292.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="321.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="335.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="350.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="364.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="393.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="480.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="495.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="509.5" y="396" width="8" height="20" rx="1" fill="#172e3d"/>
+<rect x="538.5" y="396" width="8" height="20" rx="1" fill="#172e3d"/>
+<rect x="553.0" y="396" width="8" height="20" rx="1" fill="#172e3d"/>
+<rect x="567.5" y="396" width="8" height="20" rx="1" fill="#172e3d"/>
+<rect x="582.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="611.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="625.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="640.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="654.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="683.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="698.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="712.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="727.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="756.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="770.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="785.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="799.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="828.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="843.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="857.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="872.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="901.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="915.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="930.0" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<rect x="944.5" y="401" width="8" height="10" rx="1" fill="#b1bcbd"/>
+<text x="528" y="450" font-size="19" text-anchor="middle">Days from the middle of the season</text>
+<text x="528" y="479" font-size="17" text-anchor="middle">Dark bars mark a fixed choice of eight nights. All 43 dates are artificial.</text>
+</g></svg>
