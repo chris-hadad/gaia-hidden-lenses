@@ -2,7 +2,7 @@
 
 [Gaia guide](../README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
 
-Run from the repository root with Python 3.10 or newer. For the ninth edition, start with the [satellite checks](two_views/README.md). The eleven examples, figure and calculator inputs need only the standard library. The proof over the full range of angles also uses NumPy and SciPy.
+Run from the repository root with Python 3.10 or newer. For the tenth edition, start with the [prediction interval check](calibration/README.md). It uses only the standard library. For the ninth edition, see the [satellite checks](two_views/README.md). The eleven examples, figure and calculator inputs need only the standard library. The proof over the full range of angles also uses NumPy and SciPy.
 
 The following original audit is offline and uses only the standard library.
 

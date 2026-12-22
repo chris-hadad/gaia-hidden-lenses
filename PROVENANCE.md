@@ -4,6 +4,16 @@
 
 [Methods](METHODS.md) · [Sources](REFERENCES.md)
 
+## Tenth edition, 22 December 2026 UTC
+
+The [calibration comparison](CALIBRATION.md) uses previously examined Gaia DR4 comparison stars from seven lines of sight. The original selection used angular separation, brightness bins, local crowding, identity and sharing restrictions. It avoided known links and was never a random sample of the sky. Later work tightened the overlap and timing rules. An isolated historical check reproduced 8,537 original forecasts from 83 contributing stars and one short record. The check did not supply the new measurements. The new study required the tighter exclusions and omitted one whole field when it could not reproduce all its exclusions from the permitted subset.
+
+Before opening the comparison we fixed the observational projection, grouping, transformations, holdouts, error-scale scenarios, injection grid and failure criteria. A separate review led to a smaller historical projection, protection against leaked timing in the shuffled control, a common measurement target for comparing fits, separate treatment of missing alarms and additional checks for altered membership and rank. We required the improvement to survive removal of any field and to involve at least three fields. It did neither.
+
+We used the time-dependent OpenOrbit template and detector criteria. The standard scale table failed a conservative metadata check before we processed its cells. We stopped there. The check could also reject an innocuous comment. We did not use the fallback table, assume the release lacked colours or assign catalogue-calibrated uncertainties. Calibration overlap is unknown. The two fitting implementations checked the same released inputs and assumptions.
+
+After the measured comparison, we added more scrambled calendars, extended the angular and colour checks, investigated the two lost small signals and derived the [hindsight ceiling](COVERAGE.md). We checked the polynomial decisions by two rational methods on floating-point projections. The [public checker](checks/calibration/README.md) exercises that method on artificial data and audits the published totals. It contains no star list, times of individual observations, positions, fitted residuals or catalogue table. The measurements cannot be reconstructed from the public counts.
+
 ## Ninth edition, 21 December 2026 UTC
 
 [Two views](TWO-VIEWS.md) asks which mass alternatives a satellite light curve could exclude. All events, orbits, scans, recording losses, instrument responses and noise levels in this edition are synthetic. Only campaign descriptions, methods, rights statements and published aggregate conclusions inform the experiment. We did not match objects or load earlier measurements to calculate these results.

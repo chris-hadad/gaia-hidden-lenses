@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>How many positions can the correction rescue?</title>
+<style>
+:root{--paper:#f7f5ef;--card:#fffefa;--ink:#17334a;--dim:#4a606c;--bar:#41677d;--line:#cfd5d0;--green:#00685c;--warm:#a74021;--track:#e5eae6;--tint:#e4f0ea;--button:#fffefa}
+@media(prefers-color-scheme:dark){:root{--paper:#101d26;--card:#172934;--ink:#e9f2f5;--dim:#b6c6cd;--bar:#9cc8dd;--line:#385366;--green:#63d2b8;--warm:#ffad86;--track:#2f4654;--tint:#1c403f;--button:#14232e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1010px;margin:auto;padding:clamp(16px,4.1vw,50px)}
+header{border-top:4px solid var(--ink);padding-top:16px}
+.kicker{display:flex;gap:6px 12px;justify-content:space-between;flex-wrap:wrap;color:var(--green);font-size:12px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+h1,h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.035em;line-height:1.1;font-weight:normal}
+h1{font-size:clamp(33px,5.5vw,55px);max-width:810px;margin:22px 0 14px}
+h2{font-size:clamp(27px,4vw,37px);margin:10px 0 15px}
+p{margin:0 0 1em;max-width:75ch}
+.subtle,footer{color:var(--dim);font-size:.93rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:24px 0;padding:clamp(14px,3.6vw,32px)}
+.tools{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin:12px 0 20px}
+label,legend{display:block;font-weight:600;margin-bottom:6px;font-size:.92rem}
+select,button{border:1px solid var(--line);background:var(--button);color:var(--ink);font:inherit;min-height:44px;padding:8px 10px;border-radius:7px}
+select{width:100%;max-width:100%}
+button{cursor:pointer}
+button:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+.tally{border-top:1px solid var(--line);display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;padding:18px 0 12px}
+.big{color:var(--green);font:normal clamp(46px,7vw,66px)/1 Georgia,serif;letter-spacing:-.055em}
+strong,output,.n,.big{font-variant-numeric:tabular-nums}
+.chart{border-bottom:1px solid var(--line);padding:12px 0 20px}
+.row{display:grid;grid-template-columns:143px 1fr 42px;gap:12px;align-items:center;font-size:.94rem;margin:9px 0}
+.track{height:24px;border-radius:2px;background:var(--track);display:block;overflow:hidden}
+.fill{display:block;height:100%;background:var(--bar)}
+#bestBar{background:var(--green)}
+#limitBar{background:var(--warm)}
+.n{font-weight:700;text-align:right}
+.verdict{font-weight:600;margin:14px 0 9px;color:var(--warm)}
+.verdict.ok{color:var(--green)}
+.note{font-size:.94em;color:var(--dim)}
+.artificial{display:grid;grid-template-columns:1fr minmax(226px,.8fr);gap:16px 24px;align-items:center}
+.artificial>div,.tools>div{min-width:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font-size:14px;fill:var(--dim);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green);min-height:36px;margin:0}
+.value{padding:12px 15px;background:var(--tint);border-radius:8px;margin-bottom:16px;font-size:.95rem}
+.buttons{display:flex;flex-wrap:wrap;gap:6px}
+.buttons button{font-size:.9em}
+#trial{margin-top:10px}
+footer{border-top:1px solid var(--line);padding-top:17px}
+@media(max-width:710px){.tools,.artificial{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:115px 1fr 34px;gap:7px;font-size:.88rem}.track{height:18px}.tally{align-items:flex-start}}
+@media(max-width:380px){.row{grid-template-columns:1fr 35px;row-gap:4px}.track{grid-column:1/3;grid-row:2}.buttons button{padding:6px}.tools select{font-size:.86rem}}
+</style>
+<main>
+<header>
+<div class="kicker"><span>Gaia DR4 · Position forecasts</span><span>01 / 02</span></div>
+<h1>Can the best possible colour rescue a missed position?</h1>
+<p>Hide a group of visits and predict their positions from the rest. Once the answers are known, allow the better of two fits and any colour for each visit. This generous rule puts a ceiling on what these fits can cover.</p>
+</header>
+<noscript>This calculator needs JavaScript. At a scale of 1.10, at most 5,966 of 6,529 visits are covered. See CALIBRATION.md for the table and assumptions.</noscript>
+<section aria-labelledby="which">
+<div class="kicker">Measured comparison · retrospective</div>
+<h2 id="which">Count the misses</h2>
+<div class="tools">
+<div><label for="sample">Held visits</label><select id="sample">
+<option value="all">All six fields</option><option value="outside">Omit the active field</option><option value="quiet">No detector alarm</option></select></div>
+<div><label for="scale">Error multiplier</label><select id="scale">
+<option>1.00</option><option>1.05</option><option selected>1.10</option><option>1.386</option><option>1.387</option><option>1.5</option>
+</select></div></div>
+<div role="status" aria-live="polite" aria-atomic="true">
+<div class="tally"><strong class="big" id="rate"></strong><span id="count"></span></div>
+<div class="chart">
+<div class="row"><span>No correction</span><span class="track"><span class="fill" id="plainBar"></span></span><span class="n" id="plainCount"></span></div>
+<div class="row"><span>With hindsight</span><span class="track"><span class="fill" id="bestBar"></span></span><span class="n" id="bestCount"></span></div>
+<div class="row"><span>Allowed for 95%</span><span class="track"><span class="fill" id="limitBar"></span></span><span class="n" id="limitCount"></span></div>
+</div>
+<p class="verdict" id="delta"></p>
+<p id="tail" class="note"></p>
+</div>
+<p class="note">Bars count missed positions on one common scale for each sample. The 95% test uses integer counts before rounding. A wider interval need not improve the predicted position. Both fits use the same detector cuts.</p>
+<p class="note">Only one field switched the telescope correction on at the reference settings. The no-alarm sample omits visits without a valid detector comparison. These groups overlap. No observations or individual identifiers are included here.</p>
+</section>
+<section aria-labelledby="example">
+<div class="kicker"><span>Artificial example · one position</span><span>02 / 02</span></div>
+<h2 id="example">A colour between the endpoints</h2>
+<p>Move along the curve. The lower the point, the smaller the prediction error in units of its uncertainty. It must lie on or below the dashed line to count as covered. The error multiplier here stays at 1.10.</p>
+<div class="artificial">
+<div>
+<svg viewBox="0 0 400 262" role="img" aria-labelledby="plotTitle plotDesc">
+<title id="plotTitle">Standardized prediction error by colour</title>
+<desc id="plotDesc">For the first artificial position the curve just dips below the threshold at an intermediate colour. For the second it stays above the line everywhere.</desc>
+<g stroke="var(--line)" stroke-width="1" fill="none">
+<path d="M44 27V224H380M44 50H380M44 104H380M44 159H380"/>
+</g>
+<text x="44" y="16">Absolute error / prediction error scale</text>
+<g text-anchor="end"><text x="36" y="55">5</text><text x="36" y="109">4</text><text x="36" y="164">3</text><text x="36" y="218">2</text></g>
+<path id="threshold" stroke="var(--warm)" stroke-width="2" stroke-dasharray="6 4"/>
+<path id="path" fill="none" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/>
+<path id="plumb" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4"/>
+<circle id="mark" r="5.5" stroke="var(--card)" stroke-width="2" fill="var(--ink)"/>
+<text x="44" y="244" text-anchor="middle">−1</text><text x="212" y="244" text-anchor="middle">0</text>
+<text x="380" y="244" text-anchor="middle">1</text><text x="212" y="260" text-anchor="middle">Colour coordinate</text>
+</svg>
+<svg viewBox="0 0 400 136" role="img" aria-labelledby="zoomTitle">
+<title id="zoomTitle">Magnified region near the 95 percent threshold, colour 0.65 to 0.97</title>
+<text x="44" y="19">Near the threshold</text>
+<path d="M44 29V109H380" fill="none" stroke="var(--line)"/>
+<rect x="44" y="66" width="336" height="43" fill="var(--tint)"/>
+<text x="36" y="71" text-anchor="end">1.96</text>
+<path d="M44 66H380" stroke="var(--warm)" stroke-width="2" stroke-dasharray="6 4"/>
+<path id="zoomPath" fill="none" stroke="var(--green)" stroke-width="3"/>
+<circle id="zoomMark" r="5.5" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/>
+<g text-anchor="middle"><text x="44" y="130">0.65</text><text x="212" y="130">0.81</text><text x="380" y="130">0.97</text></g>
+</svg>
+</div>
+<div>
+<label for="trial">Held residual in the first fit</label>
+<select id="trial"><option>4.675</option><option>4.700</option></select>
+<label for="colour" style="margin-top:15px">Colour coordinate <output id="colourValue" for="colour"></output></label>
+<input id="colour" type="range" min="-1000" max="1000" step="1" value="800">
+<div class="value" id="value" role="status"></div>
+<div class="buttons"><button data-x="-1000">Blue end</button><button data-x="800">Try 0.8</button><button data-x="1000">Red end</button></div>
+</div></div>
+<p class="note">The first example misses at both ends and the middle, yet passes near 0.8. Add just 0.025 to the held residual and no colour works. The proof uses every point on the interval, including values between slider steps.</p>
+</section>
+<footer>Chris Hadad · Gaia microlensing · Tenth edition · 22 December 2026<br>ESA/Gaia/DPAC data, derived aggregates. OpenOrbit method by El-Badry and colleagues. Analysis and software developed with OpenAI Codex. See CALIBRATION.md, COVERAGE.md and REFERENCES.md in the study for scope, proof and credits.</footer>
+</main>
+<script type="application/json" id="evidence">{"scales":["1.00","1.05","1.10","1.386","1.387","1.5"],"groups":{"all":{"visits":6529,"plain":[823,733,645,377,376,320],"best":[724,640,563,327,326,280],"tail":[116,107,101,66,66,59]},"outside":{"visits":5484,"plain":[632,552,476,246,246,198],"best":[565,490,428,224,223,183],"tail":[44,36,33,12,12,7]},"quiet":{"visits":6187,"plain":[695,610,524,268,267,217],"best":[609,531,458,234,233,191],"tail":[50,42,38,13,13,9]}}}</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const evidence = JSON.parse(get("evidence").textContent);
+const digits = n => n.toLocaleString("en-US");
+function showCounts(){
+  const block=evidence.groups[get("sample").value], i=get("scale").selectedIndex;
+  if (get("scale").value!==evidence.scales[i]) throw Error("Scale order");
+  const n=block.visits, limit=Math.floor(n/20), old=block.plain[i], best=block.best[i], gap=best-limit;
+  const top=Math.max(limit,block.plain[0]);
+  for(const [key,v] of [["plain",old],["best",best],["limit",limit]]){
+    get(key+"Bar").style.width=(100*v/top)+"%";
+    get(key+"Count").textContent=digits(v);
+  }
+  get("rate").textContent=(100*(n-best)/n).toFixed(3)+"%";
+  get("count").textContent="Best coverage · "+digits(n-best)+" of "+digits(n)+" positions";
+  get("delta").classList.toggle("ok",gap<=0);
+  get("delta").textContent="Hindsight rescues "+(old-best)+" visits. "+(gap>0
+    ? "Another "+gap+" would have to be covered to reach 95%."
+    : "The 95% count is met with "+(-gap)+" visits to spare.");
+  get("tail").textContent="At least "+block.tail[i]+" of these visits still miss by more than five prediction errors, even with the same freedom to choose.";
+}
+const z=1.959963985, X=x=>212+168*x, Y=y=>214-54.67*(y-2);
+function score(r,x){
+  const q=1+x*x;
+  return Math.abs(r-4*x/q)/(1.10*Math.sqrt(1+1/q));
+}
+function showPoint(){
+  const r=Number(get("trial").value), x=Number(get("colour").value)/1000, y=score(r,x);
+  get("colourValue").textContent=x.toFixed(3);
+  get("threshold").setAttribute("d","M44 "+Y(z)+"H380");
+  get("path").setAttribute("d",Array.from({length:401},(_,i)=>{
+    const a=i/200-1;return (i?"L":"M")+X(a)+" "+Y(score(r,a));
+  }).join(" "));
+  get("mark").setAttribute("cx",X(x));get("mark").setAttribute("cy",Y(y));
+  const zoomY=q=>66-1280*(q-z);
+  get("zoomPath").setAttribute("d",Array.from({length:321},(_,i)=>{
+    const a=(650+i)/1000;return (i?"L":"M")+(44+1.05*i)+" "+zoomY(score(r,a));
+  }).join(" "));
+  get("zoomMark").setAttribute("visibility",x>=.65&&x<=.97?"visible":"hidden");
+  get("zoomMark").setAttribute("cx",44+1050*(x-.65));get("zoomMark").setAttribute("cy",zoomY(y));
+  get("plumb").setAttribute("d","M"+X(x)+" 224V"+Y(y));
+  get("value").textContent=(y<=z?"Covered":"Missed")+" · "+y.toFixed(5)+(y<=z?" ≤ ":" > ")+z.toFixed(5);
+}
+for(const name of ["sample","scale"]) get(name).addEventListener("change",showCounts);
+get("trial").addEventListener("change",showPoint);
+get("colour").addEventListener("input",showPoint);
+for(const button of document.querySelectorAll("[data-x]")) button.addEventListener("click",()=>{
+  get("colour").value=button.dataset.x;showPoint();
+});
+showCounts();showPoint();
+</script>
+</html>

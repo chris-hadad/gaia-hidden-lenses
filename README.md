@@ -2,7 +2,7 @@
 
 **Branch `main`** · [Cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md) · [Wide stellar pairs](https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/README.md)
 
-[All 9 editions](#gaia-study-guide) · [Offline models](#try-the-gaia-models) · [Checks](checks/README.md)
+[All 10 editions](#gaia-study-guide) · [Offline models](#try-the-gaia-models) · [Checks](checks/README.md) · [Moving objects](https://github.com/chris-hadad/gaia-hidden-lenses/blob/moving-objects/README.md)
 
 **When can different explanations fit the same measurements?**
 
@@ -10,6 +10,22 @@
 - **Cosmology forecast.** [Two histories of dark energy](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/MATCH.md) predict **exactly the same 13 distance ratios**. Only one density rises and then falls. This idealized test uses synthetic distances at DESI redshifts.
 
 Use the links above or the branch menu above the [file list](https://github.com/chris-hadad/gaia-hidden-lenses/tree/main). Each branch has its own study guide.
+
+## How many missed positions can a telescope correction rescue?
+
+**Tenth edition · 22 December 2026 · Comparison stars and artificial deflections**
+
+[The measurements](CALIBRATION.md) · [A bound over every colour](COVERAGE.md) · [Reproduce the example](checks/calibration/README.md) · [Try the calculator](calibration.html)
+
+Gaia measures a star’s position with two telescopes. A small offset between them can resemble motion. We hid groups of visits, predicted their positions and asked whether fitting an extra telescope term helped.
+
+![At an error scale of 1.10, 645 positions miss without the correction, and at least 563 miss with hindsight. A 95% interval can miss at most 326.](calibration.svg)
+
+Even after seeing the answer, choosing either fit and **any colour for each visit** could cover at most **91.38%** of 6,529 held positions with a 10% allowance on formal errors. The telescope term preserved most of a planted signal on these records. The ordinary motion fit could absorb much more.
+
+The 72 comparison stars occupy six previously examined fields. Some may have real orbital motion. These tests establish a limitation of two prediction rules on this sample. No new lens or survey-wide error rate is inferred.
+
+---
 
 ## Can a second view tell two lens masses apart?
 
@@ -53,6 +69,8 @@ The result depends on the assumed population and measurement errors. We do not k
 
 ## Gaia study guide
 
+**10** · [Can a telescope correction rescue missed positions?](#how-many-missed-positions-can-a-telescope-correction-rescue)
+
 **9** · [What can another observer add?](#can-a-second-view-tell-two-lens-masses-apart)
 
 **8** · [How much can the odds change?](#can-a-hidden-orbit-change-how-much-a-lens-weighs)
@@ -77,6 +95,7 @@ The result depends on the assumed population and measurement errors. We do not k
 
 [Download the Gaia branch (ZIP)](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/main.zip), unzip it and open any of the HTML files in a browser. For just one model, follow its file link on GitHub, choose **Download raw file** and open the saved file locally. No installation is needed.
 
+- [Missed positions](calibration.html) · Change the error scale and try every colour in a worked example.
 - [Two views](two-views.html) · Compare the light from three locations.
 - [Lens mass calculator](weights.html) · Change the assumed chance of a companion.
 - [Annual orbits](annual.html) · Move the observer and watch the two predictions separate.

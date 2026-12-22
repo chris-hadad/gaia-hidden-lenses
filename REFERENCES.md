@@ -2,6 +2,14 @@
 
 [Gaia guide](README.md) (`main`) · [Switch to cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
 
+## Held position forecasts
+
+The tenth edition uses the [Gaia data and terms](#gaia-data) below. It reports aggregate changes after detector filtering, grouped prediction, uncertainty propagation, calibration tests and artificial shifts. It uses no new astronomical observations. It does not distribute the underlying records or the calibration tables.
+
+* [El-Badry et al., OpenOrbit](https://arxiv.org/abs/2612.30798), sections 2.2–2.4 and [Appendix C](https://arxiv.org/pdf/2612.30798#page=47), give the detector rules, empirical uncertainty scale, signed telescope pattern and decision to fit it. We used the authors’ [documented version](https://github.com/kareemelbadry/gaiamock/blob/56a0212106d0a272c94b667f917d4e1717398667/README.md#openorbit-v24) and its field template. Their later correction to ordinary orbital-parameter uncertainties concerns a different fit. We implemented the linear calculations separately. Actual catalogue membership, error-map values and calibration-sample overlap were not established here.
+* The [DR4 epoch astrometry schema](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html) and [acquisition identifier](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_auxiliary/ssec_dm_onboard_detection_af_xp.html) define timing, errors, orientation and telescope fields. [Hernández et al.](https://arxiv.org/abs/2612.03167) describe the solution. The [official microlensing processing](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu7var/sec_cu7var_ml/ssec_cu7var_ml_properties.html) uses different clipping and detector requirements. We make no claim to reproduce that selection.
+* [An independent DR4 study of reference-source stability](https://arxiv.org/abs/2612.07042) discusses calibration failures and alternative correlated error assumptions for another population. [Leeb and Pötscher](https://arxiv.org/abs/0704.1584) study uncertainty after selection. Our test asks a narrower question about which intervals could contain a given set of held values. The difficulties of model selection and threshold crossings are well known.
+
 ## Two-view photometry
 
 The ninth edition uses original artificial systems and methods. The following sources describe actual instruments and earlier science. We used no survey products to construct the new examples. No claim of endorsement, priority or permission to redistribute the original observations.

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 448" role="img" aria-labelledby="title desc">
+<title id="title">How many held positions fall outside the interval?</title>
+<desc id="desc">Among 6,529 positions at an error scale of 1.10, 645 miss without the correction. With hindsight, 563 still miss. The limit for 95 percent coverage is 326.</desc>
+<rect width="980" height="448" rx="14" fill="#f8f7f2"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#163650">
+<text x="40" y="55" font-size="32" font-weight="700">Even the best choice misses 563 positions</text>
+<text x="42" y="94" font-size="21">Gaia DR4  /  6,529 held visits  /  10% wider error scale</text>
+<g font-size="23" font-weight="600">
+<text x="42" y="182">No correction</text>
+<text x="42" y="270">With hindsight</text>
+</g>
+<rect x="254" y="145" width="593.40" height="54" rx="3" fill="#365e78"/>
+<rect x="254" y="233" width="517.96" height="54" rx="3" fill="#006e62"/>
+<g font-size="28" font-weight="700" text-anchor="end" fill="#ffffff">
+<text x="833.40" y="182">645</text>
+<text x="757.96" y="270">563</text>
+</g>
+<path d="M553.92 129 V315" stroke="#ffffff" stroke-width="6"/>
+<path d="M553.92 129 V315" stroke="#b04a22" stroke-width="3" stroke-dasharray="8 5"/>
+<g stroke="#b04a22" stroke-width="2" fill="none">
+<path d="M553.92 306 v12 H771.96 v-12"/>
+</g>
+<text x="662.94" y="351" font-size="21" font-weight="700" fill="#a33b19" text-anchor="middle">237 over budget</text>
+<path d="M42 380 H938" stroke="#b7c4c5"/>
+<text x="42" y="418" font-size="22">To cover 95% of visits, at most <tspan font-weight="700" fill="#a33b19">326</tspan> can miss.</text>
+</g></svg>
