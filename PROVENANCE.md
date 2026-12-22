@@ -12,7 +12,9 @@ Before opening the comparison we fixed the observational projection, grouping, t
 
 We used the time-dependent OpenOrbit template and detector criteria. The standard scale table failed a conservative metadata check before we processed its cells. We stopped there. The check could also reject an innocuous comment. We did not use the fallback table, assume the release lacked colours or assign catalogue-calibrated uncertainties. Calibration overlap is unknown. The two fitting implementations checked the same released inputs and assumptions.
 
-After the measured comparison, we added more scrambled calendars, extended the angular and colour checks, investigated the two lost small signals and derived the [hindsight ceiling](COVERAGE.md). We checked the polynomial decisions by two rational methods on floating-point projections. The [public checker](checks/calibration/README.md) exercises that method on artificial data and audits the published totals. It contains no star list, times of individual observations, positions, fitted residuals or catalogue table. The measurements cannot be reconstructed from the public counts.
+After the measured comparison, we added more scrambled calendars, extended the angular and colour checks, and derived the [hindsight ceiling](COVERAGE.md). In the unscaled plain reduction, two small injections retained less than our 90% benchmark. We repeated those cases with the original choice of model held fixed. We did not test for a detection.
+
+We checked the polynomial decisions by two rational methods on floating-point projections. The [public checker](checks/calibration/README.md) exercises that method on artificial data and audits the published totals. It contains no star list, times of individual observations, positions, fitted residuals or catalogue table. The measurements cannot be reconstructed from the public counts.
 
 ## Ninth edition, 21 December 2026 UTC
 
