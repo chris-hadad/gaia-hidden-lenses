@@ -21,11 +21,11 @@ NumPy installed separately. Research papers and mission teams
 are credited for prior work and instrument information.
 No endorsement is implied.
 
-## Draft preprint
+## Preprint
 
 Chris Hadad commissioned [the paper](paper/README.md),
 directed the research and selected the questions with input
-from Codex. He reports reviewing the work throughout.
+from Codex. He reviewed the work and manuscript.
 OpenAI Codex using GPT-6.3 Astra
 developed the shared-rounding argument, the bound for changes
 of night, the neighborhood of orbits, the error certificates
@@ -33,4 +33,4 @@ and independent calculations. It wrote the manuscript and
 software and prepared the plot and PDF. Separate Codex instances
 reviewed the mathematics and reading materials internally.
 These checks do not establish independent human validation.
-The paper is a draft pending outside review and submission.
+This preprint awaits review by outside researchers and may be revised.

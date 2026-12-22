@@ -1,21 +1,23 @@
 # Five nights or eight?
 
-[Read the draft](five-nights.pdf) · [Editable source](main.tex) · [Claim index](PROOF.md) · [Study guide](../README.md)
+[Read the preprint](five-nights.pdf) · [Editable source](main.tex) · [Claim index](PROOF.md) · [Study guide](../README.md)
 
-**Draft 1, 21 December 2026. Pending outside review and submission.**
+**Preprint, 22 December 2026.** This paper awaits review by outside
+researchers and may be revised.
+
 Three possible orbits lead to two places next year. A fixed choice
 of nights has to cover both ways in which an orbit can hide. An
 adaptive choice can use the first measurements to decide what to
 read next. In this example the minimum cost is **five instead of
 eight distinct readings**.
 
-The draft settles a question left open by the
+The preprint settles a question left open by the
 [earlier note](https://github.com/chris-hadad/gaia-hidden-lenses/tree/cac3baead2f1928603e0ff22a41f2406897d9c10).
 Five still suffice when every night can be arbitrarily brighter
 than the assumed minimum. The noise must stay fixed. The trick is
 to add the **same random offset** to both scores before rounding
 each night. One can then bound the effect of brighter light even
-when it changes the next choice. Start with the example on page 4.
+when it changes the next choice. Start with the worked example in Section 3.
 The old rule used another cutoff and another rounding scheme.
 
 The result needs three specified possibilities, a fixed background,
@@ -64,7 +66,7 @@ No external figures, shell escape, bibliography manager, source
 archives or previous build files are needed.
 
 ~~~sh
-export TZ=UTC SOURCE_DATE_EPOCH=1797811200 FORCE_SOURCE_DATE=1
+export TZ=UTC SOURCE_DATE_EPOCH=1797897600 FORCE_SOURCE_DATE=1
 for pass in 1 2 3 4 5
 do
     pdflatex -halt-on-error -interaction=nonstopmode -no-shell-escape -recorder -jobname=main main.tex || exit 1

@@ -4,7 +4,7 @@
 · [Computation](checks/adaptive_bound.py) · [Numerical checks](ERRORS.md)
 
 This page gives the original rule with known brightness.
-The [draft paper](paper/five-nights.pdf) gives another
+The [preprint](paper/five-nights.pdf) gives another
 five-night rule for a known minimum brightness and arbitrary
 nightly increases. [New calculations](paper/README.md).
 

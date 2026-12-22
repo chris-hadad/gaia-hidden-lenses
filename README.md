@@ -2,7 +2,7 @@
 
 **A test of three artificial orbits** · [Try the calendar](#try-the-calendar) · [Reproduce the result](checks/README.md)
 
-[**Read the draft preprint**](paper/five-nights.pdf) · [Source and new checks](paper/README.md) · [Proof index](paper/PROOF.md)
+[**Read the preprint**](paper/five-nights.pdf) · [Source and new checks](paper/README.md) · [Proof index](paper/PROOF.md)
 
 One faint body could be following any of three paths. On the same
 night next year, two of the paths lead to almost exactly the same

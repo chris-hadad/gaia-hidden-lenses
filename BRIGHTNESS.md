@@ -114,7 +114,7 @@ within the stated noise law. The eight-night fixed rule has
 the same favorable test signs. The seven-night obstruction
 survives because the constant-brightness case is still allowed.
 This argument left the adaptive minimum at **five or six**.
-The [draft preprint](paper/five-nights.pdf) settles it at
+The [preprint](paper/five-nights.pdf) settles it at
 **five**, compared with exactly eight fixed nights. The
 new rule changes the choice threshold and rounds the two
 increments with a common random offset. Its proof allows a

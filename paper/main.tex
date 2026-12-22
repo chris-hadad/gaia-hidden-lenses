@@ -1,53 +1,72 @@
 \pdfsetrandomseed 132024\relax
 \DocumentMetadata{lang=en-US,tagging=on}
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,etoolbox}
-\usepackage[textwidth=430pt,textheight=690pt,top=65pt,footskip=30pt]{geometry}
-\definecolor{ink}{HTML}{172E3D}
-\definecolor{teal}{HTML}{00675E}
+\usepackage[letterpaper,hmargin=1.02in,top=.92in,bottom=1.01in,footskip=.50in]{geometry}
+\definecolor{navy}{HTML}{153E63}
+\definecolor{ink}{HTML}{000000}
 \definecolor{rust}{HTML}{A73920}
 \definecolor{grid}{HTML}{BCCBCD}
 \usepackage{hyperref}
 \tagpdfsetup{role/new-attribute={enumerate}{/O /List /ListNumbering /Decimal}}
 \renewcommand{\HyperRaiseLinkDefault}{26pt}
 \hypersetup{pdftitle={Five nights or eight? A finite adaptivity gap for predicting a moving point},
-pdfauthor={Chris Hadad},pdfsubject={Draft preprint on finite statistical decision theory},
+pdfauthor={Chris Hadad},pdfsubject={Preprint on finite statistical decision theory},
 pdfkeywords={controlled sensing, composite testing, orbit prediction, adaptive design},
-colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,bookmarksnumbered=true}
+colorlinks=true,linkcolor=navy,urlcolor=navy,citecolor=navy,bookmarksnumbered=true}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\pr}{\mathbb{P}}
-\newcommand{\head}[1]{\par\medskip\noindent\textsf{\textbf{\color{teal}#1}}\quad}
-\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\head}[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\lemmahead}[2]{\par\addvspace{7pt}\noindent\textbf{Lemma #1} (#2).\enspace\ignorespaces}
+\newcommand{\arxiv}[2]{\href{https://arxiv.org/abs/#1}{#2}. arXiv:#1}
 \newcommand{\paperrepo}{\href{https://github.com/chris-hadad/gaia-hidden-lenses/tree/moving-objects/paper}{paper and executable checks}}
-\newcommand{\draft}{Draft preprint, pending outside review and submission}
-\newcommand{\stamp}{21 December 2026}
-\setlength{\parskip}{3pt plus .4pt minus .4pt}
-\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt plus .4pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
 \setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
 \setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
-\setlength{\emergencystretch}{1em}
-\raggedbottom
+\setlength{\skip\footins}{16bp plus 2bp minus 2bp}
+\setlength{\heavyrulewidth}{.55bp}
+\setlength{\lightrulewidth}{.35bp}
+\setlength{\aboverulesep}{1.5pt}
+\setlength{\belowrulesep}{1.5pt}
+\renewcommand{\arraystretch}{1.04}
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\renewcommand{\footnoterule}{\kern-3pt\hrule width .3\columnwidth height .45pt\kern2.55pt}
 \makeatletter
-\def\ps@motion{\let\@oddhead\@empty\let\@evenhead\@empty
-\def\@oddfoot{\sffamily\footnotesize\color{ink}Five nights or eight?\hfill Draft 1\quad\textbar\quad\stamp\hfill\thepage}
-\let\@evenfoot\@oddfoot}
-\renewcommand\section{\@startsection{section}{1}{0pt}{-2.2ex plus -.3ex minus -.2ex}{1ex}{\large\sffamily\bfseries\color{ink}}}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-11bp plus -2pt minus -1pt}{4bp}{\normalfont\fontsize{14.2bp}{18bp}\selectfont\bfseries}}
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname\hspace{.32em}}
 \makeatother
-\pagestyle{motion}
-\begin{document}
-\color{ink}
-\pdfbookmark[1]{Five nights or eight?}{title}
-\noindent{\sffamily\small\bfseries\color{teal}\draft}\par
-\vspace{9pt}
-\noindent{\sffamily\bfseries\fontsize{26}{29}\selectfont Five nights or eight?\par}
-\noindent{\sffamily\fontsize{16}{20}\selectfont A finite adaptivity gap for predicting a moving point\par}
-\vspace{5pt}
-\noindent Chris Hadad\quad\textbar\quad\stamp\quad\textbar\quad
-\hyperlink{contributions}{Research direction and AI contributions}\par
-\medskip
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{plain}
 
+\begin{document}
+\fontsize{11bp}{14.11bp}\selectfont
+\pdfbookmark[1]{Five nights or eight?}{title}
+\begingroup
+\centering
+{\fontsize{18.5bp}{23.79bp}\selectfont\bfseries
+Five nights or eight? A finite adaptivity gap\\
+for predicting a moving point\par}
+\vspace{11bp}
+{\fontsize{13bp}{16bp}\selectfont Chris Hadad\footnote{OpenAI Codex
+developed the mathematics, software and manuscript under Chris Hadad's
+direction. This preprint awaits outside review and may be revised. See
+\hyperref[sec:review]{Contributions and review}.}\par}
+\vspace{4bp}
+22 December 2026\par
+\endgroup
+
+\vspace{3bp}
+\begingroup
+\leftskip=16.5bp
+\rightskip=16.5bp
+\fontsize{10.2bp}{13.09bp}\selectfont
 \noindent\textbf{Abstract.}
 Three possible orbits lead to two places next year. One rival resembles
 the reference in mid-season, the other near the ends. We give a Gaussian
@@ -59,14 +78,15 @@ They remain minimal when the source can be arbitrarily brighter on every
 night at fixed noise. The key is to round two scores with one random
 number, then bound the chance of success in a different pair of coordinates
 for each truth. The proof combines a sorting bound, a relaxation of
-adaptive testing and finite computations with explicit errors.
+adaptive testing and finite computations with explicit errors.\par
+\endgroup
 
 \medskip
-\noindent\input{calendar.tex}\par
-\noindent{\small\textbf{Figure 1.} Each mark compares one alternative with the
+{\centering\input{calendar.tex}\par}
+{\fontsize{10bp}{12.8bp}\selectfont\noindent Figure 1. Each mark compares one alternative with the
 reference at the stipulated brightness. A large distance makes that rival
 easier to see. Dark ticks indicate a working fixed calendar. Empty intervals
-contain no available readings.}\par
+contain no available readings.\par}
 \medskip
 
 \noindent\textbf{Theorem 1.}
@@ -75,9 +95,9 @@ the minimum hard budgets are five adaptive and eight fixed readings.
 This holds both for exact light levels and for a known lower limit on
 each night's flux. Power below means the infimum over the rivals and
 allowed fluxes. The upper bounds use just the floor cases.
-\begin{center}
+\par\addvspace{6bp}\begingroup
 \tagpdfsetup{table/header-rows={1}}
-\begin{tabular}{@{}lrll@{}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrll@{}}
 \toprule
 Design & Nights & False alarms & Worst-case power\\
 \midrule
@@ -86,13 +106,12 @@ Two fixed projections & 8 & Below .00950 & Above .8229\\
 Any adaptive policy & 4 & At most .01 required & Below .780\\
 Shared random rounding & 5 & Below .00989 & Above .80140\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\par\endgroup\addvspace{8bp}
 \noindent The three paths are given, the images are synthetic and every night
 costs one. Identifying a real target, estimating the background and acquiring
 images in chronological order are separate problems.
 
-\newpage
 \section{Two answers from three trajectories}\label{sec:model}
 
 Each night in the menu supplies a registered array of independent
@@ -157,7 +176,6 @@ at five or six adaptive reads with a flux floor. We resolve this case
 with a new rule that also works at the exact brightness. The value of
 adaptation itself is well established \cite{nav,nj,anomaly}.
 
-\newpage
 \section{A common price rules out every fixed seven}\label{sec:fixed}
 
 For a fixed list concatenate $a,b$ over its dates and put
@@ -166,7 +184,7 @@ comparison, a standardized projection uses the stacked reference-subtracted
 observations dotted with a concatenated unit direction. We first work at
 the brightness floor.
 
-\head{Lemma 2 (two rivals, one false-alarm price).}
+\lemmahead{2}{two rivals, one false-alarm price}
 For any $p>1$, let $\Phi,\phi$ be the standard normal distribution
 function and density. Define
 \[
@@ -221,7 +239,6 @@ exceed $3.4565,3.6260$. Summing the two null tails gives less than
 $.00950$. The correct projection alone gives power above $.8229$ for
 each rival. The signs in Section~\ref{sec:five} only improve these
 inequalities with more light.
-\newpage
 \section{Five readings despite unknown brightness}\label{sec:five}
 
 A larger signal can change which image gets read next. Checking just
@@ -245,9 +262,9 @@ There is no clipping or upper exit. The scores are exact in the model.
 Missing or nonfinite inputs invalidate the calculation. The first choice
 ensures neither list can run out.
 
-\begin{center}
+\par\addvspace{6bp}\begingroup
 \tagpdfsetup{table/header-rows={1}}
-\begin{tabular}{@{}rcrrrl@{}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcrrrl@{}}
 \toprule
 Day & $(\ell_A,\ell_B)$ & $U$ & $S$ & $T$ & Next action\\
 \midrule
@@ -257,12 +274,12 @@ $2$   & $(.33,-.14)$   & .10 & 1 & 0 & B again\\
 $4$   & $(.81,-.27)$   & .30 & 9 & $-3$ & A\\
 $-52$ & $(2.02,0)$     & .70 & 29 & $-3$ & Second disc\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\par\endgroup\addvspace{6bp}
 \noindent These are invented scores for tracing the rule. On the first night,
 $1.4+.65$ rounds down to 2 while $.3+.65$ rounds down to 0.
 
-\head{Lemma 3 (a shared rounding offset).}
+\lemmahead{3}{a shared rounding offset}
 Suppose a change adds $(r,s)$ to the two inputs of the floors before
 the uniform draw. If $r\ge0$ and $r\ge s$, the new pair can be coupled
 to the old one so that neither the first rounded value nor the rounded
@@ -287,9 +304,8 @@ use Lemma 3 with $(r,s)=10(f_t-1)(a^\top m_A,b^\top m_A)$.
 Under B exchange the roles. This orders increments for any \emph{given}
 next date. A separate step handles changes of date.
 
-\newpage
 \section{Bounds that allow the policy to switch}\label{sec:dp}
-\head{Lemma 4 (a lower bound on success).}
+\lemmahead{4}{a lower bound on success}
 Use coordinates in which the actual increment at a given action can
 be coupled above a nominal increment, conditional on the past.
 The three pairs used here, in order $0,A,B$, are
@@ -353,7 +369,6 @@ Both exceed $.8034$. The signs in Section~\ref{sec:five} preserve
 the bounds, since extra light can only help the right pilot choice and
 its own projection, and can only reduce either null projection.
 
-\newpage
 \section{Why no four-reading strategy suffices}\label{sec:lower}
 
 Return to the floor. Pad early stops to four actions and even allow
@@ -363,7 +378,7 @@ likelihood ratios relative to 0 on the entire transcript. They are
 products of the nightly likelihood ratios. Random seeds have the same
 law under each truth and the action kernels given the history cancel.
 
-\head{Lemma 5 (rounding for a converse).}
+\lemmahead{5}{rounding for a converse}
 For $0<w<1$ and $\lambda>0$ the weighted miss probability plus
 the price of a false alarm satisfies
 \begin{equation}\label{eq:lower}
@@ -417,10 +432,9 @@ only for inference add their squared distances to $X,Y_*$ in the two
 tangents, with the old split still available. This adjustment does
 not cover using those images to decide which dates to read.
 
-\newpage
 \section{A neighborhood and three failure tests}\label{sec:transfer}
 
-\head{Lemma 6 (how much calibration error can matter).}
+\lemmahead{6}{how much calibration error can matter}
 Change each night's whitened mean by a fixed vector, possibly different
 under each truth. For at most $k$ distinct reads let $\delta^2$ bound
 the sum of the $k$ largest squared changes for that truth. If an event
@@ -430,7 +444,7 @@ has probability $p$ before the change, its new probability lies between
  \qquad B_u(p)=\Phi(\Phi^{-1}(p)+u),
 \]
 with endpoints defined by continuity. This is the Gaussian experiment
-case of adaptive composition \cite{smith}.
+case of adaptive composition~\cite{smith}.
 
 \noindent\textit{Proof.}
 Simulate the transcript from one $N(h\delta,1)$ draw, with $h=0,1$
@@ -466,9 +480,9 @@ The original five-night rule \cite{note} uses both lists, starts on A,
 chooses A for $S\ge T$, uses $U=1/2$ in \eqref{eq:policy}, and ends at
 $S\ge31$ or $T\ge26$. It returns the reference at once on either
 absolute increment above 180 or sum above 220. Hold this rule fixed.
-\begin{center}
+\par\addvspace{6bp}\begingroup
 \tagpdfsetup{table/header-rows={1}}
-\begin{tabular}{@{}lcc@{}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
 Change & False alarms above & A power below\\
 \midrule
@@ -476,12 +490,11 @@ Dimming by .01 magnitude (factor $10^{-.004}$) & .01022 & .79724\\
 True shutter nodes 15 seconds earlier & .01012 & .79845\\
 Remove $-56$, append $-44$ to A & .01040 & .76315\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\par\endgroup\addvspace{6bp}
 \noindent Dimming also puts B below $.79731$. Missing reference light
 can favor a rival. The last case uses the correct model for the new
 dates. None rules out a redesigned policy.
-\newpage
 \appendix
 \section{A complete specification of the images}\label{app:orbits}
 
@@ -492,9 +505,9 @@ $8^\circ$, latitude $5^\circ$, and let the columns of $E$ be its
 east and north unit vectors. In order $0,A,B$ the rows below give
 exact offsets $p$ (arcseconds), rates $g$ (arcseconds per day),
 geocentric range $d$ (au) and dimensionless radial coefficient $w$.
-\begin{center}\small
+\par\addvspace{6bp}\begingroup\small
 \tagpdfsetup{table/header-rows={1}}
-\begin{tabular}{@{}lrrr@{}}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 Input & 0 & A & B\\
 \midrule
@@ -505,8 +518,8 @@ $g_2$ & 1.701 & 1.7051262006384442 & 1.7045798698640848\\
 $d$ & 39.25 & 39.23921971992755 & 39.244052196698824\\
 $w$ & .14 & .059668812089352555 & .03678471711721598\\
 \bottomrule
-\end{tabular}
-\end{center}
+\end{tabular*}
+\par\endgroup\addvspace{6bp}
 \noindent Set $q=n_*+sEp$, $n=q/\norm q$, $O=(1,0,0)$, $V=(0,k,0)$.
 At emission for geocentric reception at zero, set
 \[
@@ -552,7 +565,6 @@ The changed orbits are still prograde ellipses, with initial radii
 between 40 and 41 au, eccentricities below $.25$ and perihelia
 above 37 au. Interval checks use energy and angular momentum.
 
-\newpage
 \section{Geometric errors and the short bounds}\label{app:numbers}
 
 \head{From initial states to images.}
@@ -614,7 +626,6 @@ from $12.34279$ to $22.31113$ with outward rounding. Sorting upper
 endpoints of the 43 support weights gives a total bound including
 size below $.790243$. The slopes are about $.024808,.018978,-.003050$.
 
-\newpage
 \section{Certifying the probability sums}\label{app:integer}
 
 \head{One rounded increment.}
@@ -675,7 +686,6 @@ cost under $.001/Q$ each. Density anchors use integer powers of
 enclosed exponentials at $-1/128$ and $-1/20000$, with 20 and 12
 Taylor terms respectively.
 
-\newpage
 \section{Audit trail and limits}\label{sec:credit}
 
 Each standardized argument is affine in at most two bin indices
@@ -722,20 +732,12 @@ use the interval and integer arguments above, assuming correct execution
 of the arithmetic and array operations. No simulation or machine-checked
 formal proof is claimed.
 
-\par\medskip\noindent\raisebox{16pt}[0pt][0pt]{\hypertarget{contributions}{}}%
-\textsf{\textbf{\color{teal}Interpretation and credit.}}\quad
+\head{Interpretation.}
 If reading all images is cheap, the saving may have little practical
 value. Three known orbits are a substantial gift. More alternatives,
 different costs, a fitted response, or a discovery search would need a
-new analysis. Chris Hadad directed the research, selected the questions
-with input from Codex, set the constraints and commissioned this paper.
-He reports reviewing the work throughout. OpenAI Codex using GPT-6.3
-Astra developed the
-constructions, proofs, numerical checks, figure and manuscript. Other
-Codex instances contributed an early geometric analysis and internal
-critical review. No independent human validation or peer review is
-implied. No survey images or object records enter this experiment.
-\newpage
+new analysis. No survey images or object records enter this experiment.
+
 \section{Relation to earlier work}\label{app:prior}
 
 Finite gains are known. Harrow et al.\ \cite{harrow} give classical
@@ -755,55 +757,64 @@ motivation comes from recovery timing \cite{bk}, adaptive design
 \cite{loredo,hees}, stacking losses \cite{ger} and competing links
 \cite{han}. We make no priority claim.
 
-\begingroup\small
+\section*{Contributions and review}
+\addcontentsline{toc}{section}{Contributions and review}\label{sec:review}
+Chris Hadad directed the research, selected the questions with input
+from Codex, set the constraints, commissioned the paper and reviewed
+the work and manuscript. OpenAI Codex, primarily GPT-6.3 Astra,
+developed the constructions, proofs, software, numerical checks and
+figure, and wrote and typeset the manuscript. Other Codex instances
+contributed an early geometric analysis and internal critical review.
+These checks can share errors. No independent human validation or peer
+review is claimed. This preprint awaits review by outside researchers
+and may be revised.
+
+\begingroup\fontsize{10.1bp}{11.85bp}\selectfont
 % Keep the literal heading in the structure tree as well as the outline.
 \pdfbookmark[1]{References}{references}
 \patchcmd{\thebibliography}{\section*{\refname}}{\section*{References}}{}{}
-\begin{thebibliography}{99}
-\setlength{\itemsep}{1pt}
+\begin{thebibliography}{999}
+\vspace{4bp}
+\raggedright\setlength{\itemsep}{4bp}\setlength{\parsep}{0pt}
 \setlength{\parskip}{0pt}
 \bibitem{note} C. Hadad, research direction.
 \href{https://github.com/chris-hadad/gaia-hidden-lenses/tree/cac3baead2f1928603e0ff22a41f2406897d9c10}{Five nights or eight?}
-Public research note, 21 December 2026, revision \texttt{cac3baea}.
+Public research note, 21 December 2026, revision~\texttt{cac3baea}.
 \bibitem{nav} S. Nitinawarat, G. Atia and V. V. Veeravalli.
-Controlled sensing for multihypothesis testing. \arxiv{1205.0858v6}, Sec.~V.
+\arxiv{1205.0858v6}{Controlled sensing for multihypothesis testing}, Sec.~V.
 \bibitem{nj} M. Naghshvar and T. Javidi.
-Sequentiality and adaptivity gains in active hypothesis testing. \arxiv{1211.2291}.
+\arxiv{1211.2291}{Sequentiality and adaptivity gains in active hypothesis testing}.
 \bibitem{knm} D. Kartik, A. Nayyar and U. Mitra.
-Fixed-horizon active hypothesis testing. \arxiv{1911.06912}.
+\arxiv{1911.06912}{Fixed-horizon active hypothesis testing}.
 \bibitem{anomaly} D. Kartik, A. Nayyar and U. Mitra.
-Testing for anomalies: Active strategies and non-asymptotic analysis.
-\arxiv{2005.07696}, Thm.~2.
+\arxiv{2005.07696}{Testing for anomalies: Active strategies and non-asymptotic analysis}, Thm.~2.
 \bibitem{desh} A. Deshmukh, S. Bhashyam and V. V. Veeravalli.
-Sequential controlled sensing for composite multihypothesis testing. \arxiv{1910.12697}.
+\arxiv{1910.12697}{Sequential controlled sensing for composite multihypothesis testing}.
 \bibitem{vij} S. Vijayan and H. Mandal.
-PDE-based bounds on optimal exponents in active simple hypothesis testing.
-\arxiv{2610.36657}.
+\arxiv{2610.36657}{PDE-based bounds on optimal exponents in active simple hypothesis testing}.
 \bibitem{vera} E. Vera-Sig\"uenza and A. R. Esposito.
-Finite sample bounds for composite hypothesis testing. \arxiv{2608.28068v2}.
+\arxiv{2608.28068v2}{Finite sample bounds for composite hypothesis testing}.
 \bibitem{suresh} A. T. Suresh, Z. Sun, J. Ro and F. Yu.
 \href{https://proceedings.mlr.press/v162/suresh22a.html}{Correlated quantization for distributed mean estimation and optimization}.
-PMLR 162, 20856--20876 (2022).
+\emph{PMLR} \textbf{162}, 20856--20876 (2022).
 \bibitem{jiang} D. R. Jiang and W. B. Powell.
-An approximate dynamic programming algorithm for monotone value functions.
-\arxiv{1401.1590v6}.
+\arxiv{1401.1590v6}{An approximate dynamic programming algorithm for monotone value functions}.
 \bibitem{smith} A. Smith and A. Thakurta.
-Fully adaptive composition for Gaussian differential privacy. \arxiv{2210.17520}, Thm.~1.
+\arxiv{2210.17520}{Fully adaptive composition for Gaussian differential privacy}, Thm.~1.
 \bibitem{plackett} R. L. Plackett.
 \href{https://doi.org/10.1093/biomet/41.3-4.351}{A reduction formula for normal multivariate integrals}.
-Biometrika 41, 351--360 (1954).
+\emph{Biometrika} \textbf{41}, 351--360 (1954).
 \bibitem{bk} G. Bernstein and B. Khushalani.
-Orbit fitting and uncertainties for Kuiper Belt objects. \arxiv{astro-ph/0008348}, Sec.~4.
-\bibitem{loredo} T. J. Loredo. Bayesian adaptive exploration. \arxiv{astro-ph/0409386}.
-\bibitem{hees} A. Hees et al. An adaptive scheduling tool to optimize measurements
-to reach a scientific objective. \arxiv{1906.03099}, Sec.~2.
+\arxiv{astro-ph/0008348}{Orbit fitting and uncertainties for Kuiper Belt objects}, Sec.~4.
+\bibitem{loredo} T. J. Loredo. \arxiv{astro-ph/0409386}{Bayesian adaptive exploration}.
+\bibitem{hees} A. Hees et al. \arxiv{1906.03099}{An adaptive scheduling tool to optimize measurements
+to reach a scientific objective}, Sec.~2.
 \bibitem{ger} A. Geringer-Sameth, N. Golovich and K. Iwabuchi.
-Multi-year stacking searches for solar system bodies. \arxiv{2509.25428}, Sec.~3.
-\bibitem{han} T. Han et al. Eleven trans-Neptunian objects and eight candidates
-discovered by TESS. \arxiv{2611.18452v1}, Secs.~2.4--2.6.
+\arxiv{2509.25428}{Multi-year stacking searches for solar system bodies}, Sec.~3.
+\bibitem{han} T. Han et al. \arxiv{2611.18452v1}{Eleven trans-Neptunian objects and eight candidates
+discovered by TESS}, Secs.~2.4--2.6.
 \bibitem{harrow} A. W. Harrow, A. Hassidim, D. W. Leung and J. Watrous.
-Adaptive versus non-adaptive strategies for quantum channel discrimination.
-\arxiv{0909.0256}, Sec.~5.
+\arxiv{0909.0256}{Adaptive versus non-adaptive strategies for quantum channel discrimination}, Sec.~5.
 \bibitem{sadahiro} A. Sadahiro.
 \href{https://hexagonmath.org/pdf/2612.04015v1}{Adaptive sensing and the purchase threshold under minimax regret}.
 Hexagon 2612.04015v1 (2026), Thm.~2.

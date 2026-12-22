@@ -84,7 +84,7 @@ coordinates and independent convolution code for the brightness
 policy. Agreement checks the implementation under the model.
 
 [Tests](test_paper.py) use exact rational scores for both algorithms,
-including the five decisions on page 4. They include extreme light,
+including the five decisions in Section 3. They include extreme light,
 an uncalibrated number, both equality thresholds, an
 incorrect interval, nearly singular covariance, lost probability and
 asymmetric boundary padding. See the [earlier tests](../checks/test_replay.py)
