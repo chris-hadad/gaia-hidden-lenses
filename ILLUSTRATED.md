@@ -8,7 +8,9 @@ This illustrated guide follows the history of the Gaia investigation. To start w
 
 **Tenth edition · 22 December 2026 · Comparison stars and artificial deflections**
 
-[The measurements](CALIBRATION.md) · [A bound over every colour](COVERAGE.md) · [Reproduce the example](checks/calibration/README.md) · [Calculator](calibration.html) · Choose **Download raw file** and open the saved file locally.
+[The measurements](CALIBRATION.md) · [A bound over every colour](COVERAGE.md) · [Reproduce the example](checks/calibration/README.md)
+
+**Try it.** Open [calibration.html](calibration.html), choose **Download raw file** and open the saved file locally. The first panel counts misses on measured positions. The colour slider uses an artificial example.
 
 Gaia measures a star’s position with two telescopes. A small offset between them can resemble motion. We hid groups of visits, predicted their positions and asked whether fitting an extra telescope term helped.
 
@@ -141,7 +143,7 @@ When a star passes in front of a more distant star, its gravity shifts the image
 
 ![Two possible lens masses give the same east and north offsets at all six times. The trajectories differ between visits.](masses.png)
 
-**Try it.** Download [the interactive model](masses.html) and open it locally. Select “One common path” to see the effect of the mass alone. Then allow different orbits again and move the third visit by 60 days. These two predicted positions now differ by 0.093 milliarcseconds.
+**Try it.** Open [masses.html](masses.html), choose **Download raw file** on GitHub and open the saved file locally. Select “One common path” to see the effect of the mass alone. Then allow different orbits again and move the third visit by 60 days. These two predicted positions now differ by 0.093 milliarcseconds.
 
 The [construction and proof](MASSES.md) explain why the six matches are exact, how the ambiguity generalizes, and when the required orbit is too large. These are calculated examples. We report no new detection or mass measurement.
 
