@@ -38,14 +38,14 @@ reference is right, and at least 80% of the time **for each** of the
 two other orbits. These probabilities include every way the rule can
 choose its nights.
 
-| How the nights are chosen | What falls short | What works |
-|---|---|---|
-| In advance, even at random | Any seven give at most 79.1% power against the harder of the two alternatives | A fixed eight give at least 82.7% |
-| Using earlier readings | Even four with fully adaptive choices give less than 78% | A five-night rule gives at least 80.16% |
-| Using one decision after three readings | The same seven-night limit applies to choices fixed in advance | A simple six-night rule gives at least 80.34%, even with changes in brightness above the specified floor |
+Power is the chance of picking the alternative location when it is
+right. The first two comparisons assume known light levels.
 
-The first two rows describe the original comparison with known
-light levels. The last row gives a simpler alternative. An error
+* **Choose in advance.** Even with randomization, seven nights give at most 79.1% power against the harder alternative. A fixed eight give at least 82.7%.
+* **Use earlier readings.** Even fully adaptive choices give less than 78% with four nights. A five-night rule gives at least 80.16%.
+* **Choose just once after three readings.** A simpler six-night rule gives at least 80.34%, even with changes in brightness above the specified floor.
+
+An error
 of **0.01 magnitude** in the wrong direction breaks both guarantees
 of the original five-night rule. [What survives calibration error](BRIGHTNESS.md).
 
