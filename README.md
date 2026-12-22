@@ -1,8 +1,15 @@
 # Can rotation fake a flash?
 
+[Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · **Infrared** · [Wide pairs](https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/README.md) · [Moving objects](https://github.com/chris-hadad/gaia-hidden-lenses/blob/moving-objects/README.md)
+
 **Infrared · Second edition · 20 December 2026**
 
-[Gaia observations](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Earlier study of hidden stars](BLEND.md) · [Reproduce both studies](checks/README.md)
+Both experiments use artificial light. Choose a question or [find the evidence and citation guide](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/RESEARCH.md).
+
+* **Changing light.** [Can a rotating surface look like a flare?](FLASH.md) [Try the clock](#try-moving-the-clock) · [Pulse checks](checks/README.md#pulse-evidence)
+* **Blended images.** [Can two stars hide a third?](BLEND.md) [Explore the image](#earlier-experiment) · [Image checks](checks/README.md#earlier-image-comparison)
+
+## A flash in two colours
 
 Imagine that a cold brown dwarf brightens by 4% for a few minutes. Did something release energy, did a bright region rotate into view, or did the camera change?
 
@@ -30,4 +37,4 @@ Here is a second problem. Both signals below have the same peak and the same tot
 
 ## Earlier experiment
 
-[Can two stars hide a third?](BLEND.md) The first edition asked how a small calibration uncertainty can hide a cold source between two brighter neighbors. [Its calculator](blend.html), [optical construction](OPTICS.md) and [calibration proof](CALIBRATION.md) remain available. These are separate experiments on synthetic light.
+[Can two stars hide a third?](BLEND.md) The first edition asked how a small calibration uncertainty can hide a cold source between two brighter neighbors. Open [blend.html](blend.html) from the same ZIP to change the scene. Read [the optical construction](OPTICS.md) and [calibration proof](CALIBRATION.md), or [check both studies](checks/README.md#run-both-studies).
