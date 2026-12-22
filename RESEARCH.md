@@ -10,15 +10,47 @@
 
 [Illustrated guide](ILLUSTRATED.md) · [History and decisions](PROVENANCE.md) · [Mission credit and data terms](REFERENCES.md) · [Contributors](AI-ASSISTANCE.md) · [ZIP](https://github.com/chris-hadad/gaia-hidden-lenses/archive/refs/heads/main.zip)
 
-| Question | Evidence and limitations | Where to check |
-|---|---|---|
-| Can a telescope offset fix missed positions? | [72 comparison stars](CALIBRATION.md) and [all-colour bound](COVERAGE.md). Published counts and synthetic examples only. | [Interval checker](checks/calibration/README.md) |
-| Does a second observer separate two masses? | [Synthetic light curves](TWO-VIEWS.md), [conditional power](JOINT-LIGHT.md) and [physical alternatives](RIVALS.md). | [Examples and full angular calculation](checks/two_views/README.md) |
-| Can a source orbit hide the mass? | [Exact annual example](ANNUAL.md), [measured sensitivity](SENSITIVITY.md) and [probability assumptions](WEIGHTS.md). The observed-event calculation starts from supplied fit summaries. | [Annual example](checks/README.md#check-the-annual-orbit-example) and [aggregate odds](checks/README.md#how-much-does-an-orbit-change-the-estimate) |
-| When should one observe? | [Six-position construction](MASSES.md), [seasonal designs](SEASONS.md) and [catalogue revisions](DR2.md). The 998-pair and 547-case comparisons are reported in aggregate only. | [Schedules](checks/README.md#six-visits-and-two-possible-masses) and [earlier catalogue](checks/README.md#check-the-earlier-catalogue) |
-| What does a forecast measure? | [Predicted passages](FORECASTS.md) and [motion from foreground light](PASSAGE.md). Catalogue and model sensitivity. | [Assumptions and input files](checks/README.md#repeat-the-forecast-comparison) |
-| Can a blend reproduce a deflection? | [Exact track](TRACK.md), [colour test](COLOUR.md), [image experiment](COMPONENT.md) and [ambiguity proof](AMBIGUITY.md). | [Analytic examples](checks/README.md#earlier-mathematical-examples-and-tests), [three-band comparison](checks/README.md#repeat-the-three-rate-test) and [image shifts with `--profiles`](checks/README.md#repeat-the-original-two-star-study-from-the-esa-archive) (NumPy and SciPy) |
-| Are image and detector coordinates consistent? | [Original cases](METHODS.md), [windows](WINDOWS.md) and [early discrepancy](EARLY.md). Sample-specific. | [Two-source reconstruction](checks/README.md#repeat-the-original-two-star-study-from-the-esa-archive) and [detector study](checks/README.md#repeat-the-detector-study) |
+### Can a telescope offset fix missed positions?
+
+[72 comparison stars](CALIBRATION.md) and [all-colour bound](COVERAGE.md). Published counts and synthetic examples only.
+
+**Check** · [Interval checker](checks/calibration/README.md)
+
+### Does a second observer separate two masses?
+
+[Synthetic light curves](TWO-VIEWS.md), [conditional power](JOINT-LIGHT.md) and [physical alternatives](RIVALS.md).
+
+**Check** · [Examples and full angular calculation](checks/two_views/README.md)
+
+### Can a source orbit hide the mass?
+
+[Exact annual example](ANNUAL.md), [measured sensitivity](SENSITIVITY.md) and [probability assumptions](WEIGHTS.md). The observed-event calculation starts from supplied fit summaries.
+
+**Check** · [Annual example](checks/README.md#check-the-annual-orbit-example) and [aggregate odds](checks/README.md#how-much-does-an-orbit-change-the-estimate)
+
+### When should one observe?
+
+[Six-position construction](MASSES.md), [seasonal designs](SEASONS.md) and [catalogue revisions](DR2.md). The 998-pair and 547-case comparisons are reported in aggregate only.
+
+**Check** · [Schedules](checks/README.md#six-visits-and-two-possible-masses) and [earlier catalogue](checks/README.md#check-the-earlier-catalogue)
+
+### What does a forecast measure?
+
+[Predicted passages](FORECASTS.md) and [motion from foreground light](PASSAGE.md). Catalogue and model sensitivity.
+
+**Check** · [Assumptions and input files](checks/README.md#repeat-the-forecast-comparison)
+
+### Can a blend reproduce a deflection?
+
+[Exact track](TRACK.md), [colour test](COLOUR.md), [image experiment](COMPONENT.md) and [ambiguity proof](AMBIGUITY.md).
+
+**Check** · [Analytic examples](checks/README.md#earlier-mathematical-examples-and-tests), [three-band comparison](checks/README.md#repeat-the-three-rate-test) and [image shifts with `--profiles`](checks/README.md#repeat-the-original-two-star-study-from-the-esa-archive) (NumPy and SciPy)
+
+### Are image and detector coordinates consistent?
+
+[Original cases](METHODS.md), [windows](WINDOWS.md) and [early discrepancy](EARLY.md). Sample-specific.
+
+**Check** · [Two-source reconstruction](checks/README.md#repeat-the-original-two-star-study-from-the-esa-archive) and [detector study](checks/README.md#repeat-the-detector-study)
 
 The [calibration checker](checks/calibration/check.py) is a short starting point. Run `python3 -BS checks/calibration/check.py` on the `main` branch with Python 3.10 or newer. It checks supplied totals and two artificial positions. The ESA reconstruction covers the earlier two-source study.
 

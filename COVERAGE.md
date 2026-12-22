@@ -6,11 +6,17 @@
 
 ## From detectors to a hidden position
 
+A transit is one passage across the camera. We use detectors AF1 through AF9 in Gaia’s astrometric field. AGIS is the mission’s main solution for stellar positions and motions. “Used by AGIS” is a flag supplied with the measurements. A rejection upstream of this experiment cannot be reversed by planting a signal here.
+
 Each field crossing supplies up to nine measurements along the scan. Use the [OpenOrbit](https://arxiv.org/pdf/2612.30798#page=5) detector criteria for ordinary brightness. Exclude shared and multiple peaks. Require at least three AF measurements used by AGIS, three after checking values and excluding detector flags 4 and 6 (counting from zero), and three after rejecting values farther from their median than five of their own quoted errors. Average positions, barycentric times and circular scan directions with inverse variance weights. The formal variance of a position is the reciprocal sum of those weights.
 
 Keep the entire connected group of visits out of training. We join consecutive preselection times at gaps of at most 0.35 day plus a two-minute margin for the different weighted times. We require thirteen accepted training visits spanning twelve periods separated by more than four days. Times for the motion fit are in years from J2017.5. The five columns are sine and cosine of scan angle, the along-scan parallax factor and the two angular columns multiplied by time. Use a separate fit for each star.
 
-The [published pattern](https://arxiv.org/pdf/2612.30798#page=47) is linear in a dimensionless colour coordinate. Clip BP minus RP to [−0.7, 4.5], subtract 1.9 and divide by 2.6. Call the result $x$. Its range is [−1, 1]. For each telescope, interpolate the offset and its across-scan gradient in time. Each is affine in $x$. Add the gradient times the signed across-scan location. Use the original transit identifier’s telescope, detector row and reference pixel. Beyond the supplied time range, use the nearest endpoint. Our calculation used that convention on seven early gradient values.
+The earlier detector warning uses a separate plain average of at least five valid detector readings. Subtract that inverse-variance average from each reading, divide by its formal error and sum the squares. With $n$ readings, flag the visit when this sum exceeds $5(n-1)$. The warning can miss an offset shared by all detectors. A visit with no valid plain average has no warning classification.
+
+The [published pattern](https://arxiv.org/pdf/2612.30798#page=47) is linear in a dimensionless colour coordinate. Clip the difference between Gaia’s blue and red magnitudes (BP minus RP) to [−0.7, 4.5], subtract 1.9 and divide by 2.6. Call the result $x$. Its range is [−1, 1].
+
+For each telescope, interpolate the offset and its across-scan gradient in time. Each is affine in $x$. Add the gradient times the signed across-scan location. Use the original transit identifier’s telescope, detector row and reference pixel. Beyond the supplied time range, use the nearest endpoint. Our calculation used that convention on seven early gradient values.
 
 In the ordinary selection test, split accepted **training** visits at gaps over 0.3 day. Subtract the weighted mean of the template in each such group. Fit that centred column together with the five motion terms. With at least 20 accepted training visits and an absolute coefficient at least four times its standard error, refit the full, uncentred pattern with a free signed coefficient. Select again inside every held group and every injection. We assumed the central colour coordinate and a common multiplier of 1.05 for the main comparison. No catalogue colour or perspective correction entered the fit.
 

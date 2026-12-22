@@ -24,31 +24,39 @@ We kept earlier overlap and timing exclusions. In one field the comparison stars
 
 For each star we hid a group of closely spaced visits and fit the rest. We predicted a position along the scan, allowing for a constant sky position, steady motion and annual parallax. The interval includes the uncertainty of this fitted motion. We repeated the procedure for every group, keeping linked visits together across both telescopes.
 
-| Fit on the same 6,529 held visits | Mean absolute miss (mas) | Inside the nominal 95% interval | Beyond five prediction errors |
-|---|---:|---:|---:|
-| Detector cuts, formal errors | 0.452808 | 5,706 | 142 |
-| Widen errors by 5% | 0.452808 | 5,796 | 130 |
-| Also select and fit the telescope pattern | 0.452183 | 5,793 | 127 |
-| Instead scramble the dates of the pattern | 0.452206 | 5,796 | 126 |
+All four fits use the same 6,529 held visits. The middle column gives the mean absolute miss in microarcseconds (µas), thousandths of a milliarcsecond. The last counts visits inside the nominal 95% interval.
 
-The telescope term switched on for just **two stars in one field**, affecting 173 predictions. Removing that field erased the whole gain. Among 6,187 visits with no warning from the original detector-scatter test, large errors rose from 50 to 55 at fixed uncertainty, or 54 if we allowed the fit to change its uncertainty. Twelve visits had no valid warning classification. They are outside this comparison.
+| Fit | Miss (µas) | Inside |
+|---|---:|---:|
+| Cuts alone | 452.808 | 5,706 |
+| Errors × 1.05 | 452.808 | 5,796 |
+| Add offset | 452.183 | 5,793 |
+| Shuffle dates | 452.206 | 5,796 |
+
+Widening the errors by 5% reduced the number of misses beyond five prediction errors from 142 to 130. Also selecting and fitting the telescope pattern left 127. Scrambling the dates of the pattern instead left 126. The last three fits use the same error multiplier.
+
+The telescope term switched on for just **two stars in one field**, affecting 173 predictions. Removing that field erased the whole gain. Among 6,187 visits with no warning from the [original detector-scatter test](COVERAGE.md#from-detectors-to-a-hidden-position), large errors rose from 50 to 55 at fixed uncertainty, or 54 if we allowed the fit to change its uncertainty. Twelve visits had no valid warning classification. They are outside this comparison.
 
 The timing check matters. In a follow-up, 42 of 256 further scrambles within telescopes equalled or beat the actual timing on mean absolute error. Those dates are correlated. The count is a comparison, not a probability of chance coincidence.
 
-**Discarding damaged detector readings mattered more.** Compared with using all the visits accepted by the earlier plain average, switching to the cuts lost 90 visits and gained twelve. On the 6,517 in common, mean absolute error fell by 0.459 mas when we changed both training and the held measurement. The improvement was 0.227 mas when judging both predictions against the same old measurement. An earlier predictor already avoided training on groups with detector alarms. Against that stronger alternative the final joint fit improved by only 0.0044 mas on the same old measurement. No visit dropped from a comparison counts as a success.
+**Detector selection mattered more.** Compared with using all the visits accepted by the earlier plain average, switching to the cuts lost 90 visits and gained twelve. On the 6,517 in common, mean absolute error fell by 0.459 mas when we changed both training and the held measurement. The improvement was 0.227 mas when judging both predictions against the same old measurement.
+
+An earlier predictor already avoided training on groups with detector alarms. Against that stronger alternative the final joint fit improved by only 0.0044 mas on the same old measurement. No visit dropped from a comparison counts as a success.
 
 ## Allow every colour, even after the answer
 
 For each individual held position, try the five-parameter prediction and also a fresh fit of the full telescope term at every colour. The fit still cannot train on the hidden position. We remove the selection threshold and give the analyst the best possible choice after seeing the outcome. A real analysis must use one colour per star and make its choices earlier.
 
-| Error multiplier | Misses without the telescope term | Fewest possible misses with hindsight | At most 326? |
-|---|---:|---:|---|
-| 1.00 | 823 | 724 | No |
-| 1.05 | 733 | 640 | No |
-| 1.10 | 645 | **563** | No |
-| 1.386 | 377 | **327** | No |
-| 1.387 | 376 | **326** | Yes |
-| 1.50 | 320 | 280 | Yes |
+Compare the number of misses without the offset to the fewest possible with hindsight. The target is 326 or fewer.
+
+| Scale | No offset | Best choice |
+|---|---:|---:|
+| 1.00 | 823 | 724 |
+| 1.05 | 733 | 640 |
+| 1.10 | 645 | **563** |
+| 1.386 | 377 | **327** |
+| 1.387 | 376 | **326** |
+| 1.50 | 320 | 280 |
 
 At 1.10, even the best choice covers at most **91.38%**. Leaving out the field where the term switched on still leaves 428 misses in 5,484 visits. The no-alarm comparison leaves 458 in 6,187. At least 101 of all 6,529 positions still miss by more than five prediction errors. The two subsets overlap.
 
