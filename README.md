@@ -1,8 +1,10 @@
 # Five nights or eight?
 
-**A test of three artificial orbits** · [Try the calendar](#try-the-calendar) · [Reproduce the result](checks/README.md)
+[Gaia](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md) · [Cosmic distances](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md) · [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md) · [Wide pairs](https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/README.md) · **Moving objects**
 
-[**Read the preprint**](paper/five-nights.pdf) · [Source and new checks](paper/README.md) · [Proof index](paper/PROOF.md)
+**A test of three artificial orbits** · [Try the calendar](#try-the-calendar) · [Read the argument](#read-the-argument)
+
+[**Read the preprint**](paper/five-nights.pdf) · [Cite the DOI](https://doi.org/10.5281/zenodo.25530700) · [Hexagon v1](https://hexagonmath.org/2612.06041v1)
 
 One faint body could be following any of three paths. On the same
 night next year, two of the paths lead to almost exactly the same
@@ -14,6 +16,11 @@ to look?
 Those are the minimum numbers in this particular experiment.
 The cost is the number of distinct nights read from the archive.
 The order can run backward in time.
+
+## Which result do you want to check?
+
+* **Original experiment, known brightness.** [Calendar checks](checks/README.md) and [the five-night rule](ADAPTIVE.md).
+* **Preprint, unknown brightness above a floor.** [Run the paper checks](paper/README.md#run-the-checks), [find a claim](paper/PROOF.md) or [inspect the editable source](paper/main.tex).
 
 **New in the paper.** Five still suffice if any night can be
 brighter than a known minimum and the background noise stays
@@ -73,12 +80,9 @@ observations.
 3. [Why five adaptive nights suffice and four cannot](ADAPTIVE.md) includes the full choice rule and a bound against all strategies.
 4. [Unknown brightness](BRIGHTNESS.md) gives the six-night alternative and a failure test.
 5. [Numerical checks](ERRORS.md) separate error in the orbits, probability integrals and integer sums.
-6. [Reproduction](checks/README.md) includes a short standard-library check and a longer calculation with NumPy.
+6. [The original checks](checks/README.md) include a short standard-library check and a longer calculation with NumPy.
+7. [The preprint proof](paper/PROOF.md) and [separate commands](paper/README.md#run-the-checks) cover five nights even with variable brightness above the floor.
 
 [Prior work](SOURCES.md) · [Credit and AI assistance](AI-ASSISTANCE.md)
 
-This is a separate study in the same repository.
-[Gaia microlensing](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/README.md)
-· [Cosmology](https://github.com/chris-hadad/gaia-hidden-lenses/blob/cosmology/README.md)
-· [Infrared](https://github.com/chris-hadad/gaia-hidden-lenses/blob/infrared/README.md)
-· [Wide stellar pairs](https://github.com/chris-hadad/gaia-hidden-lenses/blob/wide-binaries/README.md)
+Chris Hadad (2026). *Five nights or eight? A finite adaptivity gap for predicting a moving point*. Preprint, 22 December. [doi:10.5281/zenodo.25530700](https://doi.org/10.5281/zenodo.25530700). [Evidence and citation guide for all five topics](https://github.com/chris-hadad/gaia-hidden-lenses/blob/main/RESEARCH.md)
